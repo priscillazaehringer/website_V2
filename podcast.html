@@ -78,7 +78,6 @@
     .skip-link { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--ink); color: var(--paper); padding: 10px 16px; text-decoration: none; }
     .skip-link:focus { top: 12px; }
 
-
     /* ---- small tag + handwritten notes (used three times on the page) ---- */
     .tag { display: inline-block; font: 600 0.8rem/1 var(--sans); letter-spacing: 0.1em; text-transform: uppercase;
       color: var(--mulberry); margin: 0 0 18px; }
@@ -160,8 +159,6 @@
       line-height: 1.25; color: var(--gold); margin: 0 0 14px; font-variation-settings: 'SOFT' 100; max-width: 22ch; }
     .hero .lede { font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem); line-height: 1.6; max-width: 40ch; margin: 0 0 30px; color: rgba(243,235,221,0.9); }
     .hero-cta { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 26px; }
-    .hero-meta { margin: 0; font-family: var(--serif); font-size: 1.25rem; font-variation-settings: 'SOFT' 100; }
-    .hero-meta span + span::before { content: "·"; margin: 0 0.5em; color: var(--gold); }
     /* background video, tinted forest so the title stays readable */
     .hero.has-video { min-height: min(calc(100svh - var(--stack-h)), 900px); display: flex; align-items: center; }
     .hero .hero-grid { width: 100%; }
@@ -190,9 +187,9 @@
 
     /* ================= IN ROTATION: the portfolio, leaning in the crate ================= */
     .rotation { position: relative; }
-    .rot-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 48px; align-items: end; }
+    .rot-head { max-width: 760px; }
     .rot-head h2 { font-size: clamp(2.2rem, 1.3rem + 2.8vw, 3.6rem); line-height: 1; }
-    .rot-head > p { margin: 0 0 8px; color: var(--muted); max-width: 34ch; }
+    .rot-head > p { margin: 18px 0 0; color: var(--muted); max-width: 60ch; font-size: 1.1rem; }
     .crate { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3.5vw, 48px); list-style: none;
       max-width: 1040px; margin: clamp(48px, 5vw, 72px) 0 0; padding: 0; }
     .crate img { width: 100%; aspect-ratio: 1; object-fit: cover; box-shadow: 0 24px 40px -24px rgba(0,0,0,0.6); }
@@ -247,7 +244,7 @@
     @keyframes spin { to { transform: rotate(360deg); } }
     .side-b { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 28px);
       margin-top: clamp(72px, 9vw, 128px); }
-    .side-b > div { grid-column: 4 / -1; }
+    .side-b > div { grid-column: 1 / span 10; }
     .side-b h2 { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.6rem); max-width: 16ch; margin-bottom: 16px; }
     .side-b > div > p { color: #EAE2D4; font-size: 1.12rem; max-width: 52ch; }
     .b-list { columns: 2; column-gap: clamp(32px, 5vw, 72px); list-style: none; margin: 40px 0 0; padding: 0; counter-reset: b; }
@@ -282,27 +279,12 @@
 
     /* ================= PRICING: the 70s print ad (the one deliberate box) ================= */
     .pricing { background: var(--paper-2); }
-    .ad { position: relative; max-width: 1080px; margin-inline: auto; border: 2px solid var(--ink); background: var(--paper);
-      box-shadow: 12px 12px 0 var(--forest); transform: rotate(-0.6deg); }
-    .ad-strip { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 16px clamp(20px, 4vw, 40px);
-      background: var(--ink); color: var(--paper); font-family: var(--serif); font-size: 1.15rem; font-variation-settings: 'SOFT' 100; }
-    .ad-strip span:last-child { color: var(--gold); font-style: italic; }
-    .ad-body { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(36px, 6vw, 88px); padding: clamp(32px, 6vw, 72px); align-items: center; }
-    .price { font-family: var(--serif); font-weight: 600; font-size: clamp(4.6rem, 2.6rem + 8vw, 9.5rem); line-height: 0.85;
-      letter-spacing: -0.03em; margin: 0 0 18px; font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144; }
-    .price sup { font-size: 0.32em; vertical-align: 1.5em; margin-right: 6px; letter-spacing: 0; color: var(--mulberry); }
-    .ad .sub { font-size: 1.15rem; margin-bottom: 30px; }
-    .ad .small { margin: 16px 0 0; font-size: 0.92rem; color: var(--muted); }
-    .ad-list h3 { font-weight: 600; font-variation-settings: 'SOFT' 100; margin-bottom: 14px; }
-    .ad-list ul { list-style: none; margin: 0; padding: 0; }
-    .ad-list li { position: relative; padding: 8px 0 8px 34px; font-size: 1.1rem; }
-    .ad-list li::before { content: "\2713"; position: absolute; left: 0; top: 6px; width: 24px; height: 24px; border-radius: 50%;
-      background: var(--forest); color: var(--paper); font-size: 0.8rem; display: grid; place-items: center; }
-    .encore { max-width: 1080px; margin: clamp(56px, 7vw, 88px) auto 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-      gap: 12px clamp(24px, 5vw, 72px); align-items: baseline; }
-    .encore h3 { max-width: 16ch; font-weight: 600; font-variation-settings: 'SOFT' 100; font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem); }
-    .encore p { margin: 0; color: var(--muted); max-width: 52ch; }
-    @media (max-width: 860px) { .ad-body, .encore { grid-template-columns: 1fr; } .ad { box-shadow: 8px 8px 0 var(--forest); transform: none; } }
+    .cost { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 24px clamp(32px, 6vw, 96px); align-items: start; }
+    .cost h2 { font-size: clamp(2.2rem, 1.3rem + 2.8vw, 3.6rem); }
+    .cost-line { margin: 0 0 22px; font-family: var(--serif); font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.5rem); line-height: 1.15; color: #F3EBDD; }
+    .cost-text p:not(.cost-line) { color: #EAE2D4; font-size: 1.08rem; max-width: 58ch; }
+    .cost-text .btn { margin-top: 14px; }
+    @media (max-width: 860px) { .cost { grid-template-columns: 1fr; } }
 
     /* ================= FIT (quiet) ================= */
     .fit-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 28px); }
@@ -425,10 +407,10 @@
     .form-success h3 { margin: 14px 0; }
     .form-success p { color: var(--muted); }
 
-
     /* ================= Dark-led page ================= */
     .dk { --ink: #F3EBDD; --muted: #D8CFC2; --rule: rgba(243,235,221,0.2); --hi: #E0C08A; color: var(--ink); }
-    .dk .tag, .dk .link, .dk h2 em, .dk h3 em, .dk .note, .dk .charts-line b, .dk .notes-quote blockquote span,
+    .dk .tag, .dk .link, .dk h2 em, .dk h3 em, .dk .note, .dk .notes-quote blockquote span { color: var(--hi); }
+    .rotation .charts-line b { color: #E0C08A; }
     .rotation { background: var(--mulberry); }
     .notes { background: #292622; isolation: isolate; }
     .producer { background: #292622; }
@@ -448,12 +430,6 @@
     .prod-ghost { color: rgba(243,235,221,0.05); }
     .fit-lists li::before { background: var(--hi); color: #292622; }
 
-    /* the light moments: the print ad and the workbook band */
-    .ad { --ink: #292622; --muted: #5E564C; --rule: rgba(41,38,34,0.18); color: var(--ink); box-shadow: 12px 12px 0 var(--gold); }
-    .ad .btn { background: #292622; color: var(--paper); border-color: #292622; }
-    .ad .btn:hover { background: var(--mulberry); border-color: var(--mulberry); }
-    @media (max-width: 860px) { .ad { box-shadow: 8px 8px 0 var(--gold); } }
-
     /* footer on near-black */
     .site-footer a { color: var(--ink); }
     .foot-script { color: var(--hi) !important; }
@@ -465,7 +441,6 @@
     .back-to-top { color: var(--hi) !important; }
     .foot-bottom { border-top-color: var(--rule); color: var(--muted); }
 
-
     /* ================= Copy-led layout updates ================= */
     .hero-head { grid-column: 1 / span 8; grid-row: 1; position: relative; z-index: 3; }
     .hero-h1 { font-size: clamp(3rem, 1.3rem + 5.2vw, 6.6rem); font-weight: 600; line-height: 0.98; letter-spacing: -0.025em;
@@ -476,11 +451,12 @@
     @media (max-width: 900px) { .hero-head { grid-column: 1 / -1; } .hero-h1 { font-size: clamp(2.7rem, 11vw, 4rem); } }
 
     .notes-head h2 { max-width: 20ch; }
-    .notes-cols { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 96px); margin-top: clamp(36px, 4vw, 56px); }
-    .notes-cols .lede { font-size: clamp(1.12rem, 1rem + 0.45vw, 1.32rem); line-height: 1.55; }
-    .notes-cols .lede b { font-weight: 600; color: var(--hi); }
-    .notes-cols .body { color: var(--muted); font-size: 1.06rem; }
-    @media (max-width: 860px) { .notes-cols { grid-template-columns: 1fr; } }
+    .q-list { list-style: none; margin: clamp(40px, 5vw, 64px) 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0 clamp(32px, 5vw, 72px); max-width: 1040px; }
+    .q-list li { padding: 20px 0; border-top: 1px solid rgba(243,235,221,0.18); font-family: var(--serif);
+      font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.65rem); line-height: 1.25; color: #F3EBDD; }
+    .answer { margin: clamp(36px, 4vw, 52px) 0 0; max-width: 60ch; font-size: clamp(1.12rem, 1rem + 0.45vw, 1.32rem); line-height: 1.6; color: #EAE2D4; }
+    @media (max-width: 700px) { .q-list { grid-template-columns: 1fr; } }
 
     .side-a-main h2 { margin-bottom: clamp(40px, 5vw, 60px); max-width: 14ch; }
     .side-b h2 { max-width: 20ch; }
@@ -490,44 +466,6 @@
     .b-groups li { padding: 8px 0; border-bottom: 1px solid rgba(243,235,221,0.12); color: #F3EBDD; font-size: 1.06rem; }
     @media (max-width: 560px) { .b-groups { grid-template-columns: 1fr; gap: 28px; } }
     .producer .prod-text p:not(.tag):not(.lede) { color: var(--muted); }
-    .ad .small { max-width: 34ch; }
-
-    /* ---- Pricing, take two: a bolder print ad ---- */
-    .ad { max-width: 1120px; transform: rotate(-0.6deg); }
-    .ad-body { padding: 0; gap: 0; align-items: stretch; grid-template-columns: minmax(0, 4.6fr) minmax(0, 6.4fr); }
-    .ad-price { background: var(--mulberry); color: var(--paper); padding: clamp(36px, 5vw, 64px); display: flex; flex-direction: column; justify-content: center; }
-    .ad-price .price { color: var(--paper); font-size: clamp(4.6rem, 2.6rem + 7vw, 8.8rem); }
-    .ad-price .price sup { color: var(--gold); }
-    .ad-price .sub { color: var(--paper); font-size: 1.2rem; margin-bottom: 28px; }
-    .ad .ad-price .btn { align-self: flex-start; background: var(--gold); color: #292622; border-color: var(--gold); }
-    .ad .ad-price .btn:hover { background: var(--paper); border-color: var(--paper); color: #292622; }
-    @media (max-width: 480px) { .ad .ad-price .btn { align-self: stretch; padding: 0 16px; font-size: 0.95rem; white-space: nowrap; } }
-    .ad-list { padding: clamp(36px, 5vw, 64px); }
-    .ad-list h3 { font-size: clamp(1.4rem, 1.2rem + 0.6vw, 1.8rem); margin-bottom: 18px; }
-    .ad-list ul { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; }
-    .ad-list li { white-space: nowrap; }
-    @media (max-width: 1100px) { .ad-list li { white-space: normal; } }
-    .ad-list li { font-family: var(--serif); font-weight: 500; font-size: clamp(1.1rem, 1rem + 0.35vw, 1.3rem); font-variation-settings: 'SOFT' 100;
-      padding: 12px 0 12px 36px; border-bottom: 1px solid var(--rule); }
-    .ad-list li::before { top: 13px; background: var(--mulberry); }
-    .ad-list .small { margin: 22px 0 0; max-width: 40ch; }
-    .ad-foot { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 10px clamp(24px, 4vw, 56px); align-items: center;
-      padding: clamp(24px, 3vw, 34px) clamp(28px, 5vw, 64px); background: #292622; color: var(--paper); }
-    .ad-foot h3 { font-weight: 600; font-variation-settings: 'SOFT' 100; font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.7rem); color: var(--paper); }
-    .ad-foot h3 em { color: #E0C08A; }
-    .ad-foot p { margin: 0; color: #D8CFC2; }
-    .ad-stamp { position: absolute; z-index: 3; right: -34px; top: -42px; width: 132px; height: 132px; margin: 0; border-radius: 50%;
-      background: var(--gold); color: #292622; display: grid; place-content: center; text-align: center; transform: rotate(12deg);
-      box-shadow: 0 0 0 5px var(--gold), 0 0 0 7px #292622; }
-    .ad-stamp span { font: 600 0.82rem/1.1 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; }
-    .ad-stamp b { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 2rem; line-height: 1; font-variation-settings: 'SOFT' 100, 'WONK' 1; }
-    @media (max-width: 860px) {
-      .ad { transform: none; }
-      .ad-body, .ad-foot { grid-template-columns: 1fr; }
-      .ad-stamp { right: -6px; top: -54px; width: 104px; height: 104px; }
-      .ad-stamp b { font-size: 1.6rem; } .ad-stamp span { font-size: 0.72rem; }
-    }
-    @media (max-width: 480px) { .ad-list ul { grid-template-columns: 1fr; } }
 
     /* ---- Closing: checkerboard with a paper card ---- */
     .closing { --sq: clamp(48px, 6vw, 84px);
@@ -560,18 +498,19 @@
 
     /* ---- What a podcast does for your business ---- */
     .payoff { margin-top: clamp(64px, 8vw, 104px); }
-    .payoff-h { font: 600 0.8rem/1.3 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: #E0C08A; margin: 0 0 28px; }
-    .payoff-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px); list-style: none; margin: 0; padding: 0; }
-    .payoff-list li { padding-top: 0; }
-    .payoff-art { display: block; width: clamp(96px, 9vw, 124px); height: auto; margin-bottom: 22px; }
-    .payoff-list li:nth-child(2) .payoff-art { transform: rotate(-6deg); }
-    .payoff-list li:nth-child(3) .payoff-art { transform: rotate(5deg); }
-    .payoff-list h4 { margin: 0 0 12px; font-family: var(--serif); font-weight: 600; font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem); line-height: 1.1;
-      color: #F3EBDD; font-variation-settings: 'SOFT' 100, 'WONK' 1; letter-spacing: -0.01em; }
-    .payoff-list p { margin: 0; color: #EAE2D4; font-size: 1.06rem; line-height: 1.6; max-width: 34ch; }
-    @media (max-width: 860px) { .payoff-list { grid-template-columns: 1fr; gap: 40px; }
-      .payoff-list li { display: grid; grid-template-columns: 84px 1fr; column-gap: 20px; align-items: start; }
-      .payoff-art { grid-row: span 2; width: 84px; margin: 0; } }
+    .payoff-h { margin: 0 0 clamp(32px, 4vw, 48px); max-width: 28ch; font-family: var(--serif); font-weight: 400;
+      font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.7rem); line-height: 1.15; color: #F3EBDD; }
+    .payoff-list { list-style: none; margin: 0; padding: 0; }
+    .payoff-list li { display: grid; grid-template-columns: 96px minmax(0, 4fr) minmax(0, 6fr); gap: 8px clamp(24px, 4vw, 56px);
+      align-items: center; padding: 28px 0; border-top: 1px solid rgba(243,235,221,0.18); }
+    .payoff-list li:last-child { border-bottom: 1px solid rgba(243,235,221,0.18); }
+    .payoff-art { display: block; width: 96px; height: auto; }
+    .payoff-list h4 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(1.4rem, 1.15rem + 0.9vw, 2rem); line-height: 1.15; color: #F3EBDD; }
+    .payoff-list p { margin: 0; color: #EAE2D4; font-size: 1.06rem; line-height: 1.6; max-width: 48ch; }
+    @media (max-width: 760px) {
+      .payoff-list li { grid-template-columns: 64px 1fr; align-items: start; }
+      .payoff-art { width: 64px; grid-row: span 2; }
+    }
 
     /* ---- Photo break ---- */
     .photo-break { position: relative; margin: 0; height: clamp(320px, 52vw, 640px); overflow: hidden; background: #1F1C19; }
@@ -580,29 +519,6 @@
       background: linear-gradient(180deg, rgba(37,75,61,0.55) 0%, rgba(37,75,61,0) 22%, rgba(41,38,34,0) 78%, rgba(41,38,34,0.6) 100%); }
     @media (max-width: 600px) { .photo-break { height: 300px; } .photo-break img { object-position: 42% 52%; } }
 
-
-
-    /* ---- pinned Polaroid in Side B ---- */
-    .polaroid { grid-column: 1 / span 3; grid-row: 1; align-self: start; justify-self: start; position: relative; width: 100%; max-width: 270px;
-      margin: 24px 0 0; padding: 12px 12px 0; background: #FBF7F0; rotate: -4deg; z-index: 2;
-      box-shadow: 0 2px 0 rgba(0,0,0,0.15), 0 26px 40px -18px rgba(0,0,0,0.7); }
-    .side-b > div { grid-row: 1; }
-    .polaroid img { width: 100%; height: auto; }
-    .polaroid figcaption { padding: 12px 4px 16px; text-align: center; font-family: 'Caveat', cursive; font-weight: 600;
-      font-size: 1.35rem; line-height: 1.1; color: #292622; }
-    .pin { position: absolute; z-index: 2; top: -10px; left: 50%; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #C06A86 0 18%, var(--mulberry) 45%, #4E1C2F 100%); box-shadow: 0 4px 6px rgba(0,0,0,0.45); }
-    @media (max-width: 900px) {
-      .polaroid { grid-column: 1 / -1; grid-row: auto; max-width: 200px; margin: 0 0 40px 8px; }
-      .side-b > div { grid-row: auto; }
-    }
-
-    .ad-price .plan { margin: 16px 0 0; font-size: 0.98rem; line-height: 1.5; color: #EAD9DF; max-width: 34ch; }
-    .ad-price .plan b { color: #E0C08A; font-weight: 600; }
-
-    .ad-price .founding { margin: 0 0 6px; font: 600 0.8rem/1.2 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: #E0C08A; }
-    .ad-price .sub { margin-bottom: 10px; }
-    .ad-price .rise { margin: 0 0 26px; padding-left: 12px; border-left: 2px solid #E0C08A; font-size: 0.98rem; line-height: 1.5; color: #EAD9DF; max-width: 30ch; }
   </style>
 </head>
 <body>
@@ -663,18 +579,17 @@
           You'll also have a production process you can use long after we finish working together.</p>
         <div class="hero-cta">
           <button type="button" class="btn btn-gold" data-open-inquiry>Let's talk about your podcast</button>
-          <p class="hero-meta"><span>$1,297</span><span>6&ndash;8 week launch</span></p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== IN ROTATION (portfolio) ===================== -->
+  <!-- ===================== SHOWS (portfolio) ===================== -->
   <!-- TODO: confirm the ranking claim and name its source (e.g. Listen Notes, and which show). -->
   <section class="sec rotation dk" id="shows" aria-labelledby="shows-h" style="padding-block: clamp(72px, 8vw, 112px);">
     <div class="wrap">
       <div class="rot-head">
-        <div><h2 id="shows-h">Shows I've worked on.</h2></div>
+        <h2 id="shows-h">Shows I've worked on.</h2>
         <p>A look at some of the business, marketing, and healthcare podcasts I've supported through launch strategy,
           production, and ongoing management.</p>
       </div>
@@ -696,28 +611,24 @@
       <div class="notes-head">
         <h2 id="signal-h">There's more to launching a podcast than recording your first episode.</h2>
       </div>
-      <div class="notes-cols">
-        <div>
-          <p class="lede">What are you going to talk about? How will the podcast support your business? Where will you host
-            it? And how will you find the time to keep producing episodes alongside everything else you're already doing?</p>
-          <p class="lede"><b>These are the things we'll work through together.</b></p>
-        </div>
-        <div class="body">
-          <p>I'll take care of the planning, branding, technical setup, and launch. We'll also establish a production process
-            that works with your schedule, your team, and the way you already run your business.</p>
-          <p>The goal is to give potential clients another way to discover your business, learn from you, and get to know
-            how you work before they ever reach out.</p>
-        </div>
-      </div>
+      <ul class="q-list">
+        <li>What are you going to talk about?</li>
+        <li>How will the podcast support your business?</li>
+        <li>Where will you host it?</li>
+        <li>How will you find the time to keep making episodes?</li>
+      </ul>
+      <p class="answer">You don't need the answers yet. That's my job. I'll take care of the planning, branding, technical
+        setup, and launch, and set up a production process that fits your schedule, your team, and the way you already run
+        your business.</p>
       <div class="payoff">
-        <h3 class="payoff-h">What a podcast does for your business</h3>
+        <h3 class="payoff-h">A podcast gives potential clients a way to find you, learn from you, and get to know how you work
+          before they ever reach out.</h3>
         <ul class="payoff-list">
           <li><svg class="payoff-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="58" fill="#254B3D"/><circle cx="60" cy="60" r="51" fill="none" stroke="#F3EBDD" stroke-opacity="0.35" stroke-width="1"/><g fill="none" stroke="#F3EBDD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M60 52 L48 92 M60 52 L72 92 M51 81 H69 M54 70 H66"/><circle cx="60" cy="47" r="4.5" fill="#E0C08A" stroke="#E0C08A"/><path d="M49 38 a15 15 0 0 0 0 18 M71 38 a15 15 0 0 1 0 18" stroke="#E0C08A"/><path d="M42 31 a25 25 0 0 0 0 32 M78 31 a25 25 0 0 1 0 32" stroke="#E0C08A" stroke-opacity="0.7"/></g></svg><h4>Get found</h4>
             <p>A new way for people to discover you, through podcast apps, search, and the guests you bring on.</p></li>
           <li><svg class="payoff-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="58" fill="#742D47"/><circle cx="60" cy="60" r="51" fill="none" stroke="#F3EBDD" stroke-opacity="0.35" stroke-width="1"/><g fill="none" stroke="#F3EBDD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M34 70 V60 a26 26 0 0 1 52 0 V70"/><rect x="28" y="66" width="13" height="22" rx="5" fill="#E0C08A" stroke="#E0C08A"/><rect x="79" y="66" width="13" height="22" rx="5" fill="#E0C08A" stroke="#E0C08A"/><path d="M50 77 v6 M55 73 v14 M60 70 v20 M65 73 v14 M70 77 v6" stroke="#F3EBDD" stroke-opacity="0.85"/></g></svg><h4>Build trust before the call</h4>
             <p>An hour of listening does what a sales call can't. Prospects show up already knowing your expertise and how you work.</p></li>
           <li><svg class="payoff-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="58" fill="#E0C08A"/><circle cx="60" cy="60" r="51" fill="none" stroke="#292622" stroke-opacity="0.35" stroke-width="1"/><g fill="none" stroke="#292622" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="40" r="10" stroke="#292622"/><circle cx="60" cy="40" r="2.5" fill="#292622" stroke="#292622"/><path d="M60 52 V60 M60 60 L38 70 M60 60 L82 70 M60 60 V70" stroke="#292622" stroke-opacity="0.7"/><rect x="28" y="72" width="20" height="14" rx="2" stroke="#292622"/><path d="M28 73 L38 80 L48 73" stroke="#292622"/><rect x="53" y="71" width="14" height="22" rx="3" stroke="#292622"/><path d="M57 77 H63 M57 81 H63" stroke="#292622"/><path d="M73 71 H87 L91 75 V92 H73 Z M77 79 H87 M77 83 H87 M77 87 H84" stroke="#292622"/></g></svg><h4>Feed your other marketing</h4>
-            <!-- Option: add a confirmed number here, e.g. "Each episode becomes 15+ pieces of content..." -->
             <p>Every episode becomes emails, social posts, and blog content, so one recording supports several channels.</p></li>
         </ul>
       </div>
@@ -747,12 +658,6 @@
         <div class="side-a-disc"><svg class="disc" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><circle cx="200" cy="200" r="199" fill="#292622"/><circle cx="200" cy="200" r="76" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="79" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="82" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="85" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="88" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="91" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="94" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="97" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="100" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="103" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="106" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="109" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="112" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="115" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="118" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="121" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="124" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="127" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="130" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="133" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="136" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="139" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="142" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="145" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="148" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="151" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="154" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="157" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="160" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="163" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="166" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="169" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="172" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="175" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="178" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="181" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="184" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="187" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="190" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="193" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="104" fill="none" stroke="#151311" stroke-width="3.2"/><circle cx="200" cy="200" r="132" fill="none" stroke="#151311" stroke-width="3.2"/><circle cx="200" cy="200" r="161" fill="none" stroke="#151311" stroke-width="3.2"/><circle cx="200" cy="200" r="193" fill="none" stroke="#F3EBDD" stroke-opacity="0.12" stroke-width="1"/><path d="M200 200 L318 39 A199 199 0 0 1 378 118 Z" fill="#F3EBDD" fill-opacity="0.06"/><path d="M200 200 L82 361 A199 199 0 0 1 22 282 Z" fill="#F3EBDD" fill-opacity="0.05"/><circle cx="200" cy="200" r="68" fill="#742D47"/><circle cx="200" cy="200" r="61" fill="none" stroke="#C69B55" stroke-width="0.9"/><path id="lr-sa" d="M200 200 m-50 0 a50 50 0 1 1 100 0 a50 50 0 1 1 -100 0" fill="none"/><text font-family="DM Sans, sans-serif" font-size="7.6" font-weight="600" letter-spacing="2.4" fill="#C69B55"><textPath href="#lr-sa">THE SIGNAL · VOL. 01 · THE BUILD ·</textPath></text><text x="200" y="192" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="17" font-style="italic" fill="#F3EBDD">Side A</text><text x="200" y="224" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="7.5" font-weight="600" letter-spacing="2.2" fill="#C69B55">4 TRACKS</text><circle cx="200" cy="200" r="4.5" fill="#F3EBDD"/></svg></div>
       </div>
       <div class="side-b" id="handoff">
-        <figure class="polaroid">
-          <span class="pin" aria-hidden="true"></span>
-          <img src="/assets/img/recording-polaroid-620.webp" width="620" height="738" loading="lazy" decoding="async"
-               alt="A laptop on a desk showing Priscilla in headphones on a remote podcast recording, with the recording timer running">
-          <figcaption>mid-interview, headphones on</figcaption>
-        </figure>
         <div>
           <p class="side-label"><span class="tag">Side B</span><span class="side-what">What you keep after launch</span></p>
           <h2>You won't be left figuring out how to produce your next episode.</h2>
@@ -804,37 +709,18 @@
 
   <!-- ===================== INVESTMENT ===================== -->
   <section class="sec pricing dk" id="pricing" aria-labelledby="price-h">
-    <div class="wrap">
-      <div class="ad">
-        <p class="ad-stamp" aria-hidden="true"><span>Only</span><b>5 spots</b></p>
-        <div class="ad-strip"><span id="price-h">The Signal</span></div>
-        <div class="ad-body">
-          <div class="ad-price">
-            <p class="founding">Founding rate</p>
-            <p class="price"><sup>$</sup>1,297</p>
-            <p class="sub">A complete, done-for-you podcast launch.</p>
-            <p class="rise">For the first 5 launches. After that, the price goes up to $1,997.</p>
-            <button type="button" class="btn btn-gold" data-open-inquiry>Let's talk about your podcast</button>
-            <p class="plan"><b>Payment plans available.</b> After a quick call and your project proposal, you'll pay securely online through Stripe.</p>
-          </div>
-          <div class="ad-list">
-            <h3>What's included</h3>
-            <ul>
-              <li>Podcast strategy</li>
-              <li>Branding</li>
-              <li>Technical setup</li>
-              <li>Launch assets</li>
-              <li>Production workflows</li>
-              <li>Training</li>
-            </ul>
-            <p class="small">Your podcast and its accounts belong to you, and there's no ongoing commitment required.</p>
-          </div>
-        </div>
-        <div class="ad-foot">
-          <h3>Need help after launch?</h3>
-          <p>I also offer ongoing podcast production. You can continue working with me after your launch if you'd prefer to
-            spend your time recording rather than managing production, publishing, and promotion.</p>
-        </div>
+    <div class="wrap cost">
+      <h2 id="price-h">What it costs</h2>
+      <div class="cost-text">
+        <p class="cost-line">$1,297 for the whole launch.</p>
+        <p>That's my founding rate for the first five launches. After that, the price goes up to $1,997. Payment plans are
+          available. After a quick call and your project proposal, you'll pay securely online through Stripe.</p>
+        <p>It covers everything above: your podcast strategy, cover art and branding, hosting and technical setup, launch
+          assets, production workflows, and a training session when I hand it all over. Your podcast and its accounts
+          belong to you, and there's no ongoing commitment.</p>
+        <p>If you'd rather spend your time recording after launch, I also offer ongoing podcast production, so you can keep
+          working with me on production, publishing, and promotion.</p>
+        <button type="button" class="btn btn-gold" data-open-inquiry>Let's talk about your podcast</button>
       </div>
     </div>
   </section>
