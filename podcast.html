@@ -177,12 +177,12 @@
     @media (max-width: 900px) {
       .hero-title, .hero-copy { grid-column: 1 / -1; }
       .hero .hero-title .t-signal { font-size: 25vw; }
-      .hero.has-video { min-height: 0; padding-bottom: 0; flex-direction: column; align-items: stretch; }
-      .bg-video { position: relative; inset: auto; order: 2; height: 62vw; max-height: 420px; object-position: 70% 25%; }
-      .hero.has-video::before { background: linear-gradient(180deg, var(--forest) 0%, var(--forest) calc(100% - 62vw - 60px), rgba(37,75,61,0) calc(100% - 62vw + 40px)); }
-      .hero.has-video::after { display: none; }
-      .hero .hero-grid { padding-bottom: 32px; }
-      .video-toggle { bottom: 16px; right: 16px; }
+      /* phones: the video stays behind the text, under a deeper green tint so the copy reads */
+      .hero.has-video { min-height: min(calc(100svh - var(--stack-h)), 820px); align-items: flex-end; }
+      .bg-video { object-position: 68% 20%; }
+      .hero.has-video::before { background: linear-gradient(180deg, rgba(37,75,61,0.35) 0%, rgba(37,75,61,0.7) 30%, rgba(37,75,61,0.84) 60%, rgba(37,75,61,0.9) 100%); }
+      .hero .hero-grid { padding-top: 56px; padding-bottom: 88px; }
+      .video-toggle { bottom: 20px; right: 16px; }
     }
 
     /* ================= IN ROTATION: the portfolio, leaning in the crate ================= */
