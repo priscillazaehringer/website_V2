@@ -9,8 +9,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Priscilla Zaehringer · Your marketing, finally handled</title>
   <meta name="description" content="Fractional CMO and podcast launches for online business owners. Your funnels, email, launches, and podcast, planned and built by one person in Iowa.">
-  <link rel="preload" href="/assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/dm-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/golden-batch.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/signal.css">
   <style>
     /* ================= Homepage (on the shared Signal system) ================= */
@@ -103,7 +103,6 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <div id="grain" aria-hidden="true"></div>
 
   <div class="top-stack" id="hdr-stack">
     <aside aria-label="Announcement"><a class="hello-bar" href="#workbook">Thinking about a podcast? <span>Get the free 30-minute workbook</span> and decide before you buy a mic.</a></aside>
@@ -165,8 +164,8 @@
   <!-- ===================== WHO I WORK WITH ===================== -->
   <section class="sec who dk bg-ink" id="who" aria-labelledby="who-h">
     <div class="wrap">
-      <h2 id="who-h" class="reveal">Your business is growing. But you're still managing every moving piece.</h2>
-      <div class="who-cols reveal">
+      <h2 id="who-h">Your business is growing. But you're still managing every moving piece.</h2>
+      <div class="who-cols">
         <p class="lede">You have an offer that sells, clients who love working with you, and plenty of ideas for what's next.
           What you don't have is the time to turn those ideas into marketing that's actually out in the world.</p>
         <div class="body">
@@ -177,7 +176,7 @@
             things out the door.</p>
         </div>
       </div>
-      <p class="kicker-line reveal">That's where I come in.</p>
+      <p class="kicker-line">That's where I come in.</p>
     </div>
   </section>
 
@@ -185,11 +184,11 @@
   <!-- Overview only: the details live on /support.html and /podcast.html. -->
   <section class="sec dk bg-forest" id="offer" aria-labelledby="offer-h">
     <div class="wrap">
-      <div class="offer-head reveal">
+      <div class="offer-head">
         <h2 id="offer-h">Ways to work with me</h2>
         <p>Ongoing help, a podcast launch, or one project to start.</p>
       </div>
-      <ul class="offers reveal">
+      <ul class="offers">
         <li>
           <figure class="offer-img"><img src="/assets/img/offer-cmo.webp" width="800" height="600" loading="lazy" decoding="async" alt="A woman at a wooden desk writing a plan in a notebook"></figure>
           <h3>Fractional CMO</h3>
@@ -223,7 +222,7 @@
        different sides of the work (ads results, podcast production, day-to-day ops). -->
   <section class="sec dk bg-mulberry" id="testimonial" aria-label="Testimonial">
     <div class="wrap">
-      <figure class="quote-wrap reveal">
+      <figure class="quote-wrap">
         <blockquote>You can give her a goal, and she figures out the process. She goes above and beyond.</blockquote>
         <p class="support">She's highly detail-oriented, very process-driven, and more than that, she genuinely cares about
           the work she does.</p>
@@ -252,11 +251,11 @@
   <section class="sec about dk bg-ink" id="about" aria-labelledby="about-h">
     <p class="about-ghost" aria-hidden="true">Priscilla</p>
     <div class="wrap about-grid">
-      <figure class="portrait reveal">
+      <figure class="portrait">
         <img src="/assets/img/about-headshot-600.webp" srcset="/assets/img/about-headshot-600.webp 600w, /assets/img/about-headshot.webp 800w"
              sizes="(max-width: 860px) 380px, 40vw" width="600" height="900" loading="lazy" decoding="async" alt="Portrait of Priscilla">
       </figure>
-      <div class="reveal">
+      <div>
         <h2 id="about-h">Hi, I'm Priscilla.</h2>
         <p class="lede">I'm an Iowa native with an MBA, a background in sociology, and a genuine curiosity about what makes
           people and businesses tick.</p>
@@ -273,7 +272,7 @@
   <!-- ===================== FINAL CTA ===================== -->
   <section class="wood-close" id="book" aria-labelledby="book-h">
     <div class="wrap">
-      <div class="paper-card reveal">
+      <div class="paper-card">
         <h2 id="book-h">Tell me what you're working on.</h2>
         <p>I'd love to hear a little about your business, where you're headed, and what you could use some help with. You
           don't need to have it all figured out before reaching out.</p>
@@ -399,16 +398,6 @@
   </aside>
 
   <script>
-    // Scroll reveal
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const els = document.querySelectorAll('.reveal');
-    if (reduce) { els.forEach(e => e.classList.add('in')); }
-    else {
-      const io = new IntersectionObserver((ents) => {
-        ents.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-      els.forEach(e => io.observe(e));
-    }
     // Header turns solid after leaving the hero top
     const hdr = document.getElementById('hdr');
     const onScroll = () => hdr.classList.toggle('stuck', window.scrollY > 60);

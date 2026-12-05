@@ -13,8 +13,8 @@
   <meta property="og:title" content="About Priscilla Zaehringer · Fractional CMO in Iowa">
   <meta property="og:description" content="Meet Priscilla, a fractional CMO and podcast producer in Iowa who helps online business owners plan their marketing and get it built.">
   <meta property="og:url" content="https://priscillazaehringer.com/about/">
-  <link rel="preload" href="/assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/dm-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/golden-batch.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/signal.css">
   <style>
     /* ================= About (on the shared Signal system) ================= */
@@ -97,7 +97,6 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <div id="grain" aria-hidden="true"></div>
 
   <div class="top-stack" id="hdr-stack">
     <aside aria-label="Announcement"><a class="hello-bar" href="/podcast.html">New: <span>The Signal, a done-for-you podcast launch</span> for business owners.</a></aside>
@@ -153,7 +152,7 @@
   <!-- ===================== STORY ===================== -->
   <section class="sec story dk bg-ink" id="story" aria-labelledby="story-h">
     <div class="wrap story-wrap">
-      <div class="reveal">
+      <div>
         <h2 id="story-h">How I got here</h2>
         <p class="lede">Since 2020, I've been working behind the scenes of other people's businesses, starting as an Online
           Business Manager. It didn't take long to realize how much I enjoyed it.</p>
@@ -174,7 +173,7 @@
   <!-- Numbers confirmed with Priscilla (years is an estimate — adjust anytime). -->
   <section class="sec dk bg-forest" id="proof" aria-label="By the numbers" style="padding-block: clamp(64px, 8vw, 112px);">
     <div class="wrap">
-      <ul class="stats reveal">
+      <ul class="stats">
         <li><b>6+</b><span>Years doing this work</span></li>
         <li><b>40+</b><span>Meta campaigns managed</span></li>
         <li><b>300+</b><span>Podcast episodes produced</span></li>
@@ -186,11 +185,11 @@
   <!-- ===================== WORKING WITH ME ===================== -->
   <section class="sec work dk bg-ink" id="partner" aria-labelledby="work-h">
     <div class="wrap work-grid">
-      <figure class="portrait reveal">
+      <figure class="portrait">
         <img src="/assets/img/about-headshot-600.webp" srcset="/assets/img/about-headshot-600.webp 600w, /assets/img/about-headshot.webp 800w"
              sizes="(max-width: 860px) 340px, 40vw" width="600" height="900" loading="lazy" decoding="async" alt="Priscilla smiling, in a cream sweater">
       </figure>
-      <div class="reveal">
+      <div>
         <h2 id="work-h">What working with me is like</h2>
         <p class="lede">I'm naturally a curious person. I like knowing how things work, figuring out why something isn't working,
           and finding better ways to do things. I'm also pretty detail-oriented, which comes in handy with the kind of work I do.</p>
@@ -210,8 +209,8 @@
   <!-- ===================== BELIEFS ===================== -->
   <section class="sec dk bg-mulberry" id="beliefs" aria-labelledby="beliefs-h">
     <div class="wrap">
-      <div class="beliefs-head reveal"><h2 id="beliefs-h">A few things I firmly believe</h2></div>
-      <ul class="beliefs reveal">
+      <div class="beliefs-head"><h2 id="beliefs-h">A few things I firmly believe</h2></div>
+      <ul class="beliefs">
         <li><svg class="belief-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="58" fill="#254B3D"/><circle cx="60" cy="60" r="51" fill="none" stroke="#F3EBDD" stroke-opacity=".35"/><g fill="none" stroke="#F3EBDD" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="48" y="28" width="24" height="40" rx="12" fill="#E0C08A" stroke="#E0C08A"/><path d="M53 40h14M53 48h14M53 56h14" stroke="#254B3D" stroke-width="2.2"/><path d="M40 58a20 20 0 0 0 40 0M60 78v12M48 92h24"/></g></svg>
           <h3>Your podcast doesn't need sponsors to be successful.</h3>
           <p>For business owners, there's so much value in having a space where people can get to know you, hear how you think, and learn from you before they ever inquire about working with you.</p></li>
@@ -231,7 +230,7 @@
   <!-- ===================== OFF THE CLOCK ===================== -->
   <section class="sec offclock dk bg-ink" id="offclock" aria-labelledby="off-h">
     <div class="wrap">
-      <div class="offclock-head reveal">
+      <div class="offclock-head">
         <h2 id="off-h">When I'm not working</h2>
         <div class="off-cols">
           <div>
@@ -258,7 +257,7 @@
           </div>
         </div>
       </div>
-      <ul class="board reveal">
+      <ul class="board">
         <li><figure class="polaroid"><span class="pin" aria-hidden="true"></span>
           <img src="/assets/img/life-adventure.webp" width="600" height="600" loading="lazy" decoding="async" alt="Wooden stairs climbing out of a cave toward sunlit autumn trees">
           <figcaption>always up for an adventure</figcaption></figure></li>
@@ -278,7 +277,7 @@
   <!-- ===================== CTA ===================== -->
   <section class="feather-close" id="book" aria-labelledby="book-h">
     <div class="wrap">
-      <div class="paper-card reveal">
+      <div class="paper-card">
         <h2 id="book-h">Now I'd love to hear about you.</h2>
         <p>You've heard plenty about me. I'd love to know more about you: your business, what you're working on, and where you
           could use a little help. You don't need to have it all figured out first.</p>
@@ -405,16 +404,6 @@
   </aside>
 
   <script>
-    // Scroll reveal
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const els = document.querySelectorAll('.reveal');
-    if (reduce) { els.forEach(e => e.classList.add('in')); }
-    else {
-      const io = new IntersectionObserver((ents) => {
-        ents.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-      els.forEach(e => io.observe(e));
-    }
     // Header solid on scroll
     const hdr = document.getElementById('hdr');
     const onScroll = () => hdr.classList.toggle('stuck', window.scrollY > 60);

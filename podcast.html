@@ -13,22 +13,20 @@
   <meta property="og:title" content="Done-for-You Podcast Launch Service for Business Owners | The Signal">
   <meta property="og:description" content="A done-for-you podcast launch for business owners: podcast strategy, branding, technical setup, launch preparation, and a documented production process. $1,297, 6 to 8 weeks.">
   <meta property="og:url" content="https://priscillazaehringer.com/services/podcast/">
-  <link rel="preload" href="/assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/dm-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/golden-batch.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     /* ================================================================
        The Signal — Vol. 01. Vintage recording studio meets boutique
        service. Concept: the page is a record sleeve. Three signature
        elements only: the vinyl disc, sleeve typography (side / track
-       labels against oversized Fraunces) and the triple groove rule.
+       labels against oversized headlines) and the triple groove rule.
        Standalone: this page does not load tokens.css or finish.css.
        ================================================================ */
-    @font-face { font-family: 'Fraunces'; src: url('/assets/fonts/fraunces-var.woff2') format('woff2');
-      font-weight: 100 900; font-style: normal; font-display: swap; }
-    @font-face { font-family: 'Fraunces'; src: url('/assets/fonts/fraunces-italic-var.woff2') format('woff2');
-      font-weight: 100 900; font-style: italic; font-display: swap; }
-    @font-face { font-family: 'DM Sans'; src: url('/assets/fonts/dm-sans-var.woff2') format('woff2');
-      font-weight: 100 1000; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Golden Batch'; src: url('/assets/fonts/golden-batch.woff2') format('woff2'),
+  url('/assets/fonts/golden-batch.woff') format('woff'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Hanken Grotesk'; src: url('/assets/fonts/hanken-grotesk-var.woff2') format('woff2');
+  font-weight: 100 900; font-style: normal; font-display: swap; }
 
     @font-face { font-family: 'Caveat'; src: url('/assets/fonts/caveat-var.woff2') format('woff2');
       font-weight: 400 700; font-style: normal; font-display: swap; }
@@ -43,8 +41,8 @@
       --rule: rgba(41,38,34,0.18);
       --rule-light: rgba(243,235,221,0.22);
 
-      --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
-      --sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --serif: 'Golden Batch', Georgia, 'Times New Roman', serif;
+      --sans: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
       --wrap: 1280px;
       --gutter: clamp(20px, 4vw, 48px);
@@ -57,7 +55,7 @@
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     body { margin: 0; padding-top: var(--stack-h); overflow-x: clip; background: #1F1C19; color: var(--ink);
       font-family: var(--sans); font-size: clamp(1rem, 0.96rem + 0.2vw, 1.09rem); line-height: 1.65;
-      -webkit-font-smoothing: antialiased; font-variant-numeric: lining-nums; }
+      -webkit-font-smoothing: antialiased; font-synthesis: style; font-variant-numeric: lining-nums; }
     img { max-width: 100%; height: auto; display: block; }
     p { margin: 0 0 1.05em; }
     a { color: var(--mulberry); }
@@ -76,9 +74,6 @@
     .skip-link { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--ink); color: var(--paper); padding: 10px 16px; text-decoration: none; }
     .skip-link:focus { top: 12px; }
 
-    /* faint paper tooth, nothing distressed */
-    #grain { position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: 0.14; mix-blend-mode: overlay;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
     /* ---- small tag + handwritten notes (used three times on the page) ---- */
     .tag { display: inline-block; font: 600 0.8rem/1 var(--sans); letter-spacing: 0.1em; text-transform: uppercase;
@@ -636,16 +631,11 @@
     .ad-price .founding { margin: 0 0 6px; font: 600 0.8rem/1.2 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: #E0C08A; }
     .ad-price .sub { margin-bottom: 10px; }
     .ad-price .rise { margin: 0 0 26px; padding-left: 12px; border-left: 2px solid #E0C08A; font-size: 0.98rem; line-height: 1.5; color: #EAD9DF; max-width: 30ch; }
-    /* ---- gentle reveal ---- */
-    .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2,.7,.2,1); }
-    .reveal.in { opacity: 1; transform: none; }
-    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <div id="grain" aria-hidden="true"></div>
 
   <div class="top-stack" id="hdr-stack">
     <header class="site-header" id="hdr">
@@ -711,12 +701,12 @@
   <!-- TODO: confirm the ranking claim and name its source (e.g. Listen Notes, and which show). -->
   <section class="sec rotation dk" id="shows" aria-labelledby="shows-h" style="padding-block: clamp(72px, 8vw, 112px);">
     <div class="wrap">
-      <div class="rot-head reveal">
+      <div class="rot-head">
         <div><p class="tag">In rotation</p><h2 id="shows-h">Shows I've worked on.</h2></div>
         <p>A look at some of the business, marketing, and healthcare podcasts I've supported through launch strategy,
           production, and ongoing management.</p>
       </div>
-      <ul class="crate reveal">
+      <ul class="crate">
         <li><img src="/assets/img/show-brand-gravity.webp" width="447" height="447" loading="lazy" decoding="async" alt="The Brand Gravity Show with Kaye Putnam, podcast cover">
           <span class="cap"><span class="name">The Brand Gravity Show</span><span class="cat">Business podcast</span></span></li>
         <li><img src="/assets/img/show-growth.webp" width="600" height="600" loading="lazy" decoding="async" alt="The Growth Show with Whitney Bateson, podcast cover">
@@ -724,18 +714,18 @@
         <li><img src="/assets/img/show-jaw-talk.webp" width="600" height="600" loading="lazy" decoding="async" alt="Jaw Talk with Dr. Tiffany Lamberton, podcast cover">
           <span class="cap"><span class="name">Jaw Talk</span><span class="cat">Healthcare podcast</span></span></li>
       </ul>
-      <p class="charts-line reveal">The podcasts I've worked on rank as high as the <b>top 2.5%</b> of podcasts globally.</p>
+      <p class="charts-line">The podcasts I've worked on rank as high as the <b>top 2.5%</b> of podcasts globally.</p>
     </div>
   </section>
 
   <!-- ===================== ABOUT THE OFFER ===================== -->
   <section class="sec notes dk" id="signal" aria-labelledby="signal-h">
     <div class="wrap">
-      <div class="notes-head reveal">
+      <div class="notes-head">
         <p class="tag">The Signal</p>
         <h2 id="signal-h">There's more to launching a podcast than recording your first episode.</h2>
       </div>
-      <div class="notes-cols reveal">
+      <div class="notes-cols">
         <div>
           <p class="lede">What are you going to talk about? How will the podcast support your business? Where will you host
             it? And how will you find the time to keep producing episodes alongside everything else you're already doing?</p>
@@ -748,7 +738,7 @@
             how you work before they ever reach out.</p>
         </div>
       </div>
-      <div class="payoff reveal">
+      <div class="payoff">
         <h3 class="payoff-h">What a podcast does for your business</h3>
         <ul class="payoff-list">
           <li><svg class="payoff-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="58" fill="#254B3D"/><circle cx="60" cy="60" r="51" fill="none" stroke="#F3EBDD" stroke-opacity="0.35" stroke-width="1"/><g fill="none" stroke="#F3EBDD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M60 52 L48 92 M60 52 L72 92 M51 81 H69 M54 70 H66"/><circle cx="60" cy="47" r="4.5" fill="#E0C08A" stroke="#E0C08A"/><path d="M49 38 a15 15 0 0 0 0 18 M71 38 a15 15 0 0 1 0 18" stroke="#E0C08A"/><path d="M42 31 a25 25 0 0 0 0 32 M78 31 a25 25 0 0 1 0 32" stroke="#E0C08A" stroke-opacity="0.7"/></g></svg><h4>Get found</h4>
@@ -768,7 +758,7 @@
   <section class="sec sleeve-back on-dark" id="included" aria-labelledby="sidea-h">
     <div class="wrap">
       <div class="side-a">
-        <div class="side-a-main reveal">
+        <div class="side-a-main">
           <p class="sides-intro">The Signal has two parts: the launch we build together, and the production process you keep afterward.</p>
           <p class="side-label"><span class="tag">Side A &middot; The build</span><span class="side-what">Your 6&ndash;8 week launch</span></p>
           <h2 id="sidea-h">Here's what we'll work on together.</h2>
@@ -785,7 +775,7 @@
         </div>
         <div class="side-a-disc"><svg class="disc" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><circle cx="200" cy="200" r="199" fill="#292622"/><circle cx="200" cy="200" r="76" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="79" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="82" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="85" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="88" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="91" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="94" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="97" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="100" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="103" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="106" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="109" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="112" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="115" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="118" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="121" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="124" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="127" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="130" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="133" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="136" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="139" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="142" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="145" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="148" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="151" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="154" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="157" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="160" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="163" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="166" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="169" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="172" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="175" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="178" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="181" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="184" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="187" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="190" fill="none" stroke="#F3EBDD" stroke-opacity="0.04" stroke-width="0.8"/><circle cx="200" cy="200" r="193" fill="none" stroke="#F3EBDD" stroke-opacity="0.07" stroke-width="0.8"/><circle cx="200" cy="200" r="104" fill="none" stroke="#151311" stroke-width="3.2"/><circle cx="200" cy="200" r="132" fill="none" stroke="#151311" stroke-width="3.2"/><circle cx="200" cy="200" r="161" fill="none" stroke="#151311" stroke-width="3.2"/><circle cx="200" cy="200" r="193" fill="none" stroke="#F3EBDD" stroke-opacity="0.12" stroke-width="1"/><path d="M200 200 L318 39 A199 199 0 0 1 378 118 Z" fill="#F3EBDD" fill-opacity="0.06"/><path d="M200 200 L82 361 A199 199 0 0 1 22 282 Z" fill="#F3EBDD" fill-opacity="0.05"/><circle cx="200" cy="200" r="68" fill="#742D47"/><circle cx="200" cy="200" r="61" fill="none" stroke="#C69B55" stroke-width="0.9"/><path id="lr-sa" d="M200 200 m-50 0 a50 50 0 1 1 100 0 a50 50 0 1 1 -100 0" fill="none"/><text font-family="DM Sans, sans-serif" font-size="7.6" font-weight="600" letter-spacing="2.4" fill="#C69B55"><textPath href="#lr-sa">THE SIGNAL · VOL. 01 · THE BUILD ·</textPath></text><text x="200" y="192" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="17" font-style="italic" fill="#F3EBDD">Side A</text><text x="200" y="224" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="7.5" font-weight="600" letter-spacing="2.2" fill="#C69B55">4 TRACKS</text><circle cx="200" cy="200" r="4.5" fill="#F3EBDD"/></svg></div>
       </div>
-      <div class="side-b reveal" id="handoff">
+      <div class="side-b" id="handoff">
         <figure class="polaroid">
           <span class="pin" aria-hidden="true"></span>
           <img src="/assets/img/recording-polaroid-620.webp" width="620" height="738" loading="lazy" decoding="async"
@@ -819,12 +809,12 @@
   <section class="sec producer dk" id="about" aria-labelledby="about-h">
     <p class="prod-ghost" aria-hidden="true">Priscilla</p>
     <div class="wrap prod-grid">
-      <figure class="portrait reveal">
+      <figure class="portrait">
         <img src="/assets/img/about-headshot-600.webp" srcset="/assets/img/about-headshot-600.webp 600w, /assets/img/about-headshot.webp 800w"
              sizes="(max-width: 860px) 380px, 40vw" width="600" height="900" loading="lazy" decoding="async"
              alt="Priscilla smiling, in a cream sweater">
       </figure>
-      <div class="prod-text reveal">
+      <div class="prod-text">
         <p class="tag">Produced by</p>
         <h2 id="about-h">Hi, I'm Priscilla.</h2>
         <p class="lede">I'm a business operations and marketing partner based in Iowa, and I've been working behind the
@@ -849,7 +839,7 @@
   <!-- ===================== INVESTMENT ===================== -->
   <section class="sec pricing dk" id="pricing" aria-labelledby="price-h">
     <div class="wrap">
-      <div class="ad reveal">
+      <div class="ad">
         <p class="ad-stamp" aria-hidden="true"><span>Only</span><b>5 spots</b></p>
         <div class="ad-strip"><span id="price-h">The Signal</span></div>
         <div class="ad-body">
@@ -886,8 +876,8 @@
   <!-- ===================== WHO IT'S FOR ===================== -->
   <section class="sec fit dk" id="fit" aria-labelledby="fit-h">
     <div class="wrap fit-grid">
-      <h2 id="fit-h" class="reveal">Is The Signal right for you?</h2>
-      <div class="fit-lists reveal">
+      <h2 id="fit-h">Is The Signal right for you?</h2>
+      <div class="fit-lists">
         <div><h3>We'd be a good fit if&hellip;</h3>
           <ul>
             <li>You run a service-based business or personal brand.</li>
@@ -924,10 +914,10 @@
   <!-- ===================== NEXT STEPS ===================== -->
   <section class="sec next dk" id="next" aria-labelledby="next-h">
     <div class="wrap">
-      <div class="next-head reveal">
+      <div class="next-head">
         <h2 id="next-h">How we'll get started.</h2>
       </div>
-      <ol class="cues reveal">
+      <ol class="cues">
         <li><h3>Get in touch</h3><p>Tell me a little about your business and what you're thinking for your podcast.</p></li>
         <li><h3>Let's talk</h3><p>We'll discuss your ideas, goals, and what you'd need from me.</p></li>
         <li><h3>Plan your project</h3><p>I'll send over your project details, deliverables, and proposed launch timeline.</p></li>
@@ -939,8 +929,8 @@
   <!-- ===================== QUESTIONS ===================== -->
   <section class="sec faq-sec dk" id="faq" aria-labelledby="faq-h">
     <div class="wrap faq-grid">
-      <h2 id="faq-h" class="reveal">Podcast launch questions</h2>
-      <div class="faq reveal">
+      <h2 id="faq-h">Podcast launch questions</h2>
+      <div class="faq">
         <details>
           <summary>How much does it cost to launch a podcast with you?</summary>
           <p>The Signal is $1,297 for the whole launch (the founding rate for the first five launches, after which it goes up to $1,997): show planning, cover art and branding, hosting and
@@ -980,7 +970,7 @@
   <!-- ===================== FINAL CTA ===================== -->
   <section class="sec closing" id="book" aria-labelledby="book-h">
     <div class="wrap">
-      <div class="closing-card reveal">
+      <div class="closing-card">
         <p class="tag">I take on a limited number of launches each month</p>
         <h2 id="book-h">Been thinking about starting a podcast?</h2>
         <p>I'd love to hear what you have in mind for your show and how I can help bring it together.</p>
@@ -1110,15 +1100,6 @@
   </aside>
 
   <script>
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const els = document.querySelectorAll('.reveal');
-    if (reduce) { els.forEach(e => e.classList.add('in')); }
-    else {
-      const io = new IntersectionObserver((ents) => {
-        ents.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-      els.forEach(e => io.observe(e));
-    }
     const hdr = document.getElementById('hdr');
     const onScroll = () => hdr.classList.toggle('stuck', window.scrollY > 60);
     onScroll(); addEventListener('scroll', onScroll, { passive: true });
