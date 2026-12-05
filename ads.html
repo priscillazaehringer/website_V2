@@ -8,11 +8,15 @@
   <!-- noindex while staging. Remove this tag at launch. -->
   <meta name="robots" content="noindex, nofollow">
   <title>The Lead Stream · Done-for-you Meta ads · Priscilla Zaehringer</title>
-  <meta name="description" content="The Lead Stream: an 8-week done-for-you Meta ad system for online business owners. I build it, run it, hand it off. Founding rate $1,297.">
+  <meta name="description" content="The Lead Stream: an 8-week done-for-you Meta ad system for online business owners. I build it, run it, hand it off. $1,297.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="The Lead Stream · Done-for-you Meta ads · Priscilla Zaehringer">
-  <meta property="og:description" content="The Lead Stream: an 8-week done-for-you Meta ad system for online business owners. I build it, run it, hand it off. Founding rate $1,297.">
+  <meta property="og:description" content="The Lead Stream: an 8-week done-for-you Meta ad system for online business owners. I build it, run it, hand it off. $1,297.">
   <meta property="og:url" content="https://priscillazaehringer.com/ads/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <!-- the two fonts every page paints with; preloaded so they are not discovered only after tokens.css parses -->
   <link rel="preload" href="/assets/fonts/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/golden-batch.woff2" as="font" type="font/woff2" crossorigin>
@@ -870,7 +874,7 @@
             a lot more people through the system in the same window.</p>
         </div>
         <div class="pricing reveal">
-          <div class="label">The Lead Stream · Founding rate</div>
+          <div class="label">The Lead Stream</div>
           <div class="price-row"><span class="price">$1,297</span></div>
           <ul>
             <li>Everything listed above</li>
@@ -985,8 +989,8 @@
         </details>
         <details class="faq-item">
           <summary>Can you build one for me?<span class="ico" aria-hidden="true">+</span></summary>
-          <p class="ans">Yes. If you don't have a lead magnet yet, we can create one together as part of the build, so your
-            ads have something genuinely worth signing up for.</p>
+          <p class="ans">Yes. If you don't have a lead magnet yet, we can build one together, though it's an add-on to the
+            core package rather than part of it. That way your ads have something genuinely worth signing up for.</p>
         </details>
         <details class="faq-item">
           <summary>Can I keep you on after launch?<span class="ico" aria-hidden="true">+</span></summary>
@@ -1054,7 +1058,7 @@
         </nav>
       </div>
       <div class="foot-bottom">
-        <span>© <span id="yr"></span> Priscilla Zaehringer. All rights reserved.</span>
+        <span>© <span id="yr"></span> Priscilla Zaehringer. All rights reserved. · <a href="/privacy.html">Privacy</a></span>
         <span>Your marketing, finally handled.</span>
       </div>
     </div>
@@ -1164,6 +1168,26 @@
     const hdr = document.getElementById('hdr');
     const onScroll = () => hdr.classList.toggle('stuck', window.scrollY > 60);
     onScroll(); addEventListener('scroll', onScroll, { passive: true });
+
+    /* Hero pointer parallax — layers drift by a per-element depth. Fine pointers only. */
+    const scene = document.querySelector('.hero-scene');
+    if (scene && !reduce && matchMedia('(pointer: fine)').matches) {
+      const layers = scene.querySelectorAll('[data-depth]');
+      const MAX = 16; // px of drift at the strongest depth
+      scene.addEventListener('pointermove', (e) => {
+        const r = scene.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;   // -0.5 .. 0.5
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        layers.forEach(l => {
+          const d = parseFloat(l.dataset.depth) || 0;
+          l.style.setProperty('--px', (-nx * MAX * d).toFixed(1) + 'px');
+          l.style.setProperty('--py', (-ny * MAX * d).toFixed(1) + 'px');
+        });
+      });
+      scene.addEventListener('pointerleave', () => layers.forEach(l => {
+        l.style.setProperty('--px', '0px'); l.style.setProperty('--py', '0px');
+      }));
+    }
 
     // Nav dropdowns: click to toggle (hover/focus handled in CSS), Escape + outside-click to close.
     const subs = document.querySelectorAll('.nav-item.has-sub');

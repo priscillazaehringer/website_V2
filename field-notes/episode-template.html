@@ -347,7 +347,7 @@
     .ep-nav .disabled { opacity:0.4; pointer-events:none; }
 
     /* ---- Sidebar ---- */
-    .post-side { display:flex; flex-direction:column; gap:var(--s-4); position:sticky; top:92px; }
+    .post-side { display:flex; flex-direction:column; gap:var(--s-4); position:sticky; top:calc(var(--stack-h) + 12px); }
     @media (max-width:940px){ .post-side { position:static; } }
     .card { background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:var(--s-4); }
     .side-bio { text-align:center; background:linear-gradient(180deg,#FFFFFF 0%,#FCE4EF 100%); }
@@ -461,6 +461,10 @@
     }
   </style>
   <link rel="stylesheet" href="/assets/css/finish.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -646,7 +650,7 @@
         </nav>
       </div>
       <div class="foot-bottom">
-        <span>© <span id="yr"></span> Priscilla Zaehringer. All rights reserved.</span>
+        <span>© <span id="yr"></span> Priscilla Zaehringer. All rights reserved. · <a href="/privacy.html">Privacy</a></span>
         <span>Your marketing, finally handled.</span>
       </div>
     </div>

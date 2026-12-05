@@ -79,7 +79,8 @@ height is not a constant: the promo bar wraps to two or three lines on a narrow
 screen. A few lines of JS keep `--stack-h` in sync with the measured height, and
 `body { padding-top: var(--stack-h) }` clears it. Do not hardcode a top padding
 to clear the header. If a first section needs extra air on top of that, add only
-the leftover slack (see `#top.section` in `episodes.html`).
+the leftover slack (see the `#top.section` rules in `episodes.html`, `ads.html`, and
+`privacy.html`).
 
 **The mobile menu.** Below 760px the desktop nav is hidden and `#navToggle`
 opens `#mobileMenu`, a panel that drops out of the header. The panel is
