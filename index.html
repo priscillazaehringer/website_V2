@@ -35,14 +35,16 @@
     @media (max-width: 900px) { .hero.has-video::before { background: rgba(37,75,61,0.86); } }
 
     /* who */
-    .who h2 { max-width: 18ch; }
-    .who-cols { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 96px); margin-top: clamp(36px, 4vw, 56px); }
-    .who-cols .body p { color: var(--muted); }
-    .turn { margin-top: clamp(56px, 7vw, 96px); }
-    .turn-statement { margin: 0; max-width: 26ch; font-family: var(--serif); font-size: clamp(1.8rem, 1.2rem + 2vw, 3rem); line-height: 1.12; color: var(--hi); }
-    .turn-close { margin: clamp(20px, 2.5vw, 28px) 0 0; font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem); color: var(--ink); max-width: 52ch; }
-    @media (max-width: 860px) { .who-cols { grid-template-columns: 1fr; } }
-
+    .story { max-width: 720px; }
+    .story h2 { max-width: 18ch; margin-bottom: clamp(28px, 3vw, 40px); }
+    .story .lede { font-size: clamp(1.15rem, 1rem + 0.5vw, 1.35rem); line-height: 1.55; color: var(--ink); }
+    .story p { color: var(--muted); font-size: 1.08rem; }
+    .thoughts { list-style: none; margin: 8px 0 32px; padding: 0; }
+    .thoughts li { margin: 0; padding: 14px 0 14px 22px; border-left: 2px solid var(--hi); font-family: var(--serif); font-style: italic;
+      font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.55rem); line-height: 1.3; color: var(--ink); }
+    .thoughts li + li { margin-top: 10px; }
+    .story .reframe { margin: clamp(40px, 5vw, 56px) 0 16px; font-family: var(--serif); font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.6rem);
+      line-height: 1.15; color: var(--hi); }
     /* offers */
     .offer-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 48px; flex-wrap: wrap; }
     .offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px); list-style: none; margin: clamp(48px, 6vw, 72px) 0 0; padding: 0; }
@@ -169,23 +171,24 @@
   <!-- ===================== WHO I WORK WITH ===================== -->
   <section class="sec who dk bg-ink" id="who" aria-labelledby="who-h">
     <div class="wrap">
-      <h2 id="who-h">Your business is growing. But you're still managing every moving piece.</h2>
-      <div class="who-cols">
-        <p class="lede">You have an offer that sells, clients who love working with you, and plenty of ideas for what's next.
-          What you don't have is the time to turn those ideas into marketing that's actually out in the world.</p>
-        <div class="body">
-          <p>Even with a team supporting you, you're still the one connecting the dots. The ads person needs something from
-            the web designer, your email funnel is halfway finished, and that podcast you've been wanting to launch is still
-            sitting in a Google Doc.</p>
-          <p>You don't want another project to manage. You want someone who can take ownership of your marketing and get
-            things out the door.</p>
-        </div>
-      </div>
-      <div class="turn">
-        <p class="turn-statement">For once, someone you can hand it to and not double-check.</p>
-        <p class="turn-close">Whichever way we work together, the root of it is the same. Things start moving, and they keep
-          moving. You get time back to think about your next offer or idea. And you have someone in your corner, so you're not
-          running it all on your own.</p>
+      <div class="story">
+        <h2 id="who-h">You've built something real. Your marketing hasn't caught up.</h2>
+        <p class="lede">You have an offer that sells and clients who love working with you. But behind the scenes, your
+          marketing is held together by one person: you.</p>
+        <p>Maybe you've hired help before. A VA who needed every step spelled out. A strategist who handed you a beautiful plan
+          and then disappeared. An ads person who's still waiting on something from your web designer. Now you're managing all
+          of them, and still doing half the work yourself.</p>
+        <p>Or maybe it's just you, writing captions at 9pm and wondering if any of it is working.</p>
+        <p>Either way, it probably sounds a lot like this:</p>
+        <ul class="thoughts">
+          <li>I know what I want to launch next. I just can't find the time to build it.</li>
+          <li>I'm tired of being the one who connects all the dots.</li>
+          <li>I'd hand this off tomorrow if I trusted someone to do it right.</li>
+        </ul>
+        <p class="reframe">You don't need another freelancer to manage.</p>
+        <p>You need one person who sees the whole picture, thinks a few steps ahead, and builds the systems that keep your
+          marketing moving: the strategy, the setup, and the tech behind it. Someone you can actually trust with it.</p>
+        <p>Then you get to go back to the work only you can do, and the ideas you haven't had time to chase.</p>
       </div>
     </div>
   </section>
