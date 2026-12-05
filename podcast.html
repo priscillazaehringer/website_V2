@@ -92,8 +92,6 @@
       font: 600 1rem/1 var(--sans); letter-spacing: 0.01em; text-decoration: none; cursor: pointer;
       transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
     .btn:hover { background: var(--mulberry); border-color: var(--mulberry); }
-    .btn .arr { font-size: 1.05em; transition: transform 0.2s ease; }
-    .btn:hover .arr { transform: translate(2px, -2px); }
     .btn-paper { background: var(--paper); color: var(--mulberry); border-color: var(--paper); }
     .btn-paper:hover { background: transparent; color: var(--paper); border-color: var(--paper); }
     .btn-gold { background: var(--gold); color: var(--ink); border-color: var(--gold); }
@@ -276,11 +274,6 @@
     .prod-text { grid-column: 7 / span 6; position: relative; z-index: 1; }
     .producer h2 { margin-bottom: 26px; }
     .producer .lede { font-size: clamp(1.1rem, 1rem + 0.4vw, 1.28rem); line-height: 1.55; }
-    .credits { display: flex; flex-wrap: wrap; gap: 16px 48px; margin: 32px 0 20px; }
-    .credits div { display: flex; flex-direction: column-reverse; gap: 6px; }
-    .credits dt { font-size: 0.9rem; color: var(--muted); }
-    .credits dd { margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(2rem, 1.5rem + 1.4vw, 2.8rem); line-height: 1;
-      color: var(--forest); font-variation-settings: 'SOFT' 100, 'WONK' 1; }
     @media (max-width: 860px) { .portrait { grid-column: 1 / span 10; max-width: 380px; } .prod-text { grid-column: 1 / -1; margin-top: 40px; } }
 
     /* ================= PRICING: the 70s print ad (the one deliberate box) ================= */
@@ -316,7 +309,7 @@
     .fit-lists li { position: relative; padding: 7px 0 7px 32px; }
     .fit-lists li::before { content: "+"; position: absolute; left: 0; top: 7px; width: 22px; height: 22px; border-radius: 50%;
       background: var(--forest); color: var(--paper); font: 600 0.95rem/22px var(--sans); text-align: center; }
-    .fit-lists .no li::before { content: "\2013"; background: var(--mulberry); }
+    .fit-lists .no p { margin: 0; color: var(--muted); }
     @media (max-width: 900px) { .fit-grid > h2, .fit-lists { grid-column: 1 / -1; } .fit-lists { margin-top: 36px; } }
     @media (max-width: 600px) { .fit-lists { grid-template-columns: 1fr; } }
 
@@ -330,34 +323,17 @@
     /* ================= UP NEXT ================= */
     .next-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px 64px; flex-wrap: wrap; }
     .next h2 { max-width: 12ch; }
-    .next-head > p { margin: 0; color: var(--muted); max-width: 40ch; }
-    .cues { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px); list-style: none;
-      margin: clamp(48px, 6vw, 72px) 0 0; padding: 0; counter-reset: c; }
-    .cues::before { content: ""; position: absolute; left: 32px; right: calc(25% - 8px); top: 31px; border-top: 2px dotted rgba(41,38,34,0.3); }
-    .cues li { position: relative; counter-increment: c; }
-    .cues li::before { content: counter(c); display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%;
-      background: var(--mulberry); color: var(--paper); font-family: var(--serif); font-weight: 600; font-size: 1.7rem;
-      font-variation-settings: 'SOFT' 100; margin-bottom: 20px; position: relative; }
-    .cues li:last-child::before { background: var(--forest); }
-    .cues h3 { font-weight: 600; font-variation-settings: 'SOFT' 100; font-size: 1.3rem; margin-bottom: 8px; }
-    .cues p { margin: 0; color: var(--muted); }
-    @media (max-width: 860px) { .cues { grid-template-columns: 1fr 1fr; } .cues::before { display: none; } }
-    @media (max-width: 480px) { .cues { grid-template-columns: 1fr; } }
+    .next-head > p { margin: 0; color: var(--muted); max-width: 52ch; }
 
     /* ================= QUESTIONS ================= */
     .faq-sec { padding-top: 0; }
     .faq-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 28px); }
     .faq-grid h2 { grid-column: 1 / span 4; font-size: clamp(2rem, 1.4rem + 2.2vw, 3.2rem); }
     .faq { grid-column: 6 / -1; }
-    .faq details { border-bottom: 2px dotted rgba(41,38,34,0.25); }
-    .faq summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 68px; padding: 16px 0;
-      cursor: pointer; list-style: none; font-family: var(--serif); font-weight: 520; font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
-      line-height: 1.35; font-variation-settings: 'SOFT' 100; }
-    .faq summary::-webkit-details-marker { display: none; }
-    .faq summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
-      background: var(--mulberry); color: var(--paper); font: 500 1.2rem/1 var(--sans); transition: transform 0.2s ease; }
-    .faq details[open] summary::after { transform: rotate(45deg); }
-    .faq details p { margin: 0; padding-bottom: 24px; max-width: 62ch; color: var(--muted); }
+    .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 36px clamp(28px, 4vw, 56px); }
+    .faq h3 { font-weight: 400; font-size: clamp(1.15rem, 1rem + 0.4vw, 1.35rem); line-height: 1.3; margin: 0 0 10px; }
+    .faq .qa p { margin: 0; color: var(--muted); }
+    @media (max-width: 600px) { .faq { grid-template-columns: 1fr; } }
     @media (max-width: 860px) { .faq-grid h2, .faq { grid-column: 1 / -1; } .faq { margin-top: 24px; } }
 
     /* ================= CLOSING: the record again ================= */
@@ -388,7 +364,6 @@
     .social-btn { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; border: 1px solid rgba(41,38,34,0.35);
       border-radius: 2px; font-size: 0.86rem; transition: border-color 0.15s, background 0.15s; }
     .social-btn:hover { border-color: var(--ink); background: rgba(41,38,34,0.04); }
-    .social-btn .ic { font-size: 1rem; line-height: 1; }
     .foot-explore { justify-self: end; }
     .foot-h { font: 600 0.76rem/1.3 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--forest);
       margin: 0 0 18px; padding-bottom: 8px; border-bottom: 1px solid var(--gold); display: inline-block; }
@@ -450,7 +425,6 @@
     /* ================= Dark-led page ================= */
     .dk { --ink: #F3EBDD; --muted: #D8CFC2; --rule: rgba(243,235,221,0.2); --hi: #E0C08A; color: var(--ink); }
     .dk .tag, .dk .link, .dk h2 em, .dk h3 em, .dk .note, .dk .charts-line b, .dk .notes-quote blockquote span,
-    .dk .credits dd { color: var(--hi); }
     .rotation { background: var(--mulberry); }
     .notes { background: #292622; isolation: isolate; }
     .producer { background: #292622; }
@@ -469,12 +443,6 @@
 
     .prod-ghost { color: rgba(243,235,221,0.05); }
     .fit-lists li::before { background: var(--hi); color: #292622; }
-    .fit-lists .no li::before { background: var(--mulberry); color: var(--paper); box-shadow: inset 0 0 0 1.5px rgba(243,235,221,0.5); }
-    .cues::before { border-top-color: rgba(243,235,221,0.3); }
-    .cues li::before { background: var(--mulberry); color: var(--paper); }
-    .cues li:last-child::before { background: var(--hi); color: #292622; }
-    .faq details { border-bottom-color: rgba(243,235,221,0.22); }
-    .faq summary::after { background: var(--hi); color: #292622; }
 
     /* the light moments: the print ad and the workbook band */
     .ad { --ink: #292622; --muted: #5E564C; --rule: rgba(41,38,34,0.18); color: var(--ink); box-shadow: 12px 12px 0 var(--gold); }
@@ -681,7 +649,7 @@
     </button>
     <div class="wrap hero-grid">
       <div class="hero-head">
-        <p class="tag">The Signal &middot; Done-for-you podcast launch</p>
+        <p class="tag">Done-for-you podcast launch</p>
         <h1 class="hero-h1">Start a podcast that supports your business.</h1>
       </div>
       <div class="hero-copy">
@@ -690,7 +658,7 @@
         <p class="lede">I'll help you develop your show, create the branding, set up the technology, and get it published.
           You'll also have a production process you can use long after we finish working together.</p>
         <div class="hero-cta">
-          <button type="button" class="btn btn-gold" data-open-inquiry>Let's talk about your podcast <span class="arr" aria-hidden="true">&#8599;</span></button>
+          <button type="button" class="btn btn-gold" data-open-inquiry>Let's talk about your podcast</button>
           <p class="hero-meta"><span>$1,297</span><span>6&ndash;8 week launch</span></p>
         </div>
       </div>
@@ -702,7 +670,7 @@
   <section class="sec rotation dk" id="shows" aria-labelledby="shows-h" style="padding-block: clamp(72px, 8vw, 112px);">
     <div class="wrap">
       <div class="rot-head">
-        <div><p class="tag">In rotation</p><h2 id="shows-h">Shows I've worked on.</h2></div>
+        <div><h2 id="shows-h">Shows I've worked on.</h2></div>
         <p>A look at some of the business, marketing, and healthcare podcasts I've supported through launch strategy,
           production, and ongoing management.</p>
       </div>
@@ -722,7 +690,6 @@
   <section class="sec notes dk" id="signal" aria-labelledby="signal-h">
     <div class="wrap">
       <div class="notes-head">
-        <p class="tag">The Signal</p>
         <h2 id="signal-h">There's more to launching a podcast than recording your first episode.</h2>
       </div>
       <div class="notes-cols">
@@ -760,16 +727,16 @@
       <div class="side-a">
         <div class="side-a-main">
           <p class="sides-intro">The Signal has two parts: the launch we build together, and the production process you keep afterward.</p>
-          <p class="side-label"><span class="tag">Side A &middot; The build</span><span class="side-what">Your 6&ndash;8 week launch</span></p>
+          <p class="side-label"><span class="tag">Side A</span><span class="side-what">Your 6&ndash;8 week launch</span></p>
           <h2 id="sidea-h">Here's what we'll work on together.</h2>
           <ol class="tracklist">
-            <li><div class="row"><span class="no" aria-hidden="true">01</span><h3>Podcast strategy</h3><span class="dots" aria-hidden="true"></span><span class="time">Weeks 1&ndash;2</span></div>
+            <li><div class="row"><span class="no" aria-hidden="true">A1</span><h3>Podcast strategy</h3><span class="dots" aria-hidden="true"></span><span class="time">Weeks 1&ndash;2</span></div>
               <p>We'll define your audience, podcast name, topics, format, publishing frequency, and how the show fits into your broader marketing strategy.</p></li>
-            <li><div class="row"><span class="no" aria-hidden="true">02</span><h3>Cover art &amp; branding</h3><span class="dots" aria-hidden="true"></span><span class="time">Weeks 2&ndash;4</span></div>
+            <li><div class="row"><span class="no" aria-hidden="true">A2</span><h3>Cover art &amp; branding</h3><span class="dots" aria-hidden="true"></span><span class="time">Weeks 2&ndash;4</span></div>
               <p>I'll create your podcast cover art and visual assets that complement your existing business branding.</p></li>
-            <li><div class="row"><span class="no" aria-hidden="true">03</span><h3>Hosting &amp; technical setup</h3><span class="dots" aria-hidden="true"></span><span class="time">Weeks 3&ndash;6</span></div>
+            <li><div class="row"><span class="no" aria-hidden="true">A3</span><h3>Hosting &amp; technical setup</h3><span class="dots" aria-hidden="true"></span><span class="time">Weeks 3&ndash;6</span></div>
               <p>I'll set up your podcast hosting, RSS feed, and distribution to Apple Podcasts, Spotify, and other major podcast directories. We'll also work through your equipment, recording setup, and production process.</p></li>
-            <li><div class="row"><span class="no" aria-hidden="true">04</span><h3>Launch preparation</h3><span class="dots" aria-hidden="true"></span><span class="time">Weeks 6&ndash;8</span></div>
+            <li><div class="row"><span class="no" aria-hidden="true">A4</span><h3>Launch preparation</h3><span class="dots" aria-hidden="true"></span><span class="time">Weeks 6&ndash;8</span></div>
               <p>I'll put together your launch schedule, promotional assets, and announcement emails, and coordinate getting your podcast live.</p></li>
           </ol>
         </div>
@@ -783,7 +750,7 @@
           <figcaption>mid-interview, headphones on</figcaption>
         </figure>
         <div>
-          <p class="side-label"><span class="tag">Side B &middot; The handoff</span><span class="side-what">What you keep after launch</span></p>
+          <p class="side-label"><span class="tag">Side B</span><span class="side-what">What you keep after launch</span></p>
           <h2>You won't be left figuring out how to produce your next episode.</h2>
           <p>Whether you plan to manage your podcast yourself, hand it over to a team member, or continue working with me,
             you'll have a documented process in place.</p>
@@ -815,7 +782,6 @@
              alt="Priscilla smiling, in a cream sweater">
       </figure>
       <div class="prod-text">
-        <p class="tag">Produced by</p>
         <h2 id="about-h">Hi, I'm Priscilla.</h2>
         <p class="lede">I'm a business operations and marketing partner based in Iowa, and I've been working behind the
           scenes of online businesses since 2020.</p>
@@ -827,10 +793,6 @@
           we can make production manageable for you and your team.</p>
         <p>I've produced over 300 episodes across business, marketing, and healthcare podcasts, and I still love seeing a show
           come together from its very first idea.</p>
-        <dl class="credits">
-          <div><dt>episodes produced</dt><dd>300+</dd></div>
-          <div><dt>behind the scenes since</dt><dd>2020</dd></div>
-        </dl>
         <a href="/about.html" class="link">More about me</a>
       </div>
     </div>
@@ -848,7 +810,7 @@
             <p class="price"><sup>$</sup>1,297</p>
             <p class="sub">A complete, done-for-you podcast launch.</p>
             <p class="rise">For the first 5 launches. After that, the price goes up to $1,997.</p>
-            <button type="button" class="btn btn-gold" data-open-inquiry>Let's talk about your podcast <span class="arr" aria-hidden="true">&#8599;</span></button>
+            <button type="button" class="btn btn-gold" data-open-inquiry>Let's talk about your podcast</button>
             <p class="plan"><b>Payment plans available.</b> After a quick call and your project proposal, you'll pay securely online through Stripe.</p>
           </div>
           <div class="ad-list">
@@ -886,13 +848,10 @@
             <li>You want help developing your show, not just setting up the technology.</li>
             <li>You have time to record episodes but need help with the rest.</li>
           </ul></div>
-        <div class="no"><h3>You might need something different if&hellip;</h3>
-          <ul>
-            <li>You already have an established podcast and only need production support.</li>
-            <li>You're looking to start a podcast primarily as a hobby.</li>
-            <li>You're primarily interested in sponsorship revenue.</li>
-            <li>You aren't sure you have the time to commit to recording yet.</li>
-          </ul></div>
+        <div class="no"><h3>When something else might suit you better</h3>
+          <p>If you already have an established podcast and only need production support, ongoing production is probably
+            the better fit. And if you're mostly after sponsorship revenue, starting a show as a hobby, or not sure you have
+            time to record yet, it's worth waiting until that changes.</p></div>
       </div>
     </div>
   </section>
@@ -902,12 +861,11 @@
   <section class="bonus" aria-labelledby="wb-h">
     <div class="wrap bonus-grid">
       <div>
-        <p class="tag">Free resource</p>
         <h2 id="wb-h">Would a podcast make sense for your business?</h2>
         <p>I created a short workbook to help you think through your podcast idea, your goals, and the time involved before
           committing to a launch.</p>
       </div>
-      <a href="#" class="btn" data-kit-optin>Get the free workbook <span class="arr" aria-hidden="true">&#8599;</span></a>
+      <a href="#" class="btn" data-kit-optin>Get the free workbook</a>
     </div>
   </section>
 
@@ -916,13 +874,10 @@
     <div class="wrap">
       <div class="next-head">
         <h2 id="next-h">How we'll get started.</h2>
+        <p class="lede next-copy">Tell me a little about your business and what you're thinking for your podcast. We'll talk
+          through your ideas, your goals, and what you'd need from me. Then I'll send over your project details, deliverables,
+          and a proposed launch timeline. Once we're booked, we start developing your show.</p>
       </div>
-      <ol class="cues">
-        <li><h3>Get in touch</h3><p>Tell me a little about your business and what you're thinking for your podcast.</p></li>
-        <li><h3>Let's talk</h3><p>We'll discuss your ideas, goals, and what you'd need from me.</p></li>
-        <li><h3>Plan your project</h3><p>I'll send over your project details, deliverables, and proposed launch timeline.</p></li>
-        <li><h3>Get to work</h3><p>Once we're booked, we'll start developing your show.</p></li>
-      </ol>
     </div>
   </section>
 
@@ -931,38 +886,32 @@
     <div class="wrap faq-grid">
       <h2 id="faq-h">Podcast launch questions</h2>
       <div class="faq">
-        <details>
-          <summary>How much does it cost to launch a podcast with you?</summary>
+        <div class="qa"><h3>How much does it cost to launch a podcast with you?</h3>
           <p>The Signal is $1,297 for the whole launch (the founding rate for the first five launches, after which it goes up to $1,997): show planning, cover art and branding, hosting and
             directory setup on Apple Podcasts, Spotify, and the other major platforms, a launch plan, and the
             workflows to keep publishing. Ongoing production after launch is optional and priced separately. Payment plans are available, just ask when you get in touch.</p>
-        </details>
-        <details>
-          <summary>Do I need any podcast experience?</summary>
+        </div>
+        <div class="qa"><h3>Do I need any podcast experience?</h3>
           <p>Not at all. Most of my clients are starting from scratch. I'll guide you through every decision,
             explain the process, and handle the technical side so you can focus on sharing your expertise.</p>
-        </details>
-        <details>
-          <summary>How long does it take to launch a podcast?</summary>
+        </div>
+        <div class="qa"><h3>How long does it take to launch a podcast?</h3>
           <p>Most podcast launches are completed in about six to eight weeks, though timelines can vary slightly
             depending on branding, scheduling, and how quickly we move through feedback.</p>
-        </details>
-        <details>
-          <summary>Do I need expensive equipment?</summary>
+        </div>
+        <div class="qa"><h3>Do I need expensive equipment?</h3>
           <p>No. You can sound great without expensive gear. I'll recommend equipment that fits your budget
             and help you set it up.</p>
-        </details>
-        <details>
-          <summary>Who owns everything when we're finished?</summary>
+        </div>
+        <div class="qa"><h3>Who owns everything when we're finished?</h3>
           <p>You do. Your podcast, artwork, hosting accounts, branding, workflows, templates, and systems all
             belong to you. Nothing lives in my accounts.</p>
-        </details>
-        <details>
-          <summary>What happens after we launch?</summary>
+        </div>
+        <div class="qa"><h3>What happens after we launch?</h3>
           <p>Once your podcast is live, you'll have everything you need to keep publishing confidently on your
             own. If you'd rather stay focused on your business, you can also continue with ongoing production
             support.</p>
-        </details>
+        </div>
       </div>
     </div>
   </section>
@@ -971,10 +920,10 @@
   <section class="sec closing" id="book" aria-labelledby="book-h">
     <div class="wrap">
       <div class="closing-card">
-        <p class="tag">I take on a limited number of launches each month</p>
         <h2 id="book-h">Been thinking about starting a podcast?</h2>
-        <p>I'd love to hear what you have in mind for your show and how I can help bring it together.</p>
-        <button type="button" class="btn" data-open-inquiry>Get in touch <span class="arr" aria-hidden="true">&#8599;</span></button>
+        <p>I'd love to hear what you have in mind for your show and how I can help bring it together. I take on a limited
+          number of launches each month.</p>
+        <button type="button" class="btn" data-open-inquiry>Get in touch</button>
       </div>
     </div>
   </section>
@@ -993,10 +942,10 @@
               owners plan their marketing and get it built.</p>
           </div>
           <div class="foot-social">
-            <a class="social-btn" href="https://www.instagram.com/cillaz.co/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📷</span>Come say hi on Instagram<span class="sr-only"> (opens in a new tab)</span></a>
-            <a class="social-btn" href="/field-notes.html"><span class="ic" aria-hidden="true">🎙️</span>My podcast, coming in 2027</a>
-            <a class="social-btn" href="https://www.facebook.com/pzaehringer" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">👋</span>Let's be friends on Facebook<span class="sr-only"> (opens in a new tab)</span></a>
-            <a class="social-btn" href="https://www.pinterest.com/priscillazaehringer/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📌</span>Pin along with me<span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="social-btn" href="https://www.instagram.com/cillaz.co/" target="_blank" rel="noopener">Come say hi on Instagram<span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="social-btn" href="/field-notes.html">My podcast, coming in 2027</a>
+            <a class="social-btn" href="https://www.facebook.com/pzaehringer" target="_blank" rel="noopener">Let's be friends on Facebook<span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="social-btn" href="https://www.pinterest.com/priscillazaehringer/" target="_blank" rel="noopener">Pin along with me<span class="sr-only"> (opens in a new tab)</span></a>
           </div>
         </div>
         <nav class="foot-explore" aria-label="Footer">
