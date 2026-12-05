@@ -39,12 +39,8 @@
     .who-cols { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 96px); margin-top: clamp(36px, 4vw, 56px); }
     .who-cols .body p { color: var(--muted); }
     .turn { margin-top: clamp(56px, 7vw, 96px); }
-    .turn-lead { margin: 0 0 18px; font-family: var(--serif); font-style: italic; font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem); color: var(--hi); }
-    .turn-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 56px); }
-    .turn-list li { padding-top: 18px; border-top: 2px solid var(--hi); font-family: var(--serif);
-      font-size: clamp(1.3rem, 1.05rem + 0.9vw, 1.8rem); line-height: 1.2; color: var(--ink); }
-    .turn-close { margin: clamp(32px, 4vw, 48px) 0 0; font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem); color: var(--ink); max-width: 52ch; }
-    @media (max-width: 760px) { .turn-list { grid-template-columns: 1fr; gap: 24px; } }
+    .turn-statement { margin: 0; max-width: 26ch; font-family: var(--serif); font-size: clamp(1.8rem, 1.2rem + 2vw, 3rem); line-height: 1.12; color: var(--hi); }
+    .turn-close { margin: clamp(20px, 2.5vw, 28px) 0 0; font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem); color: var(--ink); max-width: 52ch; }
     @media (max-width: 860px) { .who-cols { grid-template-columns: 1fr; } }
 
     /* offers */
@@ -186,13 +182,10 @@
         </div>
       </div>
       <div class="turn">
-        <p class="turn-lead">Picture the next six months:</p>
-        <ul class="turn-list">
-          <li>Your podcast is live, and new episodes go out every week.</li>
-          <li>Your email list grows while you're busy with clients.</li>
-          <li>You finally have room for the next big idea.</li>
-        </ul>
-        <p class="turn-close">That's what's possible when one person owns your marketing with you, from the plan to the launch.</p>
+        <p class="turn-statement">A marketing strategy that doesn't depend on social posts you threw together at the last minute.</p>
+        <p class="turn-close">We start at the top of your funnel: one steady source of content, like a podcast, that new people
+          can find and come back to every week. Your emails, social posts, and launches all run off of it, so your marketing
+          keeps moving, even on the weeks you're buried in client work.</p>
       </div>
     </div>
   </section>
