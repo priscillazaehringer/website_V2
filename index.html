@@ -44,7 +44,6 @@
 
     /* offers */
     .offer-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 48px; flex-wrap: wrap; }
-    .offer-head > p { margin: 0; color: var(--muted); max-width: 34ch; }
     .offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px); list-style: none; margin: clamp(48px, 6vw, 72px) 0 0; padding: 0; }
     .offers li { display: flex; flex-direction: column; padding-top: 26px; border-top: 3px solid var(--hi); }
     .offers li.featured { border-top-color: var(--paper); }
@@ -52,7 +51,9 @@
     .offers h3 { font-weight: 600; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
     .offers .meta { margin: 10px 0 16px; font-size: 0.92rem; font-weight: 600; color: var(--hi); }
     .offers p:not(.num):not(.meta) { color: var(--muted); flex: 1; }
-    .offers .link { margin-top: 8px; align-self: flex-start; }
+    .offers .btn { margin-top: 12px; align-self: flex-start; }
+    .btn-line { background: transparent; color: var(--paper); border-color: rgba(243,235,221,0.6); }
+    .btn-line:hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }
     @media (max-width: 900px) { .offers { grid-template-columns: 1fr; gap: 48px; } }
 
     /* testimonial */
@@ -189,24 +190,24 @@
     <div class="wrap">
       <div class="offer-head">
         <h2 id="offer-h">Ways to work with me</h2>
-        <p>Ongoing help, a podcast launch, or one project to start.</p>
       </div>
       <ul class="offers">
         <li>
           <figure class="offer-img"><img src="/assets/img/offer-cmo.webp" width="800" height="600" loading="lazy" decoding="async" alt="A woman at a wooden desk writing a plan in a notebook"></figure>
-          <h3>Fractional CMO</h3>
-          <p class="meta">Ongoing partnership &middot; Limited availability</p>
-          <p>A dedicated marketing partner who understands your business, helps you decide what to prioritize, and brings
-            those plans to life. You get both the strategy and the implementation, without having to manage it all yourself.</p>
-          <a href="/support.html" class="link">Explore ongoing support &#8594;</a>
+          <h3>Hand off your marketing</h3>
+          <p class="meta">Fractional CMO &middot; Limited availability</p>
+          <p>Each month we decide what matters most, like a launch, a new funnel, or your emails, and then I build it in the
+            tools you already use. Because I'm in it every month, you're not re-explaining your offers and your calendar to
+            someone new each time.</p>
+          <a href="/support.html" class="btn btn-line">Explore ongoing support</a>
         </li>
         <li class="featured">
           <figure class="offer-img"><img src="/assets/img/offer-signal.webp" width="800" height="600" loading="lazy" decoding="async" alt="A glowing red RECORDING sign in a recording studio"></figure>
-          <h3>The Signal: Podcast Launch</h3>
-          <p class="meta">6 to 8 weeks &middot; $1,297</p>
+          <h3>Launch a podcast</h3>
+          <p class="meta">The Signal &middot; 6 to 8 weeks &middot; $1,297</p>
           <p>Go from an idea for a podcast to a branded, published show. I'll guide you through the decisions, handle the
             technical setup, and put the systems in place to keep your podcast going long after launch.</p>
-          <a href="/podcast.html" class="link">See what's included &#8594;</a>
+          <a href="/podcast.html" class="btn btn-gold">See what's included</a>
         </li>
         <li>
           <figure class="offer-img"><img src="/assets/img/offer-project.webp" width="800" height="600" loading="lazy" decoding="async" alt="A hand writing in a spiral planner with highlighted notes"></figure>
@@ -214,7 +215,7 @@
           <p class="meta">Defined scope &middot; Upfront pricing</p>
           <p>Have a funnel, sales page, or email sequence you've been meaning to get off the ground? I'll take it from idea to
             implementation, with a clear scope, timeline, and price from the start.</p>
-          <a href="/support.html#ways" class="link">Explore project-based support &#8594;</a>
+          <a href="/support.html#ways" class="btn btn-line">Explore project-based support</a>
         </li>
       </ul>
     </div>
