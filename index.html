@@ -59,13 +59,15 @@
     }
     /* offers */
     .offer-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 48px; flex-wrap: wrap; }
-    .offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px); list-style: none; margin: clamp(48px, 6vw, 72px) 0 0; padding: 0; }
+    .offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px); list-style: none; margin: clamp(48px, 6vw, 72px) 0 0; padding: 0; }
     .offers li { display: flex; flex-direction: column; padding-top: 26px; border-top: 3px solid var(--hi); }
     .offers li.featured { border-top-color: var(--paper); }
     .offers .num { font-family: var(--serif); font-style: italic; font-size: 1.6rem; color: var(--hi); margin: 0 0 10px; }
     .offers h3 { font-weight: 600; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
     .offers .meta { margin: 10px 0 16px; font-size: 0.92rem; font-weight: 600; color: var(--hi); }
-    .offers p:not(.num):not(.meta) { color: var(--muted); flex: 1; }
+    .offers p:not(.num):not(.meta) { color: var(--muted); }
+    .offers li > p:last-of-type { flex: 1; }
+    .offers .also b { color: var(--paper); font-weight: 600; }
     .offers .btn { margin-top: 12px; align-self: flex-start; }
     @media (max-width: 900px) { .offers { grid-template-columns: 1fr; gap: 48px; } }
 
@@ -113,8 +115,8 @@
     .offer-img::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--hi); }
     .offers li.featured .offer-img::after { background: var(--paper); }
     .offers li:nth-child(1) .offer-img { border-radius: 999px 999px 0 0; }
-    .offers li:nth-child(3) .offer-img { border-radius: 0 0 999px 999px; }
-    .offers li:nth-child(3) .offer-img::after { top: 0; bottom: auto; }
+    .offers li:nth-child(2) .offer-img { border-radius: 0 0 999px 999px; }
+    .offers li:nth-child(2) .offer-img::after { top: 0; bottom: auto; }
     @media (prefers-reduced-motion: reduce) { .offer-img img { transition: none; } }
   </style>
 </head>
@@ -240,17 +242,18 @@
   <section class="sec dk bg-forest" id="offer" aria-labelledby="offer-h">
     <div class="wrap">
       <div class="offer-head">
-        <h2 id="offer-h">Three ways to hand it off</h2>
+        <h2 id="offer-h">How I can help</h2>
       </div>
       <ul class="offers">
         <li>
           <figure class="offer-img"><img src="/assets/img/offer-cmo.webp" width="800" height="600" loading="lazy" decoding="async" alt="A woman at a wooden desk writing a plan in a notebook"></figure>
           <h3>Hand off your marketing</h3>
-          <p class="meta">Fractional CMO &middot; Limited availability</p>
+          <p class="meta">Fractional CMO</p>
           <p>Each month we decide what matters most, like a launch, a new funnel, or your emails, and then I build it in the
-            tools you already use. Because I'm in it every month, you're not re-explaining your offers and your calendar to
-            someone new each time.</p>
-          <a href="/support.html" class="btn btn-gold">Explore ongoing support</a>
+            tools you already use. Because I'm in it every month, you're not re-explaining your offers to someone new each time.</p>
+          <p class="also"><b>Not ready for monthly?</b> Start with one project, like a funnel, sales page, or email sequence,
+            with a clear scope and price up front.</p>
+          <a href="/support.html" class="btn btn-gold">Explore marketing support</a>
         </li>
         <li class="featured">
           <figure class="offer-img"><img src="/assets/img/offer-signal.webp" width="800" height="600" loading="lazy" decoding="async" alt="A glowing red RECORDING sign in a recording studio"></figure>
@@ -259,14 +262,6 @@
           <p>Go from an idea for a podcast to a branded, published show. I'll guide you through the decisions, handle the
             technical setup, and put the systems in place to keep your podcast going long after launch.</p>
           <a href="/podcast.html" class="btn btn-gold">See what's included</a>
-        </li>
-        <li>
-          <figure class="offer-img"><img src="/assets/img/offer-project.webp" width="800" height="600" loading="lazy" decoding="async" alt="A hand writing in a spiral planner with highlighted notes"></figure>
-          <h3>Start with one project</h3>
-          <p class="meta">Defined scope &middot; Upfront pricing</p>
-          <p>Have a funnel, sales page, or email sequence you've been meaning to get off the ground? I'll take it from idea to
-            implementation, with a clear scope, timeline, and price from the start.</p>
-          <a href="/support.html#ways" class="btn btn-gold">Explore project-based support</a>
         </li>
       </ul>
     </div>
@@ -304,12 +299,12 @@
   <section class="wood-close" id="book" aria-labelledby="book-h">
     <div class="wrap">
       <div class="paper-card">
-        <h2 id="book-h">Ready for a marketing partner?</h2>
+        <h2 id="book-h">Your next stage of growth doesn't have to mean more work for you.</h2>
         <p>Tell me a little about your business, where you're headed, and what keeps getting pushed to next week. You
-          don't need to have it all figured out before reaching out.</p>
-        <p>I'll personally get back to you within two business days, and we can find a time to chat about what working
-          together could look like.</p>
-        <button type="button" class="btn" data-open-inquiry>Get in touch</button>
+          don't need to know exactly what kind of support you need before reaching out.</p>
+        <p>I'll personally get back to you within two business days, and we'll find a time to talk through your business,
+          what you need, and how I might be able to help.</p>
+        <button type="button" class="btn" data-open-inquiry>Let's talk about your business</button>
       </div>
     </div>
   </section>
