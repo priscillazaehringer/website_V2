@@ -1,0 +1,29 @@
+/* Header and footer: white, quiet, shared by every page. Loaded last so it wins over page styles. */
+.site-header { background: #FFFFFF; color: #292622; border-bottom: 1px solid rgba(41,38,34,0.1); }
+.site-header.stuck { box-shadow: 0 4px 18px rgba(41,38,34,0.08); }
+.nav { grid-template-columns: auto 1fr auto; }
+.wordmark { color: #292622; }
+.nav-center { justify-self: end; gap: 36px; margin-right: 12px; }
+.nav-center a { color: #292622; opacity: 0.78; }
+.nav-center a:hover, .nav-center a[aria-current] { opacity: 1; }
+.nav-center a[aria-current] { text-decoration-color: var(--mulberry); }
+.nav-pill { background: var(--forest); border-color: var(--forest); color: #FFFFFF; }
+.nav-pill:hover { background: var(--mulberry); border-color: var(--mulberry); color: #FFFFFF; }
+.nav-toggle { color: #292622; }
+.mobile-menu { background: #FFFFFF; border-top: 1px solid rgba(41,38,34,0.1); }
+.mm-link { color: #292622; border-bottom-color: rgba(41,38,34,0.12); }
+.mm-link[aria-current] { color: var(--mulberry); }
+.mm-cta { background: var(--forest); color: #FFFFFF; }
+
+.site-footer { background: #FFFFFF; color: #292622; border-top: 1px solid rgba(41,38,34,0.1);
+  --ink: #292622; --muted: #5E564C; --rule: rgba(41,38,34,0.14); --hi: var(--mulberry); }
+.site-footer a { color: #292622; }
+.foot-script { color: var(--mulberry) !important; }
+.foot-bio { color: #5E564C; }
+.social-btn { border-color: rgba(41,38,34,0.25); }
+.social-btn:hover { border-color: #292622; background: rgba(41,38,34,0.04); }
+.foot-h { color: var(--forest); border-bottom-color: var(--gold); }
+.explore-cols a:hover { color: var(--mulberry); }
+.back-to-top { color: var(--mulberry) !important; }
+.foot-bottom { border-top-color: rgba(41,38,34,0.12); color: #5E564C; }
+.foot-bottom a { color: #292622; }
