@@ -108,3 +108,12 @@ body { background: var(--paper); }
 .tint { background: #ECF0EB !important; --rule: rgba(37,75,61,0.16); }
 .tint .way-main { background: #FFFFFF; }
 .tint .snap-panel { background: #FFFFFF; }
+
+/* Workbook band with mockup */
+.bonus-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) !important; align-items: center; }
+.bonus-img { width: 100%; height: auto; display: block; }
+.bonus-copy .btn { margin-top: 24px; }
+@media (max-width: 760px) {
+  .bonus-grid { grid-template-columns: 1fr !important; }
+  .bonus-img { max-width: 440px; margin-inline: auto; }
+}
