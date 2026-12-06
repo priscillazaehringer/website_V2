@@ -155,7 +155,7 @@
     @media (max-width: 600px) { .halftone-close .paper-card { box-shadow: 8px 8px 0 #3E1626; } }
     .way-alt button.link { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; font-weight: 600; color: var(--hi); text-decoration: underline; text-underline-offset: 3px; }
     .photo-band { margin: 0; height: clamp(280px, 42vw, 560px); overflow: hidden; background: #292622; }
-    .photo-band img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 45%; }
+    .photo-band video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
   </style>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -296,9 +296,11 @@
     </div>
   </section>
 
-  <figure class="photo-band">
-    <img src="/assets/img/story-plan.webp" width="1600" height="900" loading="lazy" decoding="async" alt="">
-  </figure>
+  <div class="photo-band" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="metadata" poster="/assets/video/desk-notes-poster.webp">
+      <source src="/assets/video/desk-notes.mp4" type="video/mp4">
+    </video>
+  </div>
 
   <!-- ===================== EXAMPLES OF MY WORK ===================== -->
   <!-- Sources: stats = About page. Ads numbers = the client campaign on ads.html. Podcast rankings and agency
@@ -854,6 +856,10 @@
     }
   ]
 }
+  </script>
+  <script>
+    // Respect reduced motion: show the still frame instead of playing the desk video.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.photo-band video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
   </script>
 </body>
 </html>
