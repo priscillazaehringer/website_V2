@@ -25,9 +25,13 @@
       letter-spacing: -0.03em; font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144; max-width: 11ch; }
     .hero-foot { display: grid; gap: 28px; max-width: 560px; margin-top: clamp(28px, 3vw, 40px); }
     .hero .lede { max-width: 44ch; margin: 0; color: rgba(243,235,221,0.92); }
-    .hero-cta { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 26px; }
+    .hero-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
     .hero-cta .link { color: var(--paper); }
-    .hero .video-toggle { position: static; min-height: 40px; padding: 0 12px; font-size: 0.78rem; background: transparent; border-color: rgba(243,235,221,0.35); }
+    /* small, quiet pause control tucked into the lower-left corner */
+    .hero .video-toggle { left: var(--gutter); right: auto; bottom: 18px; width: 30px; height: 30px; min-height: 0; padding: 0;
+      justify-content: center; border-radius: 50%; background: transparent; border-color: rgba(243,235,221,0.3); opacity: 0.7; }
+    .hero .video-toggle:hover, .hero .video-toggle:focus-visible { opacity: 1; background: rgba(37,75,61,0.7); }
+    .hero .video-toggle .vt-icon { font-size: 0.6rem; }
     .hero .bg-video { object-position: 72% 40%; }
     .hero.has-video::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
       background: linear-gradient(90deg, rgba(37,75,61,0.96) 0%, rgba(37,75,61,0.86) 45%, rgba(37,75,61,0.45) 78%, rgba(37,75,61,0.25) 100%); }
@@ -165,12 +169,12 @@
         <div class="hero-cta">
           <button type="button" class="btn btn-gold" data-open-inquiry>Get in touch</button>
           <a href="#who" class="link">Who I work with</a>
-          <button type="button" class="video-toggle" aria-pressed="false">
-            <span class="vt-icon" aria-hidden="true">&#10074;&#10074;</span><span class="vt-label">Pause video</span>
-          </button>
         </div>
       </div>
     </div>
+    <button type="button" class="video-toggle" aria-pressed="false" title="Pause video">
+      <span class="vt-icon" aria-hidden="true">&#10074;&#10074;</span><span class="vt-label sr-only">Pause video</span>
+    </button>
   </section>
 
   <!-- ===================== WHO I WORK WITH ===================== -->
@@ -180,13 +184,13 @@
         <div class="story-a">
           <figure class="pic"><img src="/assets/img/story-desk.webp" alt="" width="1600" height="900" style="object-position: 80% 50%" loading="lazy" decoding="async"></figure>
           <div>
-            <h2 id="who-h">Your business is growing, but your marketing hasn't caught up.</h2>
+            <h2 id="who-h">Your business has grown. Your marketing is still a one-person show.</h2>
             <p class="lede">You have an offer that sells and clients who love working with you. But behind the scenes, your
               marketing is held together by one person: YOU.</p>
             <p>Maybe you've hired help before. <b>The VA</b> needed every step spelled out. <b>The strategist</b> handed you a
-              beautiful plan and disappeared. <b>The ads person</b> is still waiting on your web designer. And now you're managing
+              beautiful plan and disappeared. <b>The ads person</b> is waiting on the web designer, who's waiting on you. And now you're managing
               all of them while doing half the work yourself.</p>
-            <p class="solo">Or maybe it's just YOU, writing Instagram captions at 9pm and wondering if any of it is working.</p>
+            <p class="solo">Or maybe it's just YOU. Filming the video you didn't want to make. Writing the caption at 9pm. Wondering if any of it will ever bring in a client.</p>
           </div>
         </div>
         <div class="story-c">
@@ -197,7 +201,7 @@
           </div>
           <figure class="pic"><img src="/assets/img/story-plan.webp" alt="" width="1600" height="900" style="object-position: 60% 50%" loading="lazy" decoding="async"></figure>
         </div>
-        <p class="payoff">Then you get to go back to the work only you can do, and the ideas you haven't had time to chase.</p>
+        <p class="payoff">Then you get to go back to the work only you can do, and log off in time for dinner.</p>
       </div>
     </div>
   </section>
@@ -552,7 +556,7 @@
       if (!v || !b) return;
       const set = (paused) => {
         b.setAttribute('aria-pressed', paused ? 'true' : 'false');
-        b.querySelector('.vt-label').textContent = paused ? 'Play video' : 'Pause video';
+        b.querySelector('.vt-label').textContent = b.title = paused ? 'Play video' : 'Pause video';
         b.querySelector('.vt-icon').innerHTML = paused ? '&#9654;' : '&#10074;&#10074;';
       };
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.pause(); v.removeAttribute('autoplay'); b.hidden = true; return; }
