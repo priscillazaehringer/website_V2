@@ -507,6 +507,11 @@
       align-items: center; padding: 28px 0; border-top: 1px solid rgba(243,235,221,0.18); }
     .payoff-list li:last-child { border-bottom: 1px solid rgba(243,235,221,0.18); }
     .payoff-no { font-family: var(--serif); font-style: italic; font-size: clamp(2.2rem, 1.6rem + 2vw, 3.4rem); line-height: 1; color: #E0C08A; }
+    .answer-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(32px, 5vw, 80px); align-items: center; margin-top: clamp(36px, 4vw, 52px); }
+    .answer-grid .answer-lead { margin-top: 0; }
+    .answer-pic { margin: 0; border-radius: 999px 999px 0 0; overflow: hidden; }
+    .answer-pic img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+    @media (max-width: 760px) { .answer-grid { grid-template-columns: 1fr; } .answer-pic { max-width: 360px; } }
     .answer-lead { margin: clamp(36px, 4vw, 52px) 0 0; font-family: var(--serif); font-size: clamp(1.4rem, 1.15rem + 0.9vw, 2rem); line-height: 1.2; color: #E0C08A; }
     .answer-lead + .answer { margin-top: 16px; }
     .answer-close { margin: 24px 0 0; max-width: 60ch; font-size: clamp(1.12rem, 1rem + 0.45vw, 1.32rem); line-height: 1.6; color: #F3EBDD; font-weight: 600; }
@@ -622,11 +627,17 @@
         <li>What equipment and technology do you actually need?</li>
         <li>How are you going to keep up with it alongside everything else you're doing?</li>
       </ul>
-      <p class="answer-lead">These are all things we'll figure out together.</p>
-      <p class="answer">I'll help you develop a podcast that makes sense for your business and take care of everything from the
-        strategy and branding to the technical setup and launch. We'll also establish a production process that fits your
-        schedule, your team, and the way you already run your business.</p>
-      <p class="answer-close">I don't just want to help you launch a podcast. I want to help you build one that's worth continuing.</p>
+      <div class="answer-grid">
+        <div>
+        <p class="answer-lead">These are all things we'll figure out together.</p>
+        <p class="answer">I'll help you develop a podcast that makes sense for your business and take care of everything from the
+          strategy and branding to the technical setup and launch. We'll also establish a production process that fits your
+          schedule, your team, and the way you already run your business.</p>
+        <p class="answer-close">I don't just want to help you launch a podcast. I want to help you build one that's worth continuing.</p>
+        </div>
+        <figure class="answer-pic"><img src="/assets/img/podcast-recording.webp" width="900" height="1125" loading="lazy" decoding="async"
+          alt="A smiling woman recording a podcast at a wooden table with a microphone and her phone"></figure>
+      </div>
       <div class="payoff">
         <h3 class="payoff-h">Give potential clients a reason to get to know you long before they're ready to hire you.</h3>
         <ul class="payoff-list">
