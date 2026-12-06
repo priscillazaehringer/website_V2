@@ -60,14 +60,12 @@
 
     /* off the clock: a page from a photo album */
     .offclock { background: var(--paper); color: var(--ink); --muted: #5E564C; }
-    .album-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+    .album-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
     .album-text h2 { margin-bottom: 28px; color: var(--ink); }
     .album-text p { color: var(--muted); }
     .album-text p.lede { color: var(--ink); }
-    .album { list-style: none; margin: 0; padding: 12px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; }
-    .snap figure { margin: 0; }
-    .snap img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
-    .snap figcaption { padding: 10px 0 0; font-family: 'Caveat', cursive; font-weight: 600; font-size: 1.35rem; line-height: 1.1; color: #3E3A35; }
+    .off-photo { margin: 0; max-width: 560px; justify-self: end; width: 100%; }
+    .off-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
     .few-wrap { margin-top: clamp(64px, 8vw, 104px); padding-top: clamp(36px, 4vw, 52px); border-top: 1px solid rgba(41,38,34,0.18); }
     .few { font-family: 'Caveat', cursive; font-weight: 600; font-size: clamp(1.8rem, 1.5rem + 1vw, 2.3rem); line-height: 1; margin: 0 0 20px; color: var(--mulberry); }
     .few-list { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: clamp(32px, 5vw, 72px); }
@@ -75,10 +73,9 @@
     .few-list li::before { content: "\2726"; position: absolute; left: 0; top: 10px; color: var(--gold); font-size: 0.9rem; }
     @media (max-width: 900px) {
       .album-grid { grid-template-columns: 1fr; }
-      .album { max-width: 520px; }
+      .off-photo { justify-self: start; max-width: 460px; }
       .few-list { columns: 1; }
     }
-    @media (max-width: 480px) { .album { gap: 20px 18px; } .snap figcaption { font-size: 1.1rem; } }
 
     /* closing: mulberry with a vintage halftone overlay fading in from the corners */
     .feather-close { position: relative; background: var(--mulberry); padding-block: clamp(96px, 12vw, 168px); overflow: hidden; isolation: isolate; }
@@ -222,20 +219,10 @@
               veteran family. Fun fact: my husband and our youngest share a birthday! We also have a dog named Moose, a cat named
               Kitty, and a bearded dragon named Draco.</p>
         </div>
-        <ul class="album" aria-label="A few snapshots">
-          <li class="snap snap-1"><figure>
-            <img src="/assets/img/life-adventure.webp" width="600" height="600" loading="lazy" decoding="async" alt="Wooden stairs climbing out of a cave toward sunlit autumn trees">
-</figure></li>
-          <li class="snap snap-2"><figure>
-            <img src="/assets/img/life-football.webp" width="600" height="600" loading="lazy" decoding="async" alt="Priscilla's hand with a Vikings club wristband above the stadium field">
-</figure></li>
-          <li class="snap snap-3"><figure>
-            <img src="/assets/img/life-chalk.webp" width="600" height="600" loading="lazy" decoding="async" alt="A chalk drawing of the Madonna in a blue veil, made by Priscilla's oldest child">
-</figure></li>
-          <li class="snap snap-4"><figure>
-            <img src="/assets/img/life-disney.webp" width="600" height="600" loading="lazy" decoding="async" alt="Cinderella Castle at Walt Disney World under a blue sky">
-</figure></li>
-        </ul>
+        <figure class="off-photo">
+          <img src="/assets/img/life-adventure.webp" width="600" height="600" loading="lazy" decoding="async"
+               alt="Wooden stairs climbing out of a cave toward sunlit autumn trees">
+        </figure>
       </div>
       <div class="few-wrap">
         <h3 class="few">A few other things about me:</h3>
