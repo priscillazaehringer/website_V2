@@ -447,11 +447,6 @@
     .bonus { background: var(--paper); }
     .site-footer { background: #1F1C19; }
 
-    /* the one patterned section: fine record grooves spreading from the right */
-    .notes::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-      background: repeating-radial-gradient(circle at 92% 55%, rgba(224,192,138,0.15) 0 1px, transparent 1.5px 7px);
-      -webkit-mask-image: radial-gradient(circle at 92% 55%, #000 0%, rgba(0,0,0,0.85) 35%, transparent 75%);
-              mask-image: radial-gradient(circle at 92% 55%, #000 0%, rgba(0,0,0,0.85) 35%, transparent 75%); }
     .notes-quote::before { opacity: 0.8; }
 
     .prod-ghost { color: rgba(243,235,221,0.05); }
@@ -578,6 +573,19 @@
     .keep-grid li li { padding: 6px 0; color: #EAE2D4; }
     .keep-note { margin: clamp(40px, 5vw, 60px) 0 0; color: #F3EBDD; font-family: var(--serif); font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.6rem); }
     @media (max-width: 700px) { .keep-grid { grid-template-columns: 1fr; } }
+    /* ================= Light sections (cream) ================= */
+    .light { background: var(--paper) !important; color: var(--ink); --muted: #5E564C; --hi: var(--mulberry); }
+    .light h2, .light h3, .light h4 { color: var(--ink); }
+    .notes.light .q-list li { color: var(--ink); border-top-color: var(--rule); }
+    .notes.light .answer, .notes.light .payoff-list p { color: var(--muted); }
+    .notes.light .answer-lead { color: var(--mulberry); }
+    .notes.light .answer-close, .notes.light .payoff-h, .notes.light .payoff-list h4 { color: var(--ink); }
+    .notes.light .payoff-no { color: var(--mulberry); }
+    .notes.light .payoff-list li, .notes.light .payoff-list li:last-child { border-color: var(--rule); }
+    .answer-grid { grid-template-columns: 1fr; }
+    .producer.light .lede { color: var(--ink); }
+    .producer.light .link { color: var(--mulberry); }
+    .producer .portrait img { border-radius: 0; aspect-ratio: 4 / 5; object-position: 40% 30%; }
   </style>
 </head>
 <body>
@@ -665,7 +673,7 @@
   </section>
 
   <!-- ===================== ABOUT THE OFFER ===================== -->
-  <section class="sec notes dk" id="signal" aria-labelledby="signal-h">
+  <section class="sec notes light" id="signal" aria-labelledby="signal-h">
     <div class="wrap">
       <div class="notes-head">
         <h2 id="signal-h">There's more to launching a podcast than recording your first episode.</h2>
@@ -684,8 +692,6 @@
           schedule, your team, and the way you already run your business.</p>
         <p class="answer-close">I don't just want to help you launch a podcast. I want to help you build one that's worth continuing.</p>
         </div>
-        <figure class="answer-pic"><img src="/assets/img/recording-polaroid-620.webp" width="620" height="738" loading="lazy" decoding="async"
-          alt="Priscilla in headphones on a recorded video call, seen on her laptop screen"></figure>
       </div>
       <div class="payoff">
         <h3 class="payoff-h">Give potential clients a reason to get to know you long before they're ready to hire you.</h3>
@@ -782,13 +788,11 @@
   </figure>
 
   <!-- ===================== PRODUCED BY ===================== -->
-  <section class="sec producer dk" id="about" aria-labelledby="about-h">
-    <p class="prod-ghost" aria-hidden="true">Priscilla</p>
+  <section class="sec producer light" id="about" aria-labelledby="about-h">
     <div class="wrap prod-grid">
       <figure class="portrait">
-        <img src="/assets/img/about-headshot-600.webp" srcset="/assets/img/about-headshot-600.webp 600w, /assets/img/about-headshot.webp 800w"
-             sizes="(max-width: 860px) 380px, 40vw" width="600" height="900" loading="lazy" decoding="async"
-             alt="Priscilla smiling, in a cream sweater">
+        <img src="/assets/img/recording-polaroid-620.webp" width="620" height="738" loading="lazy" decoding="async"
+             alt="Priscilla in headphones on a recorded video call, seen on her laptop screen">
       </figure>
       <div class="prod-text">
         <h2 id="about-h">Hi, I'm Priscilla.</h2>
