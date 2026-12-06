@@ -593,8 +593,13 @@
       <div class="container nav">
         <a href="/" class="wordmark">Priscilla Zaehringer</a>
         <nav class="nav-center" aria-label="Main">
-          <a href="/support.html">Fractional CMO</a>
-          <a href="/podcast.html">Podcast launch</a>
+          <div class="nav-item has-sub">
+            <button type="button" class="nav-link" aria-expanded="false" aria-controls="servicesMenu">Services <span class="caret" aria-hidden="true"></span></button>
+            <div class="sub-menu" id="servicesMenu">
+              <a href="/support.html">1:1 marketing support</a>
+              <a href="/podcast.html">Podcast launch</a>
+            </div>
+          </div>
           <a href="/about.html">About</a>
           <a href="/field-notes.html">Field notes</a>
         </nav>
@@ -610,8 +615,9 @@
         <div class="mm-inner">
           <nav class="mm-nav" aria-label="Mobile">
             <a class="mm-link" href="/">Home</a>
-            <a class="mm-link" href="/support.html">Fractional CMO</a>
-            <a class="mm-link" href="/podcast.html">Podcast launch</a>
+            <p class="mm-label">Services</p>
+            <a class="mm-link mm-sub" href="/support.html">1:1 marketing support</a>
+            <a class="mm-link mm-sub" href="/podcast.html">Podcast launch</a>
             <a class="mm-link" href="/about.html">About</a>
             <a class="mm-link" href="/field-notes.html">Field notes</a>
             <button type="button" class="mm-cta" data-open-inquiry>Get in touch</button>
@@ -1041,7 +1047,7 @@
         </div>
         <nav class="foot-links" aria-label="Footer">
           <a href="/">Home</a>
-          <a href="/support.html">Fractional CMO</a>
+          <a href="/support.html">1:1 marketing support</a>
           <a href="/podcast.html">Podcast launch</a>
           <a href="/about.html">About</a>
           <a href="/field-notes.html">Field notes</a>
@@ -1059,7 +1065,6 @@
     <div class="drawer-inner">
       <button type="button" class="drawer-close" data-close-inquiry aria-label="Close">&times;</button>
       <div class="drawer-head">
-        <p class="eyebrow"><span class="heart">&#9829;</span>Start here</p>
         <h2 id="inquiryTitle">Let's build your lead system.</h2>
         <p>Tell me a little about your business and where you're stuck.</p>
       </div>

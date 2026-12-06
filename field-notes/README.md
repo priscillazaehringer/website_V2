@@ -6,11 +6,11 @@ How the podcast pages fit together and how to publish a new episode.
 
 | File | What it is |
 | --- | --- |
-| `/field-notes.html` | Show home: hero, "The Latest" (featured newest + list), signup |
-| `/episodes.html` | Full archive ("Show Notes") — searchable grid of every episode |
+| `/field-notes.html` | Show home: hero with signup, what the show is, topics, host, closing signup. Add a "Latest episodes" section above the closing at launch |
+| `/episodes.html` | Show notes archive. Until launch it shows an "Until then" list; replace that section with the episode list (newest first) |
 | `/field-notes/episode-template.html` | The template you copy for each new episode |
 | `/field-notes/<slug>.html` | One page per published episode |
-| `/partials/sidebar.html` | **Shared** episode sidebar (bio, offers, favorite tools, newsletter) |
+| `/partials/sidebar.html` | **Shared** episode sidebar (bio, 1:1 support, podcast launch, newsletter) |
 
 **Publishing model:** the site is on Vercel with no build step, so **pushing to `main` deploys live in ~30 seconds**. (Everything is `noindex` until launch.)
 

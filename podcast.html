@@ -618,8 +618,13 @@
       <div class="container nav">
         <a href="/" class="wordmark">Priscilla Zaehringer</a>
         <nav class="nav-center" aria-label="Main">
-          <a href="/support.html">Fractional CMO</a>
-          <a href="/podcast.html">Podcast launch</a>
+          <div class="nav-item has-sub">
+            <button type="button" class="nav-link" aria-expanded="false" aria-controls="servicesMenu">Services <span class="caret" aria-hidden="true"></span></button>
+            <div class="sub-menu" id="servicesMenu">
+              <a href="/support.html">1:1 marketing support</a>
+              <a href="/podcast.html">Podcast launch</a>
+            </div>
+          </div>
           <a href="/about.html">About</a>
           <a href="/field-notes.html">Field notes</a>
         </nav>
@@ -635,8 +640,9 @@
         <div class="mm-inner">
           <nav class="mm-nav" aria-label="Mobile">
             <a class="mm-link" href="/">Home</a>
-            <a class="mm-link" href="/support.html">Fractional CMO</a>
-            <a class="mm-link" href="/podcast.html">Podcast launch</a>
+            <p class="mm-label">Services</p>
+            <a class="mm-link mm-sub" href="/support.html">1:1 marketing support</a>
+            <a class="mm-link mm-sub" href="/podcast.html">Podcast launch</a>
             <a class="mm-link" href="/about.html">About</a>
             <a class="mm-link" href="/field-notes.html">Field notes</a>
             <button type="button" class="mm-cta" data-open-inquiry>Get in touch</button>
@@ -969,7 +975,7 @@
         </div>
         <nav class="foot-links" aria-label="Footer">
           <a href="/">Home</a>
-          <a href="/support.html">Fractional CMO</a>
+          <a href="/support.html">1:1 marketing support</a>
           <a href="/podcast.html">Podcast launch</a>
           <a href="/about.html">About</a>
           <a href="/field-notes.html">Field notes</a>
@@ -987,7 +993,6 @@
     <div class="drawer-inner">
       <button type="button" class="drawer-close" data-close-inquiry aria-label="Close">&times;</button>
       <div class="drawer-head">
-        <p class="eyebrow"><span class="heart">&#9829;</span>Start here</p>
         <h2 id="inquiryTitle">Tell me about your show.</h2>
         <p>Share a little about you and the show you want to build.</p>
       </div>
@@ -1056,8 +1061,6 @@
           <h3>Got it, thank you!</h3>
           <p>I'll read this and get back to you within two business days. If it looks like a fit, I'll send over
             a few times for a call.</p>
-          <p>In the meantime, come say hi on
-            <a href="https://www.instagram.com/cillaz.co/" target="_blank" rel="noopener">Instagram<span class="sr-only"> (opens in a new tab)</span></a>.</p>
         </div>
       </form>
     </div>
