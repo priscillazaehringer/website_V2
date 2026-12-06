@@ -296,7 +296,7 @@ conic-gradient(#1C3A2F 25%, var(--forest) 0 50%, #1C3A2F 0 75%, var(--forest) 0)
 .rows p { margin: 0; color: var(--muted); }
 .rows a.row-link { display: block; text-decoration: none; color: var(--ink); }
 .rows a.row-link:hover h3 { color: var(--mulberry); }
-.pull { margin: clamp(28px, 4vw, 44px) 0 0; padding-left: 20px; border-left: 2px solid var(--gold); font-family: var(--serif);
+.pull { margin: clamp(28px, 4vw, 44px) 0 0; font-family: var(--serif);
   font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.9rem); line-height: 1.25; color: var(--ink); font-variation-settings: 'SOFT' 100, 'WONK' 1; }
 .notify { display: flex; flex-wrap: wrap; gap: 10px; max-width: 520px; margin: 0; }
 .notify input { flex: 1 1 240px; min-height: 56px; padding: 0 16px; border: 1px solid rgba(41,38,34,0.3); border-radius: 2px; background: #FFFFFF; font: inherit; color: #292622; }
