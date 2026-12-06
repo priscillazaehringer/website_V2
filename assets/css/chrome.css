@@ -70,7 +70,8 @@ button.link { background: none; border: 0; padding: 0; font: inherit; font-weigh
    ================================================================== */
 .bg-paper + .bg-paper::before, .light + .light::before, .sec-light + .sec-light::before { display: none !important; }
 body { background: var(--paper); }
-.bg-paper + .bg-paper:not(.bonus), .light + .light:not(.bonus), .sec-light + .sec-light { padding-top: clamp(24px, 3vw, 48px) !important; }
+.bg-paper + .bg-paper:not(.bonus):not(.tint), .light + .light:not(.bonus):not(.tint), .sec-light + .sec-light:not(.tint) { padding-top: clamp(24px, 3vw, 48px) !important; }
+.tint + .sec { padding-top: var(--sec) !important; }
 /* simple pages */
 .rows, .rows li { border: 0 !important; }
 .rows li { padding: 0 0 26px !important; }
@@ -102,3 +103,8 @@ body { background: var(--paper); }
 /* episode template */
 .timestamps, .timestamps li { border: 0 !important; }
 .timestamps li { padding: 6px 0 !important; }
+
+/* Soft sage sections: alternate with white so sections read as separate without lines */
+.tint { background: #ECF0EB !important; --rule: rgba(37,75,61,0.16); }
+.tint .way-main { background: #FFFFFF; }
+.tint .snap-panel { background: #FFFFFF; }
