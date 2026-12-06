@@ -511,8 +511,6 @@
     .payoff { margin-top: clamp(64px, 8vw, 104px); }
     .payoff-sec .payoff { margin-top: 0; }
     .payoff-sec .payoff-h { max-width: 24ch; }
-    .photo-band { margin: 0; height: clamp(240px, 36vw, 480px); overflow: hidden; background: #292622; }
-    .photo-band video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
     .payoff-h { margin: 0 0 clamp(32px, 4vw, 48px); max-width: 28ch; font-family: var(--serif); font-weight: 400;
       font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.7rem); line-height: 1.15; color: #FAF9F6; }
     .payoff-list { list-style: none; margin: 0; padding: 0; }
@@ -731,14 +729,8 @@
     </div>
   </section>
 
-  <div class="photo-band" aria-hidden="true">
-    <video autoplay muted loop playsinline preload="metadata" poster="/assets/video/mic-poster.webp">
-      <source src="/assets/video/mic.mp4" type="video/mp4">
-    </video>
-  </div>
-
   <!-- ===================== WHY A PODCAST ===================== -->
-  <section class="tint sec notes light payoff-sec" aria-labelledby="payoff-h">
+  <section class="sec notes light payoff-sec" aria-labelledby="payoff-h">
     <div class="wrap">
       <div class="payoff">
         <h2 class="payoff-h" id="payoff-h">Give potential clients a reason to get to know you long before they're ready to hire you.</h2>
@@ -755,7 +747,7 @@
   </section>
 
   <!-- ===================== SIDE A: the launch, as cards ===================== -->
-  <section class="sec side-a-sec light" id="included" aria-labelledby="sidea-h">
+  <section class="tint sec side-a-sec light" id="included" aria-labelledby="sidea-h">
     <div class="wrap">
       <div class="phase-grid">
       <h2 id="sidea-h">Here's how we'll get your podcast up and running.</h2>
@@ -791,7 +783,7 @@
   </section>
 
   <!-- ===================== SIDE B: what you keep, as cards ===================== -->
-  <section class="tint sec side-b-sec light" id="handoff" aria-labelledby="sideb-h">
+  <section class="sec side-b-sec light" id="handoff" aria-labelledby="sideb-h">
     <div class="wrap">
       <div class="keep-head">
         <div>
@@ -830,7 +822,7 @@
   </figure>
 
   <!-- ===================== PRODUCED BY ===================== -->
-  <section class="sec producer light" id="about" aria-labelledby="about-h">
+  <section class="tint sec producer light" id="about" aria-labelledby="about-h">
     <div class="wrap prod-grid">
       <figure class="portrait">
         <img src="/assets/img/recording-polaroid-620.webp" width="620" height="738" loading="lazy" decoding="async"
@@ -854,7 +846,7 @@
   </section>
 
   <!-- ===================== INVESTMENT ===================== -->
-  <section class="tint sec pricing light" id="pricing" aria-labelledby="price-h">
+  <section class="sec pricing light" id="pricing" aria-labelledby="price-h">
     <div class="wrap cost">
       <div class="cost-price">
         <h2 id="price-h">What it costs</h2>
@@ -877,7 +869,7 @@
   </section>
 
   <!-- ===================== WHO IT'S FOR ===================== -->
-  <section class="sec fit light" id="fit" aria-labelledby="fit-h">
+  <section class="tint sec fit light" id="fit" aria-labelledby="fit-h">
     <div class="wrap fit-grid">
       <h2 id="fit-h">Is The Signal right for you?</h2>
       <div class="fit-lists">
@@ -898,7 +890,7 @@
   </section>
 
   <!-- ===================== GET STARTED ===================== -->
-  <section class="tint sec start-sec light" id="start" aria-labelledby="next-h">
+  <section class="sec start-sec light" id="start" aria-labelledby="next-h">
     <div class="wrap start">
       <h2 id="next-h">How we'll get started</h2>
       <div class="start-copy">
@@ -913,7 +905,7 @@
   </section>
 
   <!-- ===================== FREE WORKBOOK ===================== -->
-  <section class="bonus light" aria-labelledby="wb-h">
+  <section class="tint bonus light" aria-labelledby="wb-h">
     <div class="wrap bonus-grid">
       <img class="bonus-img" src="/assets/img/workbook-mockup.webp" width="982" height="657" alt="Pages from the Start a Podcast workbook" loading="lazy" decoding="async">
       <div class="bonus-copy">
@@ -1400,8 +1392,5 @@
     })();
   </script>
   <!-- ============ /Workbook opt-in modal ============ -->
-  <script>
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.photo-band video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
-  </script>
 </body>
 </html>
