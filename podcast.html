@@ -308,7 +308,7 @@
     @media (max-width: 600px) { .fit-lists { grid-template-columns: 1fr; } }
     .start { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 20px clamp(32px, 6vw, 96px);
       margin-top: clamp(64px, 8vw, 104px); padding-top: clamp(40px, 5vw, 64px); border-top: 1px solid rgba(250,249,246,0.22); }
-    .start h3 { margin: 0; font-weight: 600; font-size: clamp(1.8rem, 1.3rem + 1.6vw, 2.6rem); line-height: 1.05; font-variation-settings: 'SOFT' 100, 'WONK' 1; }
+    .start h2, .start h3 { margin: 0; font-weight: 600; font-size: clamp(1.8rem, 1.3rem + 1.6vw, 2.6rem); line-height: 1.05; font-variation-settings: 'SOFT' 100, 'WONK' 1; }
     .start-copy p { color: var(--muted); max-width: 58ch; }
     .start-copy .lede { color: #FAF9F6; }
     .start-copy .btn { margin-top: 10px; }
@@ -591,7 +591,10 @@
     .side-b-sec.light .keep-grid li li { color: var(--muted); }
     .pricing.light .cost h2 { font: 400 clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem)/1.1 var(--serif); letter-spacing: 0; text-transform: none; color: var(--ink); margin: 0 0 18px; }
     .pricing.light .price, .pricing.light .price-for { color: var(--ink); }
-    .pricing.light .price .cur { color: var(--mulberry); }
+    .pricing.light .price .cur { color: var(--ink); }
+    @media (max-width: 860px) { .cost { grid-template-columns: 1fr !important; align-items: start !important; } }
+    .start-sec .start-copy .lede { color: var(--ink); }
+    .start-sec .start { margin-top: 0; }
     .pricing.light .price-note { color: var(--mulberry); font-weight: 500; }
     .pricing.light .cost-text { border-color: var(--rule); }
     .pricing.light .cost-text p { color: var(--muted); }
@@ -875,22 +878,26 @@
             the better fit. And if you're mostly after sponsorship revenue, starting a show as a hobby, or not sure you have
             time to record yet, it's worth waiting until that changes.</p></div>
       </div>
-      <div class="start">
-        <h3 id="next-h">How we'll get started</h3>
-        <div class="start-copy">
-          <p class="lede">Tell me a little about your business and what you're thinking for your podcast. You don't need to have a
-            name picked out or a list of episodes planned.</p>
-          <p>We'll hop on a call to talk through your ideas, what you want your podcast to accomplish, and how I can help. From
-            there, I'll send you a proposal outlining the deliverables, investment, and proposed launch timeline.</p>
-          <p>Once we're booked, we'll get to work on your show.</p>
-          <button type="button" class="btn" data-open-inquiry>Let's talk about your podcast</button>
-        </div>
+    </div>
+  </section>
+
+  <!-- ===================== GET STARTED ===================== -->
+  <section class="tint sec start-sec light" id="start" aria-labelledby="next-h">
+    <div class="wrap start">
+      <h2 id="next-h">How we'll get started</h2>
+      <div class="start-copy">
+        <p class="lede">Tell me a little about your business and what you're thinking for your podcast. You don't need to have a
+          name picked out or a list of episodes planned.</p>
+        <p>We'll hop on a call to talk through your ideas, what you want your podcast to accomplish, and how I can help. From
+          there, I'll send you a proposal outlining the deliverables, investment, and proposed launch timeline.</p>
+        <p>Once we're booked, we'll get to work on your show.</p>
+        <button type="button" class="btn" data-open-inquiry>Let's talk about your podcast</button>
       </div>
     </div>
   </section>
 
   <!-- ===================== FREE WORKBOOK ===================== -->
-  <section class="tint bonus light" aria-labelledby="wb-h">
+  <section class="bonus light" aria-labelledby="wb-h">
     <div class="wrap bonus-grid">
       <img class="bonus-img" src="/assets/img/workbook-mockup.webp" width="982" height="657" alt="Pages from the Start a Podcast workbook" loading="lazy" decoding="async">
       <div class="bonus-copy">
