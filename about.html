@@ -22,15 +22,12 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <style>
     /* ================= About (on the shared Signal system) ================= */
-    /* hero: solid forest, text + photo */
-    .hero { padding-block: clamp(64px, 8vw, 120px); }
-    .hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 7vw, 112px); align-items: center; }
+    /* hero: solid forest, centered text */
+    .hero { padding-block: clamp(110px, 12vw, 180px) clamp(80px, 9vw, 140px); }
+    .hero-center { text-align: center; display: flex; flex-direction: column; align-items: center; }
     .hero h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(3rem, 1.2rem + 6vw, 6.8rem); line-height: 0.98; letter-spacing: -0.03em;
       font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144; }
-    .hero .lede { max-width: 40ch; margin: 24px 0 32px; }
-    .hero-photo { margin: 0; }
-    .hero-photo img { width: 100%; aspect-ratio: 4 / 5.2; object-fit: cover; object-position: 50% 30%; border-radius: 999px 999px 0 0; }
-    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } .hero-photo { max-width: 340px; } }
+    .hero .lede { max-width: 44ch; margin: 24px auto 32px; }
 
     /* story */
     .story-wrap { max-width: 760px; }
@@ -39,10 +36,11 @@
     .story .cred { color: var(--hi); font-weight: 600; }
 
     /* proof */
-    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; list-style: none; margin: 0; padding: 0; }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; list-style: none; margin: clamp(56px, 7vw, 96px) 0 0; padding: clamp(36px, 4vw, 52px) 0 0;
+      border-top: 1px solid rgba(243,235,221,0.18); }
     .stats b { display: block; font-family: var(--serif); font-weight: 600; font-size: clamp(3rem, 2rem + 3.4vw, 5.4rem); line-height: 0.95;
       letter-spacing: -0.03em; font-variation-settings: 'SOFT' 100, 'WONK' 1; color: var(--hi); }
-    .stats span { display: block; margin-top: 10px; color: var(--ink); }
+    .stats span { display: block; margin-top: 10px; color: var(--muted); font-size: 0.98rem; }
     @media (max-width: 760px) { .stats { grid-template-columns: 1fr 1fr; row-gap: 40px; } }
 
     /* working with me */
@@ -55,33 +53,35 @@
     .work-grid p.lede { color: var(--ink); }
     @media (max-width: 860px) { .work-grid { grid-template-columns: 1fr; } .portrait { max-width: 340px; } }
 
-    /* beliefs */
-    .beliefs-head h2 { max-width: 18ch; }
-    .beliefs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(28px, 3.5vw, 48px); list-style: none; margin: clamp(48px, 6vw, 72px) 0 0; padding: 0; }
-    .belief-art { display: block; width: clamp(84px, 7vw, 104px); height: auto; margin-bottom: 22px; }
-    .beliefs h3 { font-weight: 600; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.6rem); margin-bottom: 14px; }
-    .beliefs p { margin: 0; color: var(--muted); }
-    @media (max-width: 1100px) { .beliefs { grid-template-columns: 1fr 1fr; row-gap: 56px; } }
-    @media (max-width: 600px) { .beliefs { grid-template-columns: 1fr; gap: 44px; } }
-
-    /* off the clock: a board of pinned Polaroids */
-    .offclock-head h2 { margin-bottom: 32px; }
-    .off-cols { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 88px); }
-    .off-cols p:not(.lede) { color: var(--muted); }
-    .few { font-size: 1.3rem; font-weight: 600; font-variation-settings: 'SOFT' 100; margin-bottom: 14px; color: var(--hi); }
-    .few-list { list-style: none; margin: 0; padding: 0; }
-    .few-list li { position: relative; padding: 10px 0 10px 24px; border-bottom: 1px solid rgba(243,235,221,0.12); color: var(--muted); }
-    .few-list li::before { content: ""; position: absolute; left: 2px; top: 1.15em; width: 8px; height: 8px; border-radius: 50%; background: var(--hi); }
-    @media (max-width: 860px) { .off-cols { grid-template-columns: 1fr; } }
-    .board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); list-style: none;
-      margin: clamp(56px, 7vw, 88px) 0 0; padding: 0; }
-    .board .polaroid { rotate: -3deg; }
-    .board li:nth-child(2) .polaroid { rotate: 2.5deg; translate: 0 18px; }
-    .board li:nth-child(3) .polaroid { rotate: -1.5deg; }
-    .board li:nth-child(4) .polaroid { rotate: 3.5deg; translate: 0 12px; }
-    .board .polaroid img { aspect-ratio: 1; object-fit: cover; }
-    .board .polaroid figcaption { font-size: 1.25rem; }
-    @media (max-width: 860px) { .board { grid-template-columns: 1fr 1fr; row-gap: 44px; } }
+    /* off the clock: a page from a photo album */
+    .offclock { background: var(--paper); color: var(--ink); --muted: #5E564C; }
+    .album-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+    .album-text h2 { margin-bottom: 28px; color: var(--ink); }
+    .album-text p { color: var(--muted); }
+    .album-text p.lede { color: var(--ink); }
+    .album { list-style: none; margin: 0; padding: 12px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; }
+    .snap figure { position: relative; margin: 0; padding: 12px 12px 0; background: #FFFDF8; box-shadow: 0 1px 2px rgba(41,38,34,0.12), 0 10px 24px rgba(41,38,34,0.10); }
+    .snap figure::before { content: ""; position: absolute; top: -12px; left: 50%; width: 92px; height: 26px; margin-left: -46px;
+      background: rgba(224,192,138,0.55); rotate: -3deg; }
+    .snap img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+    .snap figcaption { padding: 10px 4px 14px; text-align: center; font-family: 'Caveat', cursive; font-weight: 600; font-size: 1.35rem; line-height: 1.1; color: #3E3A35; }
+    .snap-1 { rotate: -3deg; }
+    .snap-2 { rotate: 2.5deg; width: 84%; justify-self: end; margin-top: 56px; }
+    .snap-2 figure::before { rotate: 4deg; left: 30%; }
+    .snap-3 { rotate: 1.5deg; width: 88%; margin-top: -20px; justify-self: center; }
+    .snap-4 { rotate: -2deg; margin-top: 18px; }
+    .snap-4 figure::before { rotate: -6deg; left: 62%; }
+    .few-wrap { margin-top: clamp(64px, 8vw, 104px); padding-top: clamp(36px, 4vw, 52px); border-top: 1px dashed rgba(41,38,34,0.25); }
+    .few { font-family: 'Caveat', cursive; font-weight: 600; font-size: clamp(1.8rem, 1.5rem + 1vw, 2.3rem); line-height: 1; margin: 0 0 20px; color: var(--mulberry); }
+    .few-list { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: clamp(32px, 5vw, 72px); }
+    .few-list li { break-inside: avoid; position: relative; padding: 10px 0 10px 26px; color: var(--muted); }
+    .few-list li::before { content: "\2726"; position: absolute; left: 0; top: 10px; color: var(--gold); font-size: 0.9rem; }
+    @media (max-width: 900px) {
+      .album-grid { grid-template-columns: 1fr; }
+      .album { max-width: 520px; }
+      .few-list { columns: 1; }
+    }
+    @media (max-width: 480px) { .album { gap: 20px 18px; } .snap figcaption { font-size: 1.1rem; } .snap-2 { margin-top: 36px; } }
 
     /* closing: mulberry with a vintage halftone overlay fading in from the corners */
     .feather-close { position: relative; background: var(--mulberry); padding-block: clamp(96px, 12vw, 168px); overflow: hidden; isolation: isolate; }
@@ -137,48 +137,33 @@
 
   <!-- ===================== HERO ===================== -->
   <section class="hero dk bg-forest" id="top" aria-labelledby="hero-h">
-    <div class="wrap hero-grid">
+    <div class="wrap hero-center">
       <div class="hero-text">
         <h1 id="hero-h">Hi, I'm Priscilla.</h1>
-        <p class="lede">I'm a marketing and operations person from Iowa, which is a long way of saying I help small business
-          owners plan their marketing and then actually get it built.</p>
+        <p class="lede">I'm a marketing and operations partner from Iowa, which is a long way of saying I help small business
+          owners figure out what they want to do with their marketing and then actually get it done.</p>
         <button type="button" class="btn btn-gold" data-open-inquiry>Get in touch</button>
       </div>
-      <figure class="hero-photo">
-        <img src="/assets/img/about-hero-alt-760.webp"
-             srcset="/assets/img/about-hero-alt-560.webp 560w, /assets/img/about-hero-alt-760.webp 760w, /assets/img/about-hero-alt.webp 1000w"
-             sizes="(max-width: 860px) 80vw, 36vw" width="760" height="1016" fetchpriority="high" decoding="async"
-             alt="Priscilla walking away through a wildflower field, holding a straw hat in the evening light">
-      </figure>
     </div>
   </section>
 
   <!-- ===================== STORY ===================== -->
   <section class="sec story dk bg-ink" id="story" aria-labelledby="story-h">
-    <div class="wrap story-wrap">
-      <div>
-        <h2 id="story-h">How I got here</h2>
-        <p class="lede">Since 2020, I've been working behind the scenes of other people's businesses, starting as an Online
-          Business Manager. It didn't take long to realize how much I enjoyed it.</p>
-        <p>That's also how I got into podcasting. I started by editing episodes and eventually took on everything from planning
-          podcast launches and coordinating guests to managing ongoing production. Over the years, my work expanded into email
-          marketing, building funnels, managing Meta ads, and creating systems that made life a little easier for my clients.</p>
-        <p>What I love most about my work is the variety. I get to be both creative and analytical, work with some really great
-          people, and help bring their ideas to life.</p>
-        <p>Today, I work closely with a small group of business owners, providing ongoing marketing and operational support,
-          <a href="/podcast.html">done-for-you podcast launches</a>, and <a href="/support.html">individual projects</a>.</p>
-        <p>I genuinely enjoy getting to know the people I work with, understanding their businesses, and becoming someone they
-          can count on.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== PROOF ===================== -->
-  <!-- Numbers confirmed with Priscilla (years is an estimate — adjust anytime). -->
-  <section class="sec dk bg-forest" id="proof" aria-label="By the numbers" style="padding-block: clamp(64px, 8vw, 112px);">
     <div class="wrap">
-      <ul class="stats">
-        <li><b>6+</b><span>Years doing this work</span></li>
+      <div class="story-wrap">
+        <h2 id="story-h">How I got here</h2>
+        <p class="lede">I finished my MBA in 2020 and started working online as an Online Business Manager. I quickly realized
+          how much I enjoyed working behind the scenes of other people's businesses.</p>
+        <p>I got into podcasting by editing episodes and eventually took on everything from launching new shows to coordinating
+          guests and managing ongoing production. Over the years, my work expanded into email marketing, building funnels,
+          managing Meta ads, and setting up the systems that support all of it.</p>
+        <p>What I love most about my work is the variety. I get to be creative, analytical, and technical, sometimes all within
+          the same afternoon.</p>
+        <p>Today, I work closely with a small group of business owners, providing ongoing marketing and operational support,
+          <a href="/podcast.html">done-for-you podcast launches</a>, and <a href="/support.html">individual project support</a>.</p>
+      </div>
+      <ul class="stats" aria-label="By the numbers">
+        <li><b>6+</b><span>Years in business</span></li>
         <li><b>40+</b><span>Meta campaigns managed</span></li>
         <li><b>300+</b><span>Podcast episodes produced</span></li>
         <li><b>30+</b><span>Funnels &amp; systems built</span></li>
@@ -187,7 +172,7 @@
   </section>
 
   <!-- ===================== WORKING WITH ME ===================== -->
-  <section class="sec work dk bg-ink" id="partner" aria-labelledby="work-h">
+  <section class="sec work dk bg-forest" id="partner" aria-labelledby="work-h">
     <div class="wrap work-grid">
       <figure class="portrait">
         <img src="/assets/img/about-headshot-600.webp" srcset="/assets/img/about-headshot-600.webp 600w, /assets/img/about-headshot.webp 800w"
@@ -195,86 +180,61 @@
       </figure>
       <div>
         <h2 id="work-h">What working with me is like</h2>
-        <p class="lede">I'm naturally a curious person. I like knowing how things work, figuring out why something isn't working,
-          and finding better ways to do things. I'm also pretty detail-oriented, which comes in handy with the kind of work I do.</p>
+        <p class="lede">I'm naturally curious and pretty detail-oriented. I'm usually the person who notices a broken link,
+          wonders why an automation isn't working, or finds something we could be doing a little more efficiently.</p>
         <p>One of my favorite things about working with business owners is being able to take something off their plate so they
           don't have to think about it anymore.</p>
-        <p>I intentionally keep my client list small because I want to have the time to really get to know you, your business,
-          and how you like to work. When you hire me, you're working directly with me.</p>
-        <p>I'm also a big believer in open and honest communication. If I don't think something makes sense for your business
-          right now, I'll tell you. I'm mindful of the money you're investing in your business, and I want you to feel good about
-          where it's going.</p>
-        <p>And while I take my work seriously, I don't think everything needs to be so serious. I enjoy getting to know my
-          clients as people, sharing a good laugh, and celebrating the little wins along the way.</p>
+        <p>I intentionally keep my client list small. I want to know your business, understand how you like to work, and be
+          someone you can count on. When you hire me, you're working directly with me.</p>
+        <p>I'll also tell you if I don't think something is worth your time or money. I know how much goes into running a small
+          business, and I don't take that lightly.</p>
+        <p>And while I take my work seriously, I don't think everything needs to be so serious. I enjoy a good laugh and genuinely
+          love getting to know my clients as people.</p>
       </div>
     </div>
   </section>
 
-  <!-- ===================== BELIEFS ===================== -->
-  <section class="sec dk bg-mulberry" id="beliefs" aria-labelledby="beliefs-h">
-    <div class="wrap">
-      <div class="beliefs-head"><h2 id="beliefs-h">A few things I firmly believe</h2></div>
-      <ul class="beliefs">
-        <li><svg class="belief-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="58" fill="#254B3D"/><circle cx="60" cy="60" r="51" fill="none" stroke="#F3EBDD" stroke-opacity=".35"/><g fill="none" stroke="#F3EBDD" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="48" y="28" width="24" height="40" rx="12" fill="#E0C08A" stroke="#E0C08A"/><path d="M53 40h14M53 48h14M53 56h14" stroke="#254B3D" stroke-width="2.2"/><path d="M40 58a20 20 0 0 0 40 0M60 78v12M48 92h24"/></g></svg>
-          <h3>Your podcast doesn't need sponsors to be successful.</h3>
-          <p>For business owners, there's so much value in having a space where people can get to know you, hear how you think, and learn from you before they ever inquire about working with you.</p></li>
-        <li><svg class="belief-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="58" fill="#292622"/><circle cx="60" cy="60" r="51" fill="none" stroke="#F3EBDD" stroke-opacity=".35"/><g fill="none" stroke="#F3EBDD" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M30 62 L88 36 L74 86 L60 70 Z" fill="#E0C08A" stroke="#E0C08A"/><path d="M88 36 L60 70 L58 84" stroke="#292622" stroke-width="2.2"/><path d="M24 80c8-2 14-6 20-12M20 92c10-2 18-6 26-14" stroke="#F3EBDD" stroke-opacity=".7" stroke-dasharray="3 5"/></g></svg>
-          <h3>You don't have to have everything figured out before you start.</h3>
-          <p>I've seen business owners spend months overthinking a project that could already be out in the world. Sometimes, the best thing you can do is get it up and running, see what happens, and make adjustments along the way.</p></li>
-        <li><svg class="belief-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="58" fill="#254B3D"/><circle cx="60" cy="60" r="51" fill="none" stroke="#F3EBDD" stroke-opacity=".35"/><g fill="none" stroke="#F3EBDD" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M34 54v32h52V54"/><path d="M30 54l6-18h48l6 18z" fill="#E0C08A" stroke="#E0C08A"/><path d="M42 36v18M54 36v18M66 36v18M78 36v18" stroke="#292622" stroke-width="2"/><path d="M52 86V68h16v18"/><rect x="72" y="62" width="10" height="10" rx="1"/></g></svg>
-          <h3>Small businesses deserve good marketing support, too.</h3>
-          <p>You shouldn't need a full-time marketing team to have someone who understands your business and can help you move things forward. I know how much time, money, and energy goes into running a small business, and I don't take that lightly.</p></li>
-        <li><svg class="belief-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="58" fill="#C69B55"/><circle cx="60" cy="60" r="51" fill="none" stroke="#292622" stroke-opacity=".35"/><g fill="none" stroke="#292622" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="36" y="28" width="48" height="64" rx="4" fill="#F3EBDD" stroke="#F3EBDD"/><g stroke="#292622" stroke-width="2.4"><rect x="43" y="38" width="9" height="9" rx="1.5"/><path d="M45 42l2.5 3 5-7" stroke="#742D47" stroke-width="3"/><path d="M58 43h18"/><rect x="43" y="56" width="9" height="9" rx="1.5"/><path d="M58 61h18" stroke-opacity=".35"/><rect x="43" y="74" width="9" height="9" rx="1.5"/><path d="M58 79h18" stroke-opacity=".35"/></g></g></svg>
-          <h3>You don't need to do all the things.</h3>
-          <p>Just because another business owner is doing something doesn't mean you need to be doing it, too. I'd much rather help you figure out what makes sense for your business, your budget, and the amount of time you actually have.</p></li>
-      </ul>
-    </div>
-  </section>
-
   <!-- ===================== OFF THE CLOCK ===================== -->
-  <section class="sec offclock dk bg-ink" id="offclock" aria-labelledby="off-h">
+<section class="sec offclock" id="offclock" aria-labelledby="off-h">
     <div class="wrap">
-      <div class="offclock-head">
-        <h2 id="off-h">When I'm not working</h2>
-        <div class="off-cols">
-          <div>
-            <p class="lede">I love squeezing as many adventures as I can into my calendar. Football games (go Vikings and
+      <div class="album-grid">
+        <div class="album-text">
+          <h2 id="off-h">When I'm not working</h2>
+          <p class="lede">I love squeezing as many adventures as I can into my calendar. Football games (go Vikings and
               Hawkeyes!), shelling on the beach, hiking in the mountains, and our annual trip to Disney World. 🏰</p>
             <p>I'm a mom of three, all in very different stages of life, so I'm in a constant state of feeling overwhelmed while
               reminding myself to slow down and live in the moment.</p>
             <p>My husband and I have known each other since middle school (middle school sweethearts?!), and we're a proud
               veteran family. Fun fact: my husband and our youngest share a birthday! We also have a dog named Moose, a cat named
               Kitty, and a bearded dragon named Draco.</p>
-          </div>
-          <div>
-            <h3 class="few">A few other things about me:</h3>
-            <ul class="few-list">
+        </div>
+        <ul class="album" aria-label="A few snapshots">
+          <li class="snap snap-1"><figure>
+            <img src="/assets/img/life-adventure.webp" width="600" height="600" loading="lazy" decoding="async" alt="Wooden stairs climbing out of a cave toward sunlit autumn trees">
+            <figcaption>always up for an adventure</figcaption></figure></li>
+          <li class="snap snap-2"><figure>
+            <img src="/assets/img/life-football.webp" width="600" height="600" loading="lazy" decoding="async" alt="Priscilla's hand with a Vikings club wristband above the stadium field">
+            <figcaption>Skol! (and go Hawks)</figcaption></figure></li>
+          <li class="snap snap-3"><figure>
+            <img src="/assets/img/life-chalk.webp" width="600" height="600" loading="lazy" decoding="async" alt="A chalk drawing of the Madonna in a blue veil, made by Priscilla's oldest child">
+            <figcaption>my oldest's chalk art</figcaption></figure></li>
+          <li class="snap snap-4"><figure>
+            <img src="/assets/img/life-disney.webp" width="600" height="600" loading="lazy" decoding="async" alt="Cinderella Castle at Walt Disney World under a blue sky">
+            <figcaption>yes, a Disney millennial</figcaption></figure></li>
+        </ul>
+      </div>
+      <div class="few-wrap">
+        <h3 class="few">A few other things about me:</h3>
+        <ul class="few-list">
               <li>I firmly believe a clean house is a happy home (and mind). If you can relate, we can probably be best friends.</li>
               <li>I love wandering through vintage stores and finding a good deal. I refuse to pay full price for anything unless
                 it's a life-or-death emergency. 😂</li>
               <li>I make myself a latte every morning. I genuinely can't function without it. ☕</li>
-              <li>TV time has become few and far between, but when I do have time, I'm either catching up on TLC reality shows or
-                watching something like Game of Thrones.</li>
+              <li>When I actually have time to watch TV, it's usually TLC reality shows or something like Game of Thrones.</li>
               <li>If I weren't doing what I do now, I'd probably be an elementary school teacher. It was actually my first major in
                 college!</li>
             </ul>
-          </div>
-        </div>
       </div>
-      <ul class="board">
-        <li><figure class="polaroid"><span class="pin" aria-hidden="true"></span>
-          <img src="/assets/img/life-adventure.webp" width="600" height="600" loading="lazy" decoding="async" alt="Wooden stairs climbing out of a cave toward sunlit autumn trees">
-          <figcaption>always up for an adventure</figcaption></figure></li>
-        <li><figure class="polaroid"><span class="pin" aria-hidden="true"></span>
-          <img src="/assets/img/life-football.webp" width="600" height="600" loading="lazy" decoding="async" alt="Priscilla's hand with a Vikings club wristband above the stadium field">
-          <figcaption>Skol! (and go Hawks)</figcaption></figure></li>
-        <li><figure class="polaroid"><span class="pin" aria-hidden="true"></span>
-          <img src="/assets/img/life-chalk.webp" width="600" height="600" loading="lazy" decoding="async" alt="A chalk drawing of the Madonna in a blue veil, made by Priscilla's oldest child">
-          <figcaption>my oldest's chalk art</figcaption></figure></li>
-        <li><figure class="polaroid"><span class="pin" aria-hidden="true"></span>
-          <img src="/assets/img/life-disney.webp" width="600" height="600" loading="lazy" decoding="async" alt="Cinderella Castle at Walt Disney World under a blue sky">
-          <figcaption>yes, a Disney millennial</figcaption></figure></li>
-      </ul>
     </div>
   </section>
 
@@ -282,13 +242,11 @@
   <section class="feather-close" id="book" aria-labelledby="book-h">
     <div class="wrap">
       <div class="paper-card">
-        <h2 id="book-h">Now I'd love to hear about you.</h2>
-        <p>You've heard plenty about me. I'd love to know more about you: your business, what you're working on, and where you
-          could use a little help. You don't need to have it all figured out first.</p>
-        <p>Fill out the short contact form, and I'll get back to you personally within two business days. From there, we can find
-          a time to chat and see how I might be able to help.</p>
+        <h2 id="book-h">Enough about me. I'd love to hear about you.</h2>
+        <p>Tell me a little about yourself, your business, and what you're working on. I'd love to see how I might be able to
+          help.</p>
         <button type="button" class="btn" data-open-inquiry>Get in touch</button>
-        <p class="card-links">Not quite ready? See <a href="/support.html">marketing support</a> or <a href="/podcast.html">The Signal podcast launch</a>.</p>
+        <p class="card-links">I'll personally get back to you within two business days.</p>
       </div>
     </div>
   </section>
