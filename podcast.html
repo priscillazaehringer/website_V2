@@ -506,12 +506,15 @@
     .payoff-list li { display: grid; grid-template-columns: 96px minmax(0, 4fr) minmax(0, 6fr); gap: 8px clamp(24px, 4vw, 56px);
       align-items: center; padding: 28px 0; border-top: 1px solid rgba(243,235,221,0.18); }
     .payoff-list li:last-child { border-bottom: 1px solid rgba(243,235,221,0.18); }
-    .payoff-art { display: block; width: 96px; height: auto; }
+    .payoff-no { font-family: var(--serif); font-style: italic; font-size: clamp(2.2rem, 1.6rem + 2vw, 3.4rem); line-height: 1; color: #E0C08A; }
+    .answer-lead { margin: clamp(36px, 4vw, 52px) 0 0; font-family: var(--serif); font-size: clamp(1.4rem, 1.15rem + 0.9vw, 2rem); line-height: 1.2; color: #E0C08A; }
+    .answer-lead + .answer { margin-top: 16px; }
+    .answer-close { margin: 24px 0 0; max-width: 60ch; font-size: clamp(1.12rem, 1rem + 0.45vw, 1.32rem); line-height: 1.6; color: #F3EBDD; font-weight: 600; }
     .payoff-list h4 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(1.4rem, 1.15rem + 0.9vw, 2rem); line-height: 1.15; color: #F3EBDD; }
     .payoff-list p { margin: 0; color: #EAE2D4; font-size: 1.06rem; line-height: 1.6; max-width: 48ch; }
     @media (max-width: 760px) {
       .payoff-list li { grid-template-columns: 64px 1fr; align-items: start; }
-      .payoff-art { width: 64px; grid-row: span 2; }
+      .payoff-no { grid-row: span 2; }
     }
 
     /* ---- Photo break ---- */
@@ -615,23 +618,24 @@
       </div>
       <ul class="q-list">
         <li>What are you going to talk about?</li>
-        <li>How will the podcast support your business?</li>
-        <li>Where will you host it?</li>
-        <li>How will you find the time to keep making episodes?</li>
+        <li>How will your podcast support your business?</li>
+        <li>What equipment and technology do you actually need?</li>
+        <li>How are you going to keep up with it alongside everything else you're doing?</li>
       </ul>
-      <p class="answer">You don't need the answers yet. That's my job. I'll take care of the planning, branding, technical
-        setup, and launch, and set up a production process that fits your schedule, your team, and the way you already run
-        your business.</p>
+      <p class="answer-lead">These are all things we'll figure out together.</p>
+      <p class="answer">I'll help you develop a podcast that makes sense for your business and take care of everything from the
+        strategy and branding to the technical setup and launch. We'll also establish a production process that fits your
+        schedule, your team, and the way you already run your business.</p>
+      <p class="answer-close">I don't just want to help you launch a podcast. I want to help you build one that's worth continuing.</p>
       <div class="payoff">
-        <h3 class="payoff-h">A podcast gives potential clients a way to find you, learn from you, and get to know how you work
-          before they ever reach out.</h3>
+        <h3 class="payoff-h">Give potential clients a reason to get to know you long before they're ready to hire you.</h3>
         <ul class="payoff-list">
-          <li><svg class="payoff-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="58" fill="#254B3D"/><circle cx="60" cy="60" r="51" fill="none" stroke="#F3EBDD" stroke-opacity="0.35" stroke-width="1"/><g fill="none" stroke="#F3EBDD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M60 52 L48 92 M60 52 L72 92 M51 81 H69 M54 70 H66"/><circle cx="60" cy="47" r="4.5" fill="#E0C08A" stroke="#E0C08A"/><path d="M49 38 a15 15 0 0 0 0 18 M71 38 a15 15 0 0 1 0 18" stroke="#E0C08A"/><path d="M42 31 a25 25 0 0 0 0 32 M78 31 a25 25 0 0 1 0 32" stroke="#E0C08A" stroke-opacity="0.7"/></g></svg><h4>Get found</h4>
-            <p>A new way for people to discover you, through podcast apps, search, and the guests you bring on.</p></li>
-          <li><svg class="payoff-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="58" fill="#742D47"/><circle cx="60" cy="60" r="51" fill="none" stroke="#F3EBDD" stroke-opacity="0.35" stroke-width="1"/><g fill="none" stroke="#F3EBDD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M34 70 V60 a26 26 0 0 1 52 0 V70"/><rect x="28" y="66" width="13" height="22" rx="5" fill="#E0C08A" stroke="#E0C08A"/><rect x="79" y="66" width="13" height="22" rx="5" fill="#E0C08A" stroke="#E0C08A"/><path d="M50 77 v6 M55 73 v14 M60 70 v20 M65 73 v14 M70 77 v6" stroke="#F3EBDD" stroke-opacity="0.85"/></g></svg><h4>Build trust before the call</h4>
-            <p>An hour of listening does what a sales call can't. Prospects show up already knowing your expertise and how you work.</p></li>
-          <li><svg class="payoff-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="58" fill="#E0C08A"/><circle cx="60" cy="60" r="51" fill="none" stroke="#292622" stroke-opacity="0.35" stroke-width="1"/><g fill="none" stroke="#292622" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="40" r="10" stroke="#292622"/><circle cx="60" cy="40" r="2.5" fill="#292622" stroke="#292622"/><path d="M60 52 V60 M60 60 L38 70 M60 60 L82 70 M60 60 V70" stroke="#292622" stroke-opacity="0.7"/><rect x="28" y="72" width="20" height="14" rx="2" stroke="#292622"/><path d="M28 73 L38 80 L48 73" stroke="#292622"/><rect x="53" y="71" width="14" height="22" rx="3" stroke="#292622"/><path d="M57 77 H63 M57 81 H63" stroke="#292622"/><path d="M73 71 H87 L91 75 V92 H73 Z M77 79 H87 M77 83 H87 M77 87 H84" stroke="#292622"/></g></svg><h4>Feed your other marketing</h4>
-            <p>Every episode becomes emails, social posts, and blog content, so one recording supports several channels.</p></li>
+          <li><span class="payoff-no" aria-hidden="true">01</span><h4>Reach people who don't know you yet</h4>
+            <p>Give your business another way to be discovered outside of social media. Through podcast platforms, search, and conversations with guests, you can reach people who might not have otherwise found you.</p></li>
+          <li><span class="payoff-no" aria-hidden="true">02</span><h4>Build relationships before the first call</h4>
+            <p>There's something different about having someone listen to you week after week. They get to know your personality, your perspective, and your approach to what you do. By the time they're ready to work with you, you aren't a stranger.</p></li>
+          <li><span class="payoff-no" aria-hidden="true">03</span><h4>Create more content without constantly creating</h4>
+            <p>Instead of starting from scratch every time you need to write an email, publish a blog post, or show up on social media, use the conversations you're already having on your podcast. One recording can support weeks of marketing across multiple channels.</p></li>
         </ul>
       </div>
     </div>
