@@ -203,6 +203,20 @@
     .cal-rows i::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--s); width: var(--w); background: var(--c); }
     @media (max-width: 480px) { .cal-rows li { grid-template-columns: 1fr; gap: 6px; } }
     .together-intro { margin: 0; color: var(--muted); font-size: clamp(1.08rem, 1rem + 0.3vw, 1.2rem); max-width: 40ch; }
+    .cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 32px); margin-top: clamp(56px, 7vw, 88px); }
+    .case-card { display: flex; flex-direction: column; background: #ECF0EB; padding: clamp(26px, 2.6vw, 36px); }
+    .case-card .case-who { margin: 0 0 10px; color: var(--mulberry); font-size: 0.98rem; }
+    .case-card h3 { margin: 0 0 14px; font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.65rem); line-height: 1.15; }
+    .case-card > p:not(.case-who):not(.outcome) { color: var(--muted); font-size: 1.02rem; }
+    .case-card .outcome { margin: auto 0 0; padding: 18px 20px; background: var(--forest); color: #FAF9F6; font-family: var(--serif);
+      font-size: clamp(1.1rem, 1rem + 0.3vw, 1.25rem); line-height: 1.3; font-variation-settings: 'SOFT' 100, 'WONK' 1; }
+    .case-card > p:nth-last-child(2) { margin-bottom: 24px; }
+    @media (max-width: 960px) { .cases { grid-template-columns: 1fr; } }
+    .no-list { border-left: 0 !important; padding-left: 0 !important; }
+    .who-center { max-width: 820px; text-align: center; }
+    .who-center h2 { font-size: clamp(2.2rem, 1.4rem + 2.8vw, 3.8rem); line-height: 1.02; margin: 0 auto 28px; max-width: 16ch; }
+    .who-center .who-body p { margin-inline: auto; max-width: 60ch; }
+    .who-center .who-list { margin: 32px auto 0; max-width: 640px; }
   </style>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -278,7 +292,7 @@
 
   <!-- ===================== WHO THIS IS FOR ===================== -->
   <section class="sec sec-light" id="who" aria-labelledby="who-h">
-    <div class="wrap split">
+    <div class="wrap who-center">
       <div>
         <h2 id="who-h" class="serif-h">You've outgrown doing it all yourself.</h2>
       </div>
@@ -374,61 +388,26 @@
       </ul>
 
       <div class="cases">
-        <article class="case">
-          <figure class="case-media">
-            <div class="snap-panel" role="img" aria-label="Lead generation campaign, 30-day results: $5 ad spend per day, about 7 new subscribers a day, $0.70 per subscriber">
-              <div class="snap-top"><span><b>Lead generation campaign</b></span><span>30-day results</span></div>
-              <div class="snap-grid">
-                <div><b>$5</b><span>Ad spend per day</span></div>
-                <div><b>~7</b><span>New subscribers a day</span></div>
-                <div><b>$0.70</b><span>Per subscriber</span></div>
-              </div>
-            </div>
-          </figure>
-          <div class="case-text">
-            <p class="case-who">Solo practitioner</p>
-            <h3 class="serif-h">Growing an email list on a small budget</h3>
-            <p>They wanted a steady flow of new subscribers without spending a lot on ads. I built the lead magnet and opt-in
-              page, created the ads, set up the campaign, and reported on the results.</p>
-            <p class="outcome">About seven new subscribers a day at around $0.70 each, on $5 a day.</p>
-          </div>
+        <article class="case-card">
+          <p class="case-who">Solo practitioner</p>
+          <h3 class="serif-h">Growing an email list on a small budget</h3>
+          <p>They wanted a steady flow of new subscribers without spending a lot on ads. I built the lead magnet and opt-in
+            page, created the ads, set up the campaign, and reported on the results.</p>
+          <p class="outcome">About seven new subscribers a day at around $0.70 each, on $5 a day.</p>
         </article>
-
-        <article class="case">
-          <figure class="case-media">
-            <div class="covers">
-              <img src="/assets/img/show-brand-gravity.webp" width="447" height="447" loading="lazy" decoding="async" alt="The Brand Gravity Show with Kaye Putnam, podcast cover">
-              <img src="/assets/img/show-growth.webp" width="600" height="600" loading="lazy" decoding="async" alt="The Growth Show with Whitney Bateson, podcast cover">
-              <img src="/assets/img/show-jaw-talk.webp" width="600" height="600" loading="lazy" decoding="async" alt="Jaw Talk with Dr. Tiffany Lamberton, podcast cover">
-            </div>
-          </figure>
-          <div class="case-text">
-            <p class="case-who">Business, marketing, and healthcare shows</p>
-            <h3 class="serif-h">Podcasts that go out every week</h3>
-            <p>Each show needed to keep publishing on schedule without the host managing every step. I handle the editing, show
-              notes, publishing, guest coordination, and the promotion around each episode.</p>
-            <p class="outcome">300+ episodes produced, with client shows ranked in the top 10% and top 2.5% of podcasts.</p>
-          </div>
+        <article class="case-card">
+          <p class="case-who">Business, marketing, and healthcare shows</p>
+          <h3 class="serif-h">Podcasts that go out every week</h3>
+          <p>Each show needed to keep publishing on schedule without the host managing every step. I handle the editing, show
+            notes, publishing, guest coordination, and the promotion around each episode.</p>
+          <p class="outcome">300+ episodes produced, with client shows ranked in the top 10% and top 2.5% of podcasts.</p>
         </article>
-
-        <article class="case">
-          <figure class="case-media">
-            <div class="snap-panel cal-panel" role="img" aria-label="One launch calendar with three campaigns running at the same time: a holiday promotion, weekly webinars, and a podcast series">
-              <div class="snap-top"><span><b>Launch calendar</b></span><span>One plan, three campaigns</span></div>
-              <ul class="cal-rows">
-                <li><span>Holiday promotion</span><i style="--s: 8%; --w: 46%; --c: var(--mulberry);"></i></li>
-                <li><span>Weekly webinars</span><i style="--s: 0%; --w: 100%; --c: var(--forest);"></i></li>
-                <li><span>Podcast series</span><i style="--s: 34%; --w: 58%; --c: var(--gold);"></i></li>
-              </ul>
-            </div>
-          </figure>
-          <div class="case-text">
-            <p class="case-who">Marketing agency</p>
-            <h3 class="serif-h">A holiday promotion, weekly webinars, and a podcast series, all at once</h3>
-            <p>They needed several campaigns to run at the same time without competing with each other. I built one launch
-              calendar that tied everything together, plus client roadmaps so the whole team could see what was next.</p>
-            <p class="outcome">Every piece had a job, and nothing fell through the cracks.</p>
-          </div>
+        <article class="case-card">
+          <p class="case-who">Marketing agency</p>
+          <h3 class="serif-h">A holiday promotion, weekly webinars, and a podcast series, all at once</h3>
+          <p>They needed several campaigns to run at the same time without competing with each other. I built one launch
+            calendar that tied everything together, plus client roadmaps so the whole team could see what was next.</p>
+          <p class="outcome">Every piece had a job, and nothing fell through the cracks.</p>
         </article>
       </div>
     </div>
