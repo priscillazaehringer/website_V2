@@ -283,7 +283,6 @@
     .cost h2 { font-size: clamp(2.2rem, 1.3rem + 2.8vw, 3.6rem); }
     .cost-line { margin: 0 0 22px; font-family: var(--serif); font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.5rem); line-height: 1.15; color: #F3EBDD; }
     .cost-text p:not(.cost-line) { color: #EAE2D4; font-size: 1.08rem; max-width: 58ch; }
-    .cost-text p.cost-note { font-size: 0.95rem; color: #D8CFC2; padding-left: 14px; border-left: 2px solid rgba(224,192,138,0.6); }
     .cost-text .btn { margin-top: 14px; }
     @media (max-width: 860px) { .cost { grid-template-columns: 1fr; } }
 
@@ -531,26 +530,47 @@
       background: linear-gradient(180deg, rgba(37,75,61,0.55) 0%, rgba(37,75,61,0) 22%, rgba(41,38,34,0) 78%, rgba(41,38,34,0.6) 100%); }
     @media (max-width: 600px) { .photo-break { height: 300px; } .photo-break img { object-position: 42% 52%; } }
 
-    /* ---- Side A / Side B: compact two-column layout (no disc) ---- */
-    .sleeve-back .side-a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
-    .side-a-head { position: sticky; top: 140px; }
-    .side-a-head h2 { font-size: clamp(2.2rem, 1.3rem + 2.8vw, 3.8rem); max-width: 12ch; margin: 0; }
-    .sleeve-back .tracklist li { padding: 0 0 clamp(24px, 2.6vw, 32px); }
-    .sleeve-back .tracklist h3 { font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.65rem); }
-    .sleeve-back .tracklist .no { width: 2ch; }
-    .sleeve-back .tracklist p { margin-left: calc(2ch * 1.6 + 14px); }
-    .sleeve-back .side-b { display: block; margin-top: clamp(72px, 9vw, 120px); padding-top: clamp(48px, 6vw, 72px); border-top: 1px solid rgba(243,235,221,0.18); }
-    .sleeve-back .side-b h2 { max-width: 22ch; }
-    .side-b-intro { color: #EAE2D4; font-size: 1.12rem; max-width: 60ch; }
-    .sleeve-back .b-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .b-close { margin: 36px 0 0; max-width: 60ch; color: #EAE2D4; font-size: 1.08rem; }
-    .b-close b { color: #F3EBDD; font-weight: 600; }
+    /* ================= SIDE A: sequential launch ================= */
+    .side-a-sec { background: var(--forest); color: var(--paper); }
+    .side-a-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(40px, 6vw, 104px); align-items: start; }
+    .side-a-intro { position: sticky; top: 130px; }
+    .side-a-intro h2, .side-b-intro h2 { font-size: clamp(2.2rem, 1.3rem + 2.8vw, 3.8rem); line-height: 1.05; margin: 0 0 22px; }
+    .side-a-intro h2 { max-width: 12ch; }
+    .side-lede { color: #EAE2D4; font-size: 1.1rem; line-height: 1.6; max-width: 42ch; margin: 0; }
+    .vu { display: block; width: 100%; max-width: 300px; margin-top: clamp(40px, 5vw, 64px); }
+    .vu-labels { font: 500 11px/1 var(--sans); text-anchor: middle; letter-spacing: 0.02em; }
+    .vu-mark { font: italic 400 26px/1 var(--serif); }
+    .phases { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(243,235,221,0.2); }
+    .phase { display: grid; grid-template-columns: clamp(76px, 8vw, 120px) minmax(0, 1fr); gap: clamp(16px, 2vw, 28px);
+      padding: clamp(32px, 4vw, 52px) 0; border-bottom: 1px solid rgba(243,235,221,0.2); }
+    .phase-no { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(3rem, 2rem + 3.4vw, 5.4rem);
+      line-height: 0.85; color: var(--gold); letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
+    .phase h3 { margin: 0; font-weight: 500; font-size: clamp(1.45rem, 1.15rem + 1vw, 2.1rem); line-height: 1.1; color: #F3EBDD; font-variation-settings: 'SOFT' 100; }
+    .phase-time { margin: 10px 0 14px; font: 600 0.78rem/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: #E0C08A; }
+    .phase p:not(.phase-time) { margin: 0; color: #EAE2D4; font-size: 1.06rem; line-height: 1.65; max-width: 50ch; }
+
+    /* ================= SIDE B: organized overview ================= */
+    .side-b-sec { background: var(--mulberry); color: var(--paper); }
+    .side-b-intro { max-width: 760px; }
+    .side-b-intro h2 { max-width: 20ch; }
+    .side-b-intro .side-lede { max-width: 60ch; }
+    .keep-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(40px, 6vw, 104px);
+      margin-top: clamp(48px, 6vw, 80px); border-top: 1px solid rgba(243,235,221,0.28); }
+    .keep-group { padding: clamp(28px, 3.4vw, 44px) 0; border-bottom: 1px solid rgba(243,235,221,0.28); }
+    .keep-group h3 { margin: 0 0 16px; font-weight: 500; font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem); line-height: 1.1; color: #F3EBDD; font-variation-settings: 'SOFT' 100; }
+    .keep-group ul { list-style: none; margin: 0; padding: 0; }
+    .keep-group li { position: relative; padding: 6px 0 6px 22px; color: #F1E6D8; font-size: 1.05rem; line-height: 1.5; }
+    .keep-group li::before { content: ""; position: absolute; left: 0; top: 0.95em; width: 10px; border-top: 1px solid #E0C08A; }
+    .keep-note { margin: clamp(36px, 4vw, 52px) 0 0; max-width: 68ch; color: #EAE2D4; font-size: 1.02rem; line-height: 1.65; }
+    .keep-note b { color: #F3EBDD; font-weight: 600; }
     @media (max-width: 900px) {
-      .sleeve-back .side-a { grid-template-columns: 1fr; gap: 32px; }
-      .side-a-head { position: static; }
-      .sleeve-back .b-groups { grid-template-columns: 1fr; gap: 28px; }
-      .sleeve-back .tracklist .time { padding-left: calc(2ch * 1.6 + 14px); }
-      .sleeve-back .tracklist p { margin-left: calc(2ch * 1.6 + 14px); }
+      .side-a-grid { grid-template-columns: 1fr; }
+      .side-a-intro { position: static; }
+      .vu { max-width: 220px; margin-top: 32px; }
+    }
+    @media (max-width: 680px) {
+      .keep-grid { grid-template-columns: 1fr; }
+      .phase { grid-template-columns: 64px minmax(0, 1fr); }
     }
   </style>
 </head>
@@ -675,41 +695,93 @@
     </div>
   </section>
 
-  <!-- ===================== SIDE A + SIDE B ===================== -->
-  <section class="sec sleeve-back on-dark" id="included" aria-labelledby="sidea-h">
+  <!-- ===================== SIDE A: the launch, phase by phase ===================== -->
+  <section class="sec side-a-sec on-dark" id="included" aria-labelledby="sidea-h">
+    <div class="wrap side-a-grid">
+      <div class="side-a-intro">
+        <p class="side-label"><span class="tag">Side A</span><span class="side-what">Your 6&ndash;8 week launch</span></p>
+        <h2 id="sidea-h">Here's how we'll get your podcast up and running.</h2>
+        <p class="side-lede">The Signal has two parts: launching your podcast and setting up a process to keep it going. Side A is
+          the launch, one phase at a time.</p>
+        <svg class="vu" viewBox="0 0 320 210" aria-hidden="true" focusable="false"><rect x="1" y="1" width="318" height="208" fill="none" stroke="#F3EBDD" stroke-opacity="0.22"/><rect x="10" y="10" width="300" height="190" fill="none" stroke="#F3EBDD" stroke-opacity="0.1"/><g stroke-width="1.4" stroke-opacity="0.7"><line x1="60.4" y1="94.4" x2="71.1" y2="103.4" stroke="#F3EBDD"/><line x1="68.1" y1="86.1" x2="73.0" y2="91.0" stroke="#F3EBDD"/><line x1="76.4" y1="78.4" x2="85.4" y2="89.1" stroke="#F3EBDD"/><line x1="85.4" y1="71.5" x2="89.5" y2="77.2" stroke="#F3EBDD"/><line x1="95.0" y1="65.4" x2="102.0" y2="77.5" stroke="#F3EBDD"/><line x1="105.1" y1="60.2" x2="108.0" y2="66.5" stroke="#F3EBDD"/><line x1="115.5" y1="55.8" x2="120.3" y2="69.0" stroke="#F3EBDD"/><line x1="126.4" y1="52.4" x2="128.2" y2="59.2" stroke="#F3EBDD"/><line x1="137.4" y1="50.0" x2="139.9" y2="63.8" stroke="#F3EBDD"/><line x1="148.7" y1="48.5" x2="149.3" y2="55.5" stroke="#F3EBDD"/><line x1="160.0" y1="48.0" x2="160.0" y2="62.0" stroke="#F3EBDD"/><line x1="171.3" y1="48.5" x2="170.7" y2="55.5" stroke="#F3EBDD"/><line x1="182.6" y1="50.0" x2="180.1" y2="63.8" stroke="#F3EBDD"/><line x1="193.6" y1="52.4" x2="191.8" y2="59.2" stroke="#F3EBDD"/><line x1="204.5" y1="55.8" x2="199.7" y2="69.0" stroke="#E0C08A"/><line x1="214.9" y1="60.2" x2="212.0" y2="66.5" stroke="#E0C08A"/><line x1="225.0" y1="65.4" x2="218.0" y2="77.5" stroke="#E0C08A"/><line x1="234.6" y1="71.5" x2="230.5" y2="77.2" stroke="#E0C08A"/><line x1="243.6" y1="78.4" x2="234.6" y2="89.1" stroke="#E0C08A"/><line x1="251.9" y1="86.1" x2="247.0" y2="91.0" stroke="#E0C08A"/><line x1="259.6" y1="94.4" x2="248.9" y2="103.4" stroke="#E0C08A"/></g><path d="M60.4 94.4 A130 130 0 0 1 204.5 55.8" fill="none" stroke="#F3EBDD" stroke-opacity="0.5" stroke-width="1.2"/><path d="M204.5 55.8 A130 130 0 0 1 259.6 94.4" fill="none" stroke="#E0C08A" stroke-width="3"/><g class="vu-labels" fill="#F3EBDD" fill-opacity="0.6"><text x="51.5" y="84.3">-20</text><text x="87.0" y="55.6">-10</text><text x="114.9" y="43.1">-7</text><text x="139.7" y="37.4">-5</text><text x="170.2" y="36.4">-3</text><text x="209.9" y="44.8">0</text><text x="253.8" y="70.2">+3</text></g><text class="vu-mark" x="282" y="186" text-anchor="end" fill="#E0C08A">VU</text><line x1="160" y1="178" x2="134.2" y2="56.7" stroke="#F3EBDD" stroke-width="1.6"/><circle cx="160" cy="178" r="6" fill="#E0C08A"/></svg>
+      </div>
+      <ol class="phases">
+          <li class="phase">
+            <span class="phase-no" aria-hidden="true">01</span>
+            <div class="phase-body">
+              <h3>Podcast strategy</h3>
+              <p class="phase-time">Weeks 1&ndash;2</p>
+              <p>We'll start with your business, your audience, and what you want the podcast to do, then decide on your name, topics, format, and publishing schedule.</p>
+            </div>
+          </li>
+          <li class="phase">
+            <span class="phase-no" aria-hidden="true">02</span>
+            <div class="phase-body">
+              <h3>Cover art &amp; branding</h3>
+              <p class="phase-time">Weeks 2&ndash;4</p>
+              <p>Cover art and graphics that complement your business branding while giving your podcast an identity of its own.</p>
+            </div>
+          </li>
+          <li class="phase">
+            <span class="phase-no" aria-hidden="true">03</span>
+            <div class="phase-body">
+              <h3>Hosting &amp; technical setup</h3>
+              <p class="phase-time">Weeks 3&ndash;6</p>
+              <p>Hosting, RSS feed, and distribution to Apple Podcasts, Spotify, and other major directories, plus help choosing your equipment and learning how to record.</p>
+            </div>
+          </li>
+          <li class="phase">
+            <span class="phase-no" aria-hidden="true">04</span>
+            <div class="phase-body">
+              <h3>Episode production</h3>
+              <p class="phase-time">Weeks 4&ndash;7</p>
+              <p>You record your first three episodes. I take care of the rest: intro and outro, trailer, editing, titles, and show notes.</p>
+            </div>
+          </li>
+          <li class="phase">
+            <span class="phase-no" aria-hidden="true">05</span>
+            <div class="phase-body">
+              <h3>Launch &amp; promotion</h3>
+              <p class="phase-time">Weeks 6&ndash;8</p>
+              <p>Your launch schedule, promotional graphics, and announcement emails. I'll handle publishing, and you'll have materials ready to share with your audience.</p>
+            </div>
+          </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== SIDE B: everything you keep ===================== -->
+  <section class="sec side-b-sec on-dark" id="handoff" aria-labelledby="sideb-h">
     <div class="wrap">
-      <p class="sides-intro">The Signal has two parts: launching your podcast and setting up a process to keep it going.</p>
-      <div class="side-a">
-        <div class="side-a-head">
-          <p class="side-label"><span class="tag">Side A</span><span class="side-what">Your 6&ndash;8 week launch</span></p>
-          <h2 id="sidea-h">Here's how we'll get your podcast up and running.</h2>
-        </div>
-        <ol class="tracklist">
-            <li><div class="row"><span class="no" aria-hidden="true">01</span><h3>Podcast strategy</h3><span class="dots" aria-hidden="true"></span><span class="time">Weeks 1&ndash;2</span></div>
-              <p>We'll start with your business, your audience, and what you want the podcast to do, then decide on your name, topics, format, and publishing schedule.</p></li>
-            <li><div class="row"><span class="no" aria-hidden="true">02</span><h3>Cover art &amp; branding</h3><span class="dots" aria-hidden="true"></span><span class="time">Weeks 2&ndash;4</span></div>
-              <p>Cover art and graphics that complement your business branding while giving your podcast an identity of its own.</p></li>
-            <li><div class="row"><span class="no" aria-hidden="true">03</span><h3>Hosting &amp; technical setup</h3><span class="dots" aria-hidden="true"></span><span class="time">Weeks 3&ndash;6</span></div>
-              <p>Hosting, RSS feed, and distribution to Apple Podcasts, Spotify, and other major directories, plus help choosing your equipment and learning how to record.</p></li>
-            <li><div class="row"><span class="no" aria-hidden="true">04</span><h3>Episode production</h3><span class="dots" aria-hidden="true"></span><span class="time">Weeks 4&ndash;7</span></div>
-              <p>You record your first three episodes. I take care of the rest: intro and outro, trailer, editing, titles, and show notes.</p></li>
-            <li><div class="row"><span class="no" aria-hidden="true">05</span><h3>Launch &amp; promotion</h3><span class="dots" aria-hidden="true"></span><span class="time">Weeks 6&ndash;8</span></div>
-              <p>Your launch schedule, promotional graphics, and announcement emails. I'll handle publishing, and you'll have materials ready to share with your audience.</p></li>
-        </ol>
-      </div>
-      <div class="side-b" id="handoff">
+      <div class="side-b-intro">
         <p class="side-label"><span class="tag">Side B</span><span class="side-what">What you keep after launch</span></p>
-        <h2>You'll know exactly what to do when it's time to publish your next episode.</h2>
-        <p class="side-b-intro">While we work together, I'll set up and document your production process. Whether you manage the
-          podcast yourself, hand it to a team member, or keep working with me, you'll have everything you need to keep it going.</p>
-        <div class="b-groups">
-            <div><h3>Recording &amp; production</h3><ul><li>Recording instructions</li><li>Episode editing workflow</li><li>Episode publishing checklist</li></ul></div>
-            <div><h3>Content &amp; promotion</h3><ul><li>Show notes templates</li><li>Content repurposing templates</li><li>Content calendar recommendations</li><li>Social media promotion workflow</li></ul></div>
-            <div><h3>Systems &amp; organization</h3><ul><li>Step-by-step SOPs for you or your team</li><li>Guest onboarding process</li><li>Organized podcast files and branding assets</li></ul></div>
-        </div>
-        <p class="b-close">We'll wrap up with a training session on your accounts, templates, and process. <b>Everything we create
-          is yours to keep.</b></p>
+        <h2 id="sideb-h">You'll know exactly what to do when it's time to publish your next episode.</h2>
+        <p class="side-lede">Getting your podcast live is only part of the project. While we work together, I'll set up and
+          document the process for producing and promoting your episodes, so whether you manage it yourself, hand it to a team
+          member, or keep working with me, you'll have everything you need to keep it going.</p>
       </div>
+      <div class="keep-grid">
+          <div class="keep-group">
+            <h3>Recording &amp; production</h3>
+            <ul><li>Recording instructions</li><li>Episode editing workflow</li><li>Episode publishing checklist</li></ul>
+          </div>
+          <div class="keep-group">
+            <h3>Content &amp; promotion</h3>
+            <ul><li>Show notes templates</li><li>Content repurposing templates</li><li>Content calendar recommendations</li><li>Social media promotion workflow</li></ul>
+          </div>
+          <div class="keep-group">
+            <h3>Systems &amp; organization</h3>
+            <ul><li>Step-by-step SOPs for you or your team</li><li>Guest onboarding process</li><li>Organized podcast files and branding assets</li></ul>
+          </div>
+          <div class="keep-group">
+            <h3>Training &amp; handoff</h3>
+            <ul><li>A live training session to wrap up</li><li>A walkthrough of your podcast accounts and templates</li><li>Your production process, step by step</li><li>Time to answer any questions you have</li></ul>
+          </div>
+      </div>
+      <p class="keep-note"><b>Everything we create is yours to keep.</b> If you'd rather not manage production yourself after
+        launch, I also offer ongoing podcast production. Podcast hosting, recording software, equipment, and other third-party
+        subscriptions aren't included in The Signal, and I'll help you choose what makes sense for your needs and budget before
+        you buy anything.</p>
     </div>
   </section>
 
@@ -759,8 +831,6 @@
           belong to you, and there's no ongoing commitment.</p>
         <p>If you'd rather spend your time recording after launch, I also offer ongoing podcast production, so you can keep
           working with me on production, publishing, and promotion.</p>
-        <p class="cost-note">Podcast hosting, recording software, equipment, and any other third-party subscriptions aren't
-          included. I'll help you choose what makes sense for your needs and budget before you buy anything.</p>
         <button type="button" class="btn btn-gold" data-open-inquiry>Let's talk about your podcast</button>
       </div>
     </div>
