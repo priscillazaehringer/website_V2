@@ -272,3 +272,4 @@ conic-gradient(#1C3A2F 25%, var(--forest) 0 50%, #1C3A2F 0 75%, var(--forest) 0)
 .hero-h1 { font-size: clamp(3rem, 1.3rem + 5.2vw, 6.6rem); font-weight: 600; line-height: 0.98; letter-spacing: -0.025em;
   font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144; }
 .hero-h1 em { color: var(--gold); font-weight: 500; }
+

@@ -61,31 +61,29 @@
     /* offers */
     .offer-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 48px; flex-wrap: wrap; }
     .offers { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: start; gap: clamp(28px, 4vw, 56px); list-style: none; margin: clamp(48px, 6vw, 72px) 0 0; padding: 0; }
-    .offers li { display: flex; flex-direction: column; padding-top: 26px; border-top: 3px solid var(--hi); }
-    .offers li.featured { border-top-color: var(--paper); }
-    .offers .num { font-family: var(--serif); font-style: italic; font-size: 1.6rem; color: var(--hi); margin: 0 0 10px; }
+    .offers li { display: flex; flex-direction: column; padding-top: 26px; border-top: 1px solid var(--rule); }
+        .offers .num { font-family: var(--serif); font-style: italic; font-size: 1.6rem; color: var(--hi); margin: 0 0 10px; }
     .offers h3 { font-weight: 600; font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
-    .offers .meta { margin: 10px 0 16px; font-size: 0.92rem; font-weight: 600; color: var(--hi); }
+    .offers .meta { margin: 10px 0 16px; font-size: 0.98rem; font-weight: 500; color: var(--mulberry); }
     .offers p:not(.num):not(.meta) { color: var(--muted); }
     .offers li > p:last-of-type { flex: 1; }
-    .offers .also b { color: var(--paper); font-weight: 600; }
+    .offers .also b { color: var(--ink); font-weight: 600; }
     .offers .btn { margin-top: 12px; align-self: flex-start; }
     .offers li:first-child h3 { font-size: clamp(2rem, 1.4rem + 2vw, 3rem); }
     .offers li:first-child p:not(.meta) { font-size: clamp(1.1rem, 1.02rem + 0.3vw, 1.24rem); }
     .offers li.featured { margin-top: clamp(0px, 6vw, 80px); }
     .offers li.featured h3 { font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.7rem); }
-    .offers li.featured .btn { background: transparent; color: var(--paper); border-color: var(--paper); }
+    .offers li.featured .btn { background: transparent; color: var(--forest); border-color: var(--forest); }
+    .offers li.featured .btn:hover { background: var(--forest); color: #FFFFFF; }
     @media (max-width: 900px) { .offers { grid-template-columns: 1fr; gap: 48px; } .offers li.featured { margin-top: 0; } }
 
     /* testimonial */
     .quote-wrap { max-width: 980px; margin-inline: auto; position: relative; }
-    .quote-wrap::before { content: "\201C"; position: absolute; left: -0.06em; top: -0.5em; font-family: var(--serif); font-weight: 600;
-      font-size: clamp(8rem, 5rem + 8vw, 14rem); line-height: 1; color: var(--gold); opacity: 0.45; }
     .quote-wrap blockquote { position: relative; margin: 0; font-family: var(--serif); font-style: italic; font-weight: 450;
       font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.4rem); line-height: 1.12; letter-spacing: -0.01em; font-variation-settings: 'SOFT' 100, 'WONK' 1; }
     .quote-wrap .support { margin: 26px 0 0; max-width: 56ch; color: var(--muted); font-size: 1.1rem; }
     .cite { display: flex; align-items: center; gap: 14px; margin-top: 32px; }
-    .cite .avatar { width: 56px; height: 56px; border-radius: 50%; background-size: cover; background-position: center; box-shadow: 0 0 0 2px var(--hi); }
+    .cite .avatar { width: 56px; height: 56px; border-radius: 50%; background-size: cover; background-position: center; box-shadow: 0 0 0 2px var(--gold); }
     .cite b { display: block; font-family: var(--serif); font-weight: 600; font-size: 1.2rem; }
     .cite span { color: var(--muted); font-size: 0.95rem; }
 
@@ -104,15 +102,13 @@
     .about-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(48px, 8vw, 120px); align-items: center; }
     .portrait { position: relative; margin: clamp(56px, 7vw, 96px) 0 0; }
     .portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: 0 0 999px 999px; }
-    .portrait figcaption { position: absolute; right: -18px; bottom: 14%; color: var(--hi); font-size: clamp(1.7rem, 1.4rem + 0.8vw, 2.2rem); rotate: 5deg; }
+    .portrait figcaption { position: absolute; right: -18px; bottom: 14%; color: var(--mulberry); font-size: clamp(1.7rem, 1.4rem + 0.8vw, 2.2rem); rotate: 5deg; }
     .about h2 { margin-bottom: 26px; }
     .about-grid p:not(.tag):not(.lede) { color: var(--muted); }
     @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } .portrait { max-width: 340px; } .portrait figcaption { right: -6px; bottom: 6%; } }
 
     /* closing: heathered mulberry "cashmere" */
     .wood-close { position: relative; padding-block: clamp(96px, 12vw, 168px); background: #742D47 url("/assets/img/cashmere-mulberry.webp") 0 0 / 900px auto; }
-    .wood-close .paper-card { box-shadow: 12px 12px 0 #3E1626, 0 40px 70px -30px rgba(0,0,0,0.6); border-color: #3E1626; }
-    @media (max-width: 600px) { .wood-close .paper-card { box-shadow: 8px 8px 0 #3E1626; } }
 
     .offers li { border-top: 0; padding-top: 0; }
     .offer-img { margin: 0 0 22px; position: relative; overflow: hidden; }
@@ -129,11 +125,12 @@
   <div class="top-stack" id="hdr-stack">
     <header class="site-header" id="hdr">
       <div class="container nav">
-        <a href="#top" class="wordmark">Priscilla Zaehringer</a>
+        <a href="/" class="wordmark">Priscilla Zaehringer</a>
         <nav class="nav-center" aria-label="Main">
           <a href="/support.html">Fractional CMO</a>
-          <a href="/podcast.html">Podcast Launch</a>
+          <a href="/podcast.html">Podcast launch</a>
           <a href="/about.html">About</a>
+          <a href="/field-notes.html">Field notes</a>
         </nav>
         <div class="nav-cta">
           <button type="button" class="nav-pill" data-open-inquiry>Get in touch</button>
@@ -148,8 +145,9 @@
           <nav class="mm-nav" aria-label="Mobile">
             <a class="mm-link" href="/">Home</a>
             <a class="mm-link" href="/support.html">Fractional CMO</a>
-            <a class="mm-link" href="/podcast.html">Podcast Launch</a>
+            <a class="mm-link" href="/podcast.html">Podcast launch</a>
             <a class="mm-link" href="/about.html">About</a>
+            <a class="mm-link" href="/field-notes.html">Field notes</a>
             <button type="button" class="mm-cta" data-open-inquiry>Get in touch</button>
           </nav>
         </div>
@@ -216,7 +214,7 @@
   </section>
 
   <!-- ===================== ABOUT ===================== -->
-  <section class="sec about dk bg-night" id="about" aria-labelledby="about-h">
+  <section class="sec about bg-paper" id="about" aria-labelledby="about-h">
     <div class="wrap about-grid">
       <figure class="portrait">
         <img src="/assets/img/about-headshot-600.webp" srcset="/assets/img/about-headshot-600.webp 600w, /assets/img/about-headshot.webp 800w"
@@ -238,7 +236,7 @@
 
   <!-- ===================== WAYS TO WORK WITH ME ===================== -->
   <!-- Overview only: the details live on /support.html and /podcast.html. -->
-  <section class="sec dk bg-forest" id="offer" aria-labelledby="offer-h">
+  <section class="sec bg-paper" id="offer" aria-labelledby="offer-h">
     <div class="wrap">
       <div class="offer-head">
         <h2 id="offer-h">How I can help</h2>
@@ -252,7 +250,7 @@
             tools you already use. Because I'm in it every month, you're not re-explaining your offers to someone new each time.</p>
           <p class="also"><b>Not ready for monthly?</b> Start with one project, like a funnel, sales page, or email sequence,
             with a clear scope and price up front.</p>
-          <a href="/support.html" class="btn btn-gold">Explore marketing support</a>
+          <a href="/support.html" class="btn">Explore marketing support</a>
         </li>
         <li class="featured">
           <figure class="offer-img"><img src="/assets/img/offer-podcast.webp" width="1200" height="900" loading="lazy" decoding="async" alt="A smiling woman recording a podcast at a wooden table with a microphone and her phone"></figure>
@@ -260,7 +258,7 @@
           <p class="meta">The Signal &middot; 6 to 8 weeks &middot; $1,297</p>
           <p>Go from an idea for a podcast to a branded, published show. I'll guide you through the decisions, handle the
             technical setup, and put the systems in place to keep your podcast going long after launch.</p>
-          <a href="/podcast.html" class="btn btn-gold">See what's included</a>
+          <a href="/podcast.html" class="btn">See what&#39;s included</a>
         </li>
       </ul>
     </div>
@@ -269,7 +267,7 @@
   <!-- ===================== TESTIMONIAL ===================== -->
   <!-- TODO: add two or three more real testimonials here, ideally ones that speak to
        different sides of the work (ads results, podcast production, day-to-day ops). -->
-  <section class="sec dk bg-mulberry" id="testimonial" aria-label="Testimonial">
+  <section class="sec bg-paper" id="testimonial" aria-label="Testimonial">
     <div class="wrap">
       <figure class="quote-wrap">
         <blockquote>You can give her a goal, and she figures out the process. She goes above and beyond.</blockquote>
@@ -297,13 +295,13 @@
   <!-- ===================== FINAL CTA ===================== -->
   <section class="wood-close" id="book" aria-labelledby="book-h">
     <div class="wrap">
-      <div class="paper-card">
+      <div class="close-plain">
         <h2 id="book-h">Your next stage of growth doesn't have to mean more work for you.</h2>
         <p>Tell me a little about your business, where you're headed, and what keeps getting pushed to next week. You
           don't need to know exactly what kind of support you need before reaching out.</p>
         <p>I'll personally get back to you within two business days, and we'll find a time to talk through your business,
           what you need, and how I might be able to help.</p>
-        <button type="button" class="btn" data-open-inquiry>Let's talk about your business</button>
+        <button type="button" class="btn btn-paper" data-open-inquiry>Let's talk about your business</button>
       </div>
     </div>
   </section>
@@ -312,37 +310,24 @@
 
   <!-- ===================== FOOTER ===================== -->
   <footer class="site-footer">
-    <a href="#top" class="back-to-top" aria-label="Back to top">Back to top <span aria-hidden="true">&uarr;</span></a>
     <div class="container">
       <div class="foot-grid">
         <div class="foot-brand">
-          <a href="#top" class="foot-script">Priscilla Zaehringer</a>
-          <div class="foot-intro">
-            <p class="foot-bio">I'm Priscilla, a fractional CMO and podcast producer in Iowa. I help online business
-              owners plan their marketing and get it built.</p>
-          </div>
-          <div class="foot-social">
-            <a class="social-btn" href="https://www.instagram.com/cillaz.co/" target="_blank" rel="noopener">Come say hi on Instagram<span class="sr-only"> (opens in a new tab)</span></a>
-            <a class="social-btn" href="/field-notes.html">My podcast, coming in 2027</a>
-            <a class="social-btn" href="https://www.facebook.com/pzaehringer" target="_blank" rel="noopener">Let's be friends on Facebook<span class="sr-only"> (opens in a new tab)</span></a>
-            <a class="social-btn" href="https://www.pinterest.com/priscillazaehringer/" target="_blank" rel="noopener">Pin along with me<span class="sr-only"> (opens in a new tab)</span></a>
-          </div>
+          <a href="/" class="foot-script">Priscilla Zaehringer</a>
+          <p class="foot-bio">I'm a marketing and operations partner from Iowa. I help small business owners figure out
+            what they want to do with their marketing and then actually get it done.</p>
+          <button type="button" class="link foot-talk" data-open-inquiry>Get in touch</button>
         </div>
-        <nav class="foot-explore" aria-label="Footer">
-          <h2 class="foot-h">Get around</h2>
-          <div class="explore-cols">
-            <a href="/">Home</a>
-            <a href="/support.html">Fractional CMO</a>
-            <a href="/podcast.html">Podcast launch</a>
-            <a href="/about.html">About</a>
-            <a href="/field-notes.html">My podcast (2027)</a>
-            <a href="#" data-open-inquiry>Get in touch</a>
-          </div>
+        <nav class="foot-links" aria-label="Footer">
+          <a href="/">Home</a>
+          <a href="/support.html">Fractional CMO</a>
+          <a href="/podcast.html">Podcast launch</a>
+          <a href="/about.html">About</a>
+          <a href="/field-notes.html">Field notes</a>
         </nav>
       </div>
       <div class="foot-bottom">
-        <span>© <span id="yr"></span> Priscilla Zaehringer. All rights reserved. · <a href="/privacy.html">Privacy</a></span>
-        <span>Your marketing, finally handled.</span>
+        <span>© <span id="yr"></span> Priscilla Zaehringer · <a href="/privacy.html">Privacy</a></span>
       </div>
     </div>
   </footer>
