@@ -498,18 +498,6 @@
       background-size: 100% 100%, calc(var(--sq) * 2) calc(var(--sq) * 2); background-position: 0 0, center;
       padding-top: clamp(48px, 6vw, 88px) !important;
       padding-block: clamp(96px, 12vw, 168px); }
-    .closing-card { max-width: 720px; margin-inline: auto; text-align: center; background: var(--paper); color: #292622;
-      padding: clamp(40px, 6vw, 72px) clamp(28px, 6vw, 72px); border: 2px solid #292622; box-shadow: 12px 12px 0 #292622; }
-    .closing-card .tag { color: var(--mulberry); }
-    .closing-card h2 { color: #292622; font-size: clamp(2.4rem, 1.4rem + 3.4vw, 4.4rem); line-height: 1; margin: 0 auto 22px; max-width: 13ch;
-      font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144; }
-    .closing-card h2 em { color: var(--mulberry); }
-    .closing-card p:not(.tag) { max-width: 40ch; margin: 0 auto 32px; font-size: 1.12rem; color: #4A433B; }
-    .closing-card h2 { max-width: none; font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.4rem); }
-    .closing-card h2 .ln { display: block; }
-    .closing-card .btn { background: #292622; color: var(--paper); border-color: #292622; }
-    .closing-card .btn:hover { background: var(--mulberry); border-color: var(--mulberry); }
-    @media (max-width: 600px) { .closing-card { box-shadow: 8px 8px 0 #292622; } }
 
     /* ---- Side A / Side B context ---- */
     .sides-intro { max-width: 46ch; margin: 0 0 clamp(40px, 5vw, 64px); padding-left: 16px; border-left: 3px solid #E0C08A;
@@ -586,7 +574,40 @@
     .producer.light .lede { color: var(--ink); }
     .producer.light .link { color: var(--mulberry); }
     .producer .portrait img { border-radius: 0; aspect-ratio: 4 / 5; object-position: 40% 30%; }
+    /* ================= White middle sections (only hero + closing carry color) ================= */
+    .light { --rule: rgba(41,38,34,0.14); }
+    .light .tag, .light h2 em, .light h3 em { color: var(--mulberry); }
+    .rotation.light .charts-line b { color: var(--mulberry); }
+    .rotation.light .crate img { box-shadow: none; }
+    .payoff-list li { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); }
+    @media (max-width: 760px) { .payoff-list li { grid-template-columns: 1fr; } }
+    .phases li { grid-template-columns: minmax(0, 1fr); }
+    .phase-when { font: 500 0.98rem/1.4 var(--sans); letter-spacing: 0; text-transform: none; color: var(--mulberry); }
+    .side-a-sec.light .phases, .side-a-sec.light .phases li { border-color: var(--rule); }
+    .side-a-sec.light .phases p:not(.phase-when) { color: var(--muted); }
+    .side-b-sec.light .side-lede { color: var(--muted); }
+    .side-b-sec.light .keep-grid > li { border-top-color: var(--rule); }
+    .side-b-sec.light .keep-grid h3, .side-b-sec.light .keep-note { color: var(--ink); }
+    .side-b-sec.light .keep-grid li li { color: var(--muted); }
+    .pricing.light .cost h2 { font: 400 clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem)/1.1 var(--serif); letter-spacing: 0; text-transform: none; color: var(--ink); margin: 0 0 18px; }
+    .pricing.light .price, .pricing.light .price-for { color: var(--ink); }
+    .pricing.light .price .cur { color: var(--mulberry); }
+    .pricing.light .price-note { color: var(--mulberry); font-weight: 500; }
+    .pricing.light .cost-text { border-color: var(--rule); }
+    .pricing.light .cost-text p { color: var(--muted); }
+    .pricing.light .cost-text p.cost-fine { color: var(--muted); }
+    .fit.light .fit-lists li::before { background: var(--forest); color: #FFFFFF; }
+    .fit.light .start { border-top-color: var(--rule); }
+    .fit.light .start-copy .lede { color: var(--ink); }
+    .faq-sec.light .faq, .faq-sec.light .faq .qa { border-color: var(--rule); }
+    .faq-sec.light .faq summary:hover h3 { color: var(--mulberry); }
+    .faq-sec.light .faq .tog::before, .faq-sec.light .faq .tog::after { border-top-color: var(--mulberry); }
+    .faq-sec.light .faq summary:focus-visible { outline-color: var(--mulberry); }
+    .light + .light { position: relative; }
+    .light + .light::before { content: ""; position: absolute; top: 0; left: var(--gutter); right: var(--gutter);
+      max-width: calc(var(--wrap) - 2 * var(--gutter)); margin-inline: auto; border-top: 1px solid rgba(41,38,34,0.12); }
   </style>
+  <link rel="stylesheet" href="/assets/css/chrome.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -597,9 +618,10 @@
       <div class="container nav">
         <a href="/" class="wordmark">Priscilla Zaehringer</a>
         <nav class="nav-center" aria-label="Main">
-          <a href="/podcast.html" aria-current="page">Podcast Launch</a>
-          <a href="/support.html">Marketing Support</a>
+          <a href="/support.html">Fractional CMO</a>
+          <a href="/podcast.html">Podcast launch</a>
           <a href="/about.html">About</a>
+          <a href="/field-notes.html">Field notes</a>
         </nav>
         <div class="nav-cta">
           <button type="button" class="nav-pill" data-open-inquiry>Get in touch</button>
@@ -613,9 +635,10 @@
         <div class="mm-inner">
           <nav class="mm-nav" aria-label="Mobile">
             <a class="mm-link" href="/">Home</a>
-            <a class="mm-link" href="/podcast.html" aria-current="page">Podcast Launch</a>
-            <a class="mm-link" href="/support.html">Marketing Support</a>
+            <a class="mm-link" href="/support.html">Fractional CMO</a>
+            <a class="mm-link" href="/podcast.html">Podcast launch</a>
             <a class="mm-link" href="/about.html">About</a>
+            <a class="mm-link" href="/field-notes.html">Field notes</a>
             <button type="button" class="mm-cta" data-open-inquiry>Get in touch</button>
           </nav>
         </div>
@@ -636,7 +659,6 @@
     </button>
     <div class="wrap hero-grid">
       <div class="hero-head">
-        <p class="tag">Done-for-you podcast launch</p>
         <h1 class="hero-h1">Start a podcast that supports your business.</h1>
       </div>
       <div class="hero-copy">
@@ -653,7 +675,7 @@
 
   <!-- ===================== SHOWS (portfolio) ===================== -->
   <!-- TODO: confirm the ranking claim and name its source (e.g. Listen Notes, and which show). -->
-  <section class="sec rotation dk" id="shows" aria-labelledby="shows-h" style="padding-block: clamp(72px, 8vw, 112px);">
+  <section class="sec rotation light" id="shows" aria-labelledby="shows-h" style="padding-block: clamp(72px, 8vw, 112px);">
     <div class="wrap">
       <div class="rot-head">
         <h2 id="shows-h">Shows I've worked on.</h2>
@@ -696,11 +718,11 @@
       <div class="payoff">
         <h3 class="payoff-h">Give potential clients a reason to get to know you long before they're ready to hire you.</h3>
         <ul class="payoff-list">
-          <li><span class="payoff-no" aria-hidden="true">01</span><h4>Reach people who don't know you yet</h4>
+          <li><h4>Reach people who don't know you yet</h4>
             <p>Give your business another way to be discovered outside of social media. Through podcast platforms, search, and conversations with guests, you can reach people who might not have otherwise found you.</p></li>
-          <li><span class="payoff-no" aria-hidden="true">02</span><h4>Build relationships before the first call</h4>
+          <li><h4>Build relationships before the first call</h4>
             <p>There's something different about having someone listen to you week after week. They get to know your personality, your perspective, and your approach to what you do. By the time they're ready to work with you, you aren't a stranger.</p></li>
-          <li><span class="payoff-no" aria-hidden="true">03</span><h4>Create more content without constantly creating</h4>
+          <li><h4>Create more content without constantly creating</h4>
             <p>Instead of starting from scratch every time you need to write an email, publish a blog post, or show up on social media, use the conversations you're already having on your podcast. One recording can support weeks of marketing across multiple channels.</p></li>
         </ul>
       </div>
@@ -708,37 +730,32 @@
   </section>
 
   <!-- ===================== SIDE A: the launch, as cards ===================== -->
-  <section class="sec side-a-sec on-dark" id="included" aria-labelledby="sidea-h">
+  <section class="sec side-a-sec light" id="included" aria-labelledby="sidea-h">
     <div class="wrap">
       <div class="phase-grid">
       <h2 id="sidea-h">Here's how we'll get your podcast up and running.</h2>
       <ol class="phases">
         <li>
-          <span class="phase-no" aria-hidden="true">01</span>
           <p class="phase-when">Weeks 1&ndash;2</p>
           <h3>Podcast strategy</h3>
           <p>We'll start with your business, your audience, and what you want the podcast to do, then decide on your name, topics, format, and publishing schedule.</p>
         </li>
         <li>
-          <span class="phase-no" aria-hidden="true">02</span>
           <p class="phase-when">Weeks 2&ndash;4</p>
           <h3>Cover art &amp; branding</h3>
           <p>Cover art and graphics that complement your business branding while giving your podcast an identity of its own.</p>
         </li>
         <li>
-          <span class="phase-no" aria-hidden="true">03</span>
           <p class="phase-when">Weeks 3&ndash;6</p>
           <h3>Hosting &amp; technical setup</h3>
           <p>Hosting, RSS feed, and distribution to Apple Podcasts, Spotify, and other major directories, plus help choosing your equipment and learning how to record.</p>
         </li>
         <li>
-          <span class="phase-no" aria-hidden="true">04</span>
           <p class="phase-when">Weeks 4&ndash;7</p>
           <h3>Episode production</h3>
           <p>You record your first three episodes. I take care of the rest: intro and outro, trailer, editing, titles, and show notes.</p>
         </li>
         <li>
-          <span class="phase-no" aria-hidden="true">05</span>
           <p class="phase-when">Weeks 6&ndash;8</p>
           <h3>Launch &amp; promotion</h3>
           <p>Your launch schedule, promotional graphics, and announcement emails. I'll handle publishing, and you'll have materials ready to share with your audience.</p>
@@ -749,7 +766,7 @@
   </section>
 
   <!-- ===================== SIDE B: what you keep, as cards ===================== -->
-  <section class="sec side-b-sec on-dark" id="handoff" aria-labelledby="sideb-h">
+  <section class="sec side-b-sec light" id="handoff" aria-labelledby="sideb-h">
     <div class="wrap">
       <div class="keep-head">
         <div>
@@ -812,7 +829,7 @@
   </section>
 
   <!-- ===================== INVESTMENT ===================== -->
-  <section class="sec pricing dk" id="pricing" aria-labelledby="price-h">
+  <section class="sec pricing light" id="pricing" aria-labelledby="price-h">
     <div class="wrap cost">
       <div class="cost-price">
         <h2 id="price-h">What it costs</h2>
@@ -827,7 +844,7 @@
         <p>Your podcast, accounts, and everything we create are yours to keep. There's no ongoing commitment.</p>
         <p>If you'd rather focus on recording your episodes after launch, I also offer ongoing podcast production, publishing,
           and promotion.</p>
-        <button type="button" class="btn btn-gold" data-open-inquiry>Let's talk about your podcast</button>
+        <button type="button" class="btn" data-open-inquiry>Let's talk about your podcast</button>
         <p class="cost-fine">Podcast hosting, equipment, recording software, and other third-party expenses are not included in
           the launch price.</p>
       </div>
@@ -835,7 +852,7 @@
   </section>
 
   <!-- ===================== WHO IT'S FOR ===================== -->
-  <section class="sec fit dk" id="fit" aria-labelledby="fit-h">
+  <section class="sec fit light" id="fit" aria-labelledby="fit-h">
     <div class="wrap fit-grid">
       <h2 id="fit-h">Is The Signal right for you?</h2>
       <div class="fit-lists">
@@ -860,14 +877,14 @@
           <p>We'll hop on a call to talk through your ideas, what you want your podcast to accomplish, and how I can help. From
             there, I'll send you a proposal outlining the deliverables, investment, and proposed launch timeline.</p>
           <p>Once we're booked, we'll get to work on your show.</p>
-          <button type="button" class="btn btn-gold" data-open-inquiry>Let's talk about your podcast</button>
+          <button type="button" class="btn" data-open-inquiry>Let's talk about your podcast</button>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ===================== FREE WORKBOOK ===================== -->
-  <section class="bonus" aria-labelledby="wb-h">
+  <section class="bonus light" aria-labelledby="wb-h">
     <div class="wrap bonus-grid">
       <div>
         <h2 id="wb-h">Would a podcast make sense for your business?</h2>
@@ -880,7 +897,7 @@
 
 
   <!-- ===================== QUESTIONS ===================== -->
-  <section class="sec faq-sec dk" id="faq" aria-labelledby="faq-h">
+  <section class="sec faq-sec light" id="faq" aria-labelledby="faq-h">
     <div class="wrap faq-grid">
       <h2 id="faq-h">Podcast launch questions</h2>
       <div class="faq">
@@ -929,11 +946,11 @@
   <!-- ===================== FINAL CTA ===================== -->
   <section class="sec closing" id="book" aria-labelledby="book-h">
     <div class="wrap">
-      <div class="closing-card">
+      <div class="close-plain">
         <h2 id="book-h"><span class="ln">Stop thinking about it.</span> <span class="ln">Start the podcast.</span></h2>
         <p>Anyone can sound like an expert now. AI made sure of that. What it can't fake is you, out loud, talking about the
           work you know better than anyone. That's what people trust. That's what gets them to book the call.</p>
-        <button type="button" class="btn" data-open-inquiry>Let's talk about your podcast</button>
+        <button type="button" class="btn btn-paper" data-open-inquiry>Let's talk about your podcast</button>
       </div>
     </div>
   </section>
@@ -941,37 +958,25 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="site-footer dk">
-    <a href="#top" class="back-to-top" aria-label="Back to top">Back to top <span aria-hidden="true">&uarr;</span></a>
+  <footer class="site-footer">
     <div class="container">
       <div class="foot-grid">
         <div class="foot-brand">
-          <a href="#top" class="foot-script">Priscilla Zaehringer</a>
-          <div class="foot-intro">
-            <p class="foot-bio">I'm Priscilla, a fractional CMO and podcast producer in Iowa. I help online business
-              owners plan their marketing and get it built.</p>
-          </div>
-          <div class="foot-social">
-            <a class="social-btn" href="https://www.instagram.com/cillaz.co/" target="_blank" rel="noopener">Come say hi on Instagram<span class="sr-only"> (opens in a new tab)</span></a>
-            <a class="social-btn" href="/field-notes.html">My podcast, coming in 2027</a>
-            <a class="social-btn" href="https://www.facebook.com/pzaehringer" target="_blank" rel="noopener">Let's be friends on Facebook<span class="sr-only"> (opens in a new tab)</span></a>
-            <a class="social-btn" href="https://www.pinterest.com/priscillazaehringer/" target="_blank" rel="noopener">Pin along with me<span class="sr-only"> (opens in a new tab)</span></a>
-          </div>
+          <a href="/" class="foot-script">Priscilla Zaehringer</a>
+          <p class="foot-bio">I'm a marketing and operations partner from Iowa. I help small business owners figure out
+            what they want to do with their marketing and then actually get it done.</p>
+          <button type="button" class="link foot-talk" data-open-inquiry>Get in touch</button>
         </div>
-        <nav class="foot-explore" aria-label="Footer">
-          <h2 class="foot-h">Get around</h2>
-          <div class="explore-cols">
-            <a href="/">Home</a>
-            <a href="/about.html">About</a>
-            <a href="/podcast.html">Podcast launch</a>
-            <a href="/support.html">Marketing support</a>
-            <a href="/field-notes.html">My podcast (2027)</a>
-          </div>
+        <nav class="foot-links" aria-label="Footer">
+          <a href="/">Home</a>
+          <a href="/support.html">Fractional CMO</a>
+          <a href="/podcast.html">Podcast launch</a>
+          <a href="/about.html">About</a>
+          <a href="/field-notes.html">Field notes</a>
         </nav>
       </div>
       <div class="foot-bottom">
-        <span>© <span id="yr"></span> Priscilla Zaehringer. All rights reserved. · <a href="/privacy.html">Privacy</a></span>
-        <span>Your marketing, finally handled.</span>
+        <span>© <span id="yr"></span> Priscilla Zaehringer · <a href="/privacy.html">Privacy</a></span>
       </div>
     </div>
   </footer>

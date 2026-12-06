@@ -1,0 +1,49 @@
+/* Header and footer: white, quiet, shared by every page. Loaded last so it wins over page styles. */
+.site-header { background: #FFFFFF; color: #292622; border-bottom: 1px solid rgba(41,38,34,0.1); }
+.site-header.stuck { box-shadow: 0 4px 18px rgba(41,38,34,0.08); }
+.nav { grid-template-columns: auto 1fr auto; }
+.wordmark { color: #292622; }
+.nav-center { justify-self: end; gap: 36px; margin-right: 12px; }
+.nav-center a { color: #292622; opacity: 0.78; }
+.nav-center a:hover, .nav-center a[aria-current] { opacity: 1; }
+.nav-center a[aria-current] { text-decoration-color: var(--mulberry); }
+.nav-pill { background: var(--forest); border-color: var(--forest); color: #FFFFFF; }
+.nav-pill:hover { background: var(--mulberry); border-color: var(--mulberry); color: #FFFFFF; }
+.nav-toggle { color: #292622; }
+.mobile-menu { background: #FFFFFF; border-top: 1px solid rgba(41,38,34,0.1); }
+.mm-link { color: #292622; border-bottom-color: rgba(41,38,34,0.12); }
+.mm-link[aria-current] { color: var(--mulberry); }
+.mm-cta { background: var(--forest); color: #FFFFFF; }
+
+.site-footer { background: #FFFFFF; color: #292622; border-top: 1px solid rgba(41,38,34,0.1);
+  --ink: #292622; --muted: #5E564C; --rule: rgba(41,38,34,0.14); --hi: var(--mulberry); }
+.site-footer a { color: #292622; }
+.foot-script { color: var(--mulberry) !important; }
+.foot-bio { color: #5E564C; }
+.foot-grid { grid-template-columns: 1.6fr 1fr; align-items: end; }
+.foot-bio { max-width: 44ch; margin: 18px 0 20px; }
+.foot-talk { color: var(--mulberry); }
+.foot-links { justify-self: end; display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  font-family: var(--serif); font-size: 1.15rem; }
+.foot-links a { min-height: 40px; display: flex; align-items: center; }
+.foot-links a:hover { color: var(--mulberry); }
+.foot-bottom { border-top-color: rgba(41,38,34,0.12); color: #5E564C; justify-content: flex-start; }
+.foot-bottom a { color: #292622; }
+@media (max-width: 860px) { .foot-grid { grid-template-columns: 1fr; } .foot-links { justify-self: start; } }
+
+/* Closing sections: plain text on the colored/textured band, no card */
+.close-plain { max-width: 720px; margin-inline: auto; text-align: center; color: #FAF9F6; }
+.close-plain h2 { color: #FAF9F6; max-width: 18ch; margin: 0 auto 22px; }
+.close-plain h2 em { color: #E0C08A; }
+.close-plain p { max-width: 46ch; margin: 0 auto 24px; color: #EEEBE6; font-size: 1.15rem; }
+.close-plain p:last-of-type { margin-bottom: 32px; }
+.close-plain .card-links { margin: 22px auto 0; font-size: 0.98rem; color: #E0C08A; }
+.close-plain h2 .ln { display: block; }
+
+/* White page sections: a thin inset rule where two meet */
+.bg-paper { background: var(--paper); }
+.bg-paper + .bg-paper { position: relative; }
+.bg-paper + .bg-paper::before { content: ""; position: absolute; top: 0; left: var(--gutter); right: var(--gutter);
+  max-width: calc(var(--wrap) - 2 * var(--gutter)); margin-inline: auto; border-top: 1px solid rgba(41,38,34,0.12); }
+
+button.link { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; cursor: pointer; }
