@@ -509,6 +509,10 @@
 
     /* ---- What a podcast does for your business ---- */
     .payoff { margin-top: clamp(64px, 8vw, 104px); }
+    .payoff-sec .payoff { margin-top: 0; }
+    .payoff-sec .payoff-h { max-width: 24ch; }
+    .photo-band { margin: 0; height: clamp(240px, 36vw, 480px); overflow: hidden; background: #292622; }
+    .photo-band video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
     .payoff-h { margin: 0 0 clamp(32px, 4vw, 48px); max-width: 28ch; font-family: var(--serif); font-weight: 400;
       font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.7rem); line-height: 1.15; color: #FAF9F6; }
     .payoff-list { list-style: none; margin: 0; padding: 0; }
@@ -724,8 +728,20 @@
         <p class="answer-close">I don't just want to help you launch a podcast. I want to help you build one that's worth continuing.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <div class="photo-band" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="metadata" poster="/assets/video/mic-poster.webp">
+      <source src="/assets/video/mic.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <!-- ===================== WHY A PODCAST ===================== -->
+  <section class="tint sec notes light payoff-sec" aria-labelledby="payoff-h">
+    <div class="wrap">
       <div class="payoff">
-        <h3 class="payoff-h">Give potential clients a reason to get to know you long before they're ready to hire you.</h3>
+        <h2 class="payoff-h" id="payoff-h">Give potential clients a reason to get to know you long before they're ready to hire you.</h2>
         <ul class="payoff-list">
           <li><h4>Reach people who don't know you yet</h4>
             <p>Give your business another way to be discovered outside of social media. Through podcast platforms, search, and conversations with guests, you can reach people who might not have otherwise found you.</p></li>
@@ -1384,5 +1400,8 @@
     })();
   </script>
   <!-- ============ /Workbook opt-in modal ============ -->
+  <script>
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.photo-band video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+  </script>
 </body>
 </html>
