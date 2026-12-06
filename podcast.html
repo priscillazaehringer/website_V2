@@ -530,54 +530,46 @@
       background: linear-gradient(180deg, rgba(37,75,61,0.55) 0%, rgba(37,75,61,0) 22%, rgba(41,38,34,0) 78%, rgba(41,38,34,0.6) 100%); }
     @media (max-width: 600px) { .photo-break { height: 300px; } .photo-break img { object-position: 42% 52%; } }
 
-    /* ================= SIDE A: week-by-week timeline ================= */
+    /* ================= SIDE A / SIDE B: cards ================= */
     .side-a-sec { background: var(--forest); color: var(--paper); }
-    .side-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px clamp(32px, 5vw, 80px); align-items: end; }
-    .side-head h2 { font-size: clamp(2rem, 1.3rem + 2.3vw, 3.3rem); line-height: 1.06; margin: 0; max-width: 18ch; }
-    .side-lede { margin: 0; color: #EAE2D4; font-size: 1.08rem; line-height: 1.6; max-width: 46ch; }
-    .timeline { --info: minmax(0, 5fr); --track: minmax(0, 7fr); margin-top: clamp(48px, 6vw, 80px); }
-    .tl-weeks, .tl-row { display: grid; grid-template-columns: var(--info) var(--track); column-gap: clamp(24px, 3vw, 48px); }
-    .tl-weeks > div, .tl-track { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
-    .tl-weeks > div span { font: 600 0.72rem/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: #E0C08A; padding: 0 0 14px 8px;
-      border-left: 1px solid rgba(243,235,221,0.18); }
-    .tl-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(243,235,221,0.25); }
-    .tl-row { padding: 26px 0; border-bottom: 1px solid rgba(243,235,221,0.14); align-items: start; }
-    .tl-info h3 { display: flex; align-items: baseline; gap: 12px; margin: 0 0 8px; font-weight: 500; font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
-      line-height: 1.15; color: #F3EBDD; font-variation-settings: 'SOFT' 100; }
-    .tl-no { flex: none; font: 600 0.8rem/1 var(--sans); letter-spacing: 0.06em; color: #E0C08A; }
-    .tl-info p { margin: 0; padding-left: calc(0.8rem * 1.6 + 12px); color: #EAE2D4; font-size: 1rem; line-height: 1.6; max-width: 48ch; }
-    .tl-track { align-self: stretch; margin-block: -26px; padding-top: 26px;
-      background-image: repeating-linear-gradient(90deg, rgba(243,235,221,0.18) 0 1px, transparent 1px calc(100% / 8)); }
-    .tl-bar { align-self: start; display: flex; align-items: center; height: 36px; padding: 0 12px; margin-right: 2px; background: #C69B55;
-      color: #1F2A24; font: 600 0.8rem/1 var(--sans); letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; }
-    .tl-when { display: none; }
-
-    /* ================= SIDE B: checklists ================= */
     .side-b-sec { background: var(--mulberry); color: var(--paper); }
-    .keep-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px clamp(24px, 3vw, 44px); margin-top: clamp(44px, 5vw, 72px); }
-    .keep-col h3 { margin: 0 0 14px; padding-bottom: 14px; border-bottom: 1px solid rgba(243,235,221,0.3); font-weight: 500;
-      font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem); line-height: 1.15; color: #F3EBDD; font-variation-settings: 'SOFT' 100; }
-    .keep-col ul { list-style: none; margin: 0; padding: 0; }
-    .keep-col li { position: relative; padding: 6px 0 6px 26px; color: #F1E6D8; font-size: 1rem; line-height: 1.45; }
-    .keep-col li::before { content: ""; position: absolute; left: 2px; top: 0.72em; width: 10px; height: 5px;
-      border-left: 2px solid #E0C08A; border-bottom: 2px solid #E0C08A; transform: rotate(-45deg); }
-    .keep-note { margin: clamp(40px, 5vw, 60px) 0 0; padding-top: 24px; border-top: 1px solid rgba(243,235,221,0.3); max-width: 72ch;
-      color: #EAE2D4; font-size: 1rem; line-height: 1.65; }
+    .deck-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+    .deck-head h2 { font-size: clamp(1.9rem, 1.3rem + 2vw, 3rem); line-height: 1.08; margin: 0; max-width: 20ch; }
+    .side-lede { margin: 16px 0 0; color: #EAE2D4; font-size: 1.06rem; line-height: 1.6; max-width: 52ch; }
+    .deck-nav { display: flex; gap: 10px; flex: none; }
+    .deck-btn { width: 48px; height: 48px; border: 1px solid rgba(243,235,221,0.45); background: transparent; color: var(--paper);
+      font-size: 1.2rem; cursor: pointer; border-radius: 2px; }
+    .deck-btn:hover { background: var(--paper); color: var(--forest); }
+    .deck-btn:disabled { opacity: 0.3; cursor: default; background: transparent; color: var(--paper); }
+    .card { background: var(--paper); color: var(--ink); border-radius: 4px; padding: 26px 26px 30px; }
+    .card h3 { margin: 0 0 10px; font-weight: 500; font-size: 1.35rem; line-height: 1.15; color: var(--ink); font-variation-settings: 'SOFT' 100; }
+    .card p, .card li { color: #4A4540; font-size: 1rem; line-height: 1.55; }
+    .card p { margin: 0; }
+    .deck { list-style: none; margin: clamp(32px, 4vw, 48px) calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter) 18px; display: flex; gap: 18px;
+      overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: thin;
+      scrollbar-color: rgba(243,235,221,0.4) transparent; }
+    .deck:focus-visible { outline: 2px solid #E0C08A; outline-offset: 4px; }
+    .deck .card { flex: 0 0 clamp(270px, 30%, 360px); scroll-snap-align: start; display: flex; flex-direction: column; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin: 0 0 40px !important; }
+    .card-no { font-family: var(--serif); font-size: 2rem; line-height: 1; color: var(--mulberry); }
+    .card-when { font: 600 0.74rem/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--forest);
+      padding: 7px 10px; border: 1px solid rgba(37,75,61,0.35); border-radius: 2px; }
+    .keep-deck { list-style: none; margin: clamp(32px, 4vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .keep-deck ul { list-style: none; margin: 0; padding: 0; }
+    .keep-deck li li { position: relative; padding: 5px 0 5px 24px; }
+    .keep-deck li li::before { content: ""; position: absolute; left: 2px; top: 0.7em; width: 10px; height: 5px;
+      border-left: 2px solid var(--mulberry); border-bottom: 2px solid var(--mulberry); transform: rotate(-45deg); }
+    .keep-note { margin: 32px 0 0; max-width: 72ch; color: #EAE2D4; font-size: 1rem; line-height: 1.65; }
     .keep-note b { color: #F3EBDD; font-weight: 600; }
-
-    @media (max-width: 1000px) { .keep-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 800px) {
-      .side-head { grid-template-columns: 1fr; }
-      .tl-weeks { display: none; }
-      .tl-row { grid-template-columns: 1fr; row-gap: 14px; }
-      .tl-track { margin: 0; padding: 0; height: 10px; order: 3; background-image: repeating-linear-gradient(90deg, rgba(243,235,221,0.22) 0 1px, transparent 1px calc(100% / 8));
-        border-right: 1px solid rgba(243,235,221,0.22); }
-      .tl-bar { height: 10px; padding: 0; font-size: 0; }
-      .tl-when { display: block; order: 2; margin: 0; padding-left: calc(0.8rem * 1.6 + 12px); font: 600 0.74rem/1 var(--sans);
-        letter-spacing: 0.14em; text-transform: uppercase; color: #E0C08A; }
-      .tl-info { order: 1; }
+    @media (max-width: 1000px) {
+      .keep-deck { margin-inline: calc(-1 * var(--gutter)); padding: 0 var(--gutter) 18px; display: flex; overflow-x: auto;
+        scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: thin; scrollbar-color: rgba(243,235,221,0.4) transparent; }
+      .keep-deck > .card { flex: 0 0 clamp(260px, 44%, 340px); scroll-snap-align: start; }
     }
-    @media (max-width: 560px) { .keep-cols { grid-template-columns: 1fr; gap: 28px; } }
+    @media (max-width: 640px) {
+      .deck-nav { display: none; }
+      .deck .card, .keep-deck > .card { flex-basis: 82%; }
+    }
   </style>
 </head>
 <body>
@@ -701,99 +693,78 @@
     </div>
   </section>
 
-  <!-- ===================== SIDE A: the launch timeline ===================== -->
+  <!-- ===================== SIDE A: the launch, as cards ===================== -->
   <section class="sec side-a-sec on-dark" id="included" aria-labelledby="sidea-h">
     <div class="wrap">
-      <div class="side-head">
+      <div class="deck-head">
         <div>
           <p class="side-label"><span class="tag">Side A</span><span class="side-what">Your 6&ndash;8 week launch</span></p>
           <h2 id="sidea-h">Here's how we'll get your podcast up and running.</h2>
         </div>
-        <p class="side-lede">The Signal has two parts: launching your podcast and setting up a process to keep it going. Here's
-          the launch, week by week.</p>
+        <div class="deck-nav"><button type="button" class="deck-btn" data-dir="-1" aria-label="Previous">&larr;</button><button type="button" class="deck-btn" data-dir="1" aria-label="Next">&rarr;</button></div>
       </div>
-      <div class="timeline">
-        <div class="tl-weeks" aria-hidden="true"><span></span><div><span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Week 4</span><span>Week 5</span><span>Week 6</span><span>Week 7</span><span>Week 8</span></div></div>
-        <ol class="tl-rows">
-          <li class="tl-row">
-            <div class="tl-info">
-              <h3><span class="tl-no">01</span>Podcast strategy</h3>
-              <p>We'll start with your business, your audience, and what you want the podcast to do, then decide on your name, topics, format, and publishing schedule.</p>
-            </div>
-            <div class="tl-track" aria-hidden="true"><span class="tl-bar" style="grid-column: 1 / 3">Weeks 1&ndash;2</span></div>
-            <p class="tl-when">Weeks 1&ndash;2</p>
+      <ol class="deck" tabindex="0" aria-label="The five launch phases">
+          <li class="card">
+            <p class="card-top"><span class="card-no">01</span><span class="card-when">Weeks 1&ndash;2</span></p>
+            <h3>Podcast strategy</h3>
+            <p>We'll start with your business, your audience, and what you want the podcast to do, then decide on your name, topics, format, and publishing schedule.</p>
           </li>
-          <li class="tl-row">
-            <div class="tl-info">
-              <h3><span class="tl-no">02</span>Cover art &amp; branding</h3>
-              <p>Cover art and graphics that complement your business branding while giving your podcast an identity of its own.</p>
-            </div>
-            <div class="tl-track" aria-hidden="true"><span class="tl-bar" style="grid-column: 2 / 5">Weeks 2&ndash;4</span></div>
-            <p class="tl-when">Weeks 2&ndash;4</p>
+          <li class="card">
+            <p class="card-top"><span class="card-no">02</span><span class="card-when">Weeks 2&ndash;4</span></p>
+            <h3>Cover art &amp; branding</h3>
+            <p>Cover art and graphics that complement your business branding while giving your podcast an identity of its own.</p>
           </li>
-          <li class="tl-row">
-            <div class="tl-info">
-              <h3><span class="tl-no">03</span>Hosting &amp; technical setup</h3>
-              <p>Hosting, RSS feed, and distribution to Apple Podcasts, Spotify, and other major directories, plus help choosing your equipment and learning how to record.</p>
-            </div>
-            <div class="tl-track" aria-hidden="true"><span class="tl-bar" style="grid-column: 3 / 7">Weeks 3&ndash;6</span></div>
-            <p class="tl-when">Weeks 3&ndash;6</p>
+          <li class="card">
+            <p class="card-top"><span class="card-no">03</span><span class="card-when">Weeks 3&ndash;6</span></p>
+            <h3>Hosting &amp; technical setup</h3>
+            <p>Hosting, RSS feed, and distribution to Apple Podcasts, Spotify, and other major directories, plus help choosing your equipment and learning how to record.</p>
           </li>
-          <li class="tl-row">
-            <div class="tl-info">
-              <h3><span class="tl-no">04</span>Episode production</h3>
-              <p>You record your first three episodes. I take care of the rest: intro and outro, trailer, editing, titles, and show notes.</p>
-            </div>
-            <div class="tl-track" aria-hidden="true"><span class="tl-bar" style="grid-column: 4 / 8">Weeks 4&ndash;7</span></div>
-            <p class="tl-when">Weeks 4&ndash;7</p>
+          <li class="card">
+            <p class="card-top"><span class="card-no">04</span><span class="card-when">Weeks 4&ndash;7</span></p>
+            <h3>Episode production</h3>
+            <p>You record your first three episodes. I take care of the rest: intro and outro, trailer, editing, titles, and show notes.</p>
           </li>
-          <li class="tl-row">
-            <div class="tl-info">
-              <h3><span class="tl-no">05</span>Launch &amp; promotion</h3>
-              <p>Your launch schedule, promotional graphics, and announcement emails. I'll handle publishing, and you'll have materials ready to share with your audience.</p>
-            </div>
-            <div class="tl-track" aria-hidden="true"><span class="tl-bar" style="grid-column: 6 / 9">Weeks 6&ndash;8</span></div>
-            <p class="tl-when">Weeks 6&ndash;8</p>
+          <li class="card">
+            <p class="card-top"><span class="card-no">05</span><span class="card-when">Weeks 6&ndash;8</span></p>
+            <h3>Launch &amp; promotion</h3>
+            <p>Your launch schedule, promotional graphics, and announcement emails. I'll handle publishing, and you'll have materials ready to share with your audience.</p>
           </li>
-        </ol>
-      </div>
+      </ol>
     </div>
   </section>
 
-  <!-- ===================== SIDE B: everything you keep ===================== -->
+  <!-- ===================== SIDE B: what you keep, as cards ===================== -->
   <section class="sec side-b-sec on-dark" id="handoff" aria-labelledby="sideb-h">
     <div class="wrap">
-      <div class="side-head">
+      <div class="deck-head">
         <div>
           <p class="side-label"><span class="tag">Side B</span><span class="side-what">What you keep after launch</span></p>
           <h2 id="sideb-h">You'll know exactly what to do when it's time to publish your next episode.</h2>
+          <p class="side-lede">Whether you manage it yourself, hand it to a team member, or keep working with me, you'll have
+            everything you need to keep it going.</p>
         </div>
-        <p class="side-lede">While we work together, I'll set up and document the process for producing and promoting your
-          episodes. Whether you manage it yourself, hand it to a team member, or keep working with me, you'll have everything
-          you need to keep it going.</p>
       </div>
-      <div class="keep-cols">
-          <div class="keep-col">
+      <ul class="keep-deck">
+          <li class="card">
             <h3>Recording &amp; production</h3>
             <ul><li>Recording instructions</li><li>Episode editing workflow</li><li>Episode publishing checklist</li></ul>
-          </div>
-          <div class="keep-col">
+          </li>
+          <li class="card">
             <h3>Content &amp; promotion</h3>
             <ul><li>Show notes templates</li><li>Content repurposing templates</li><li>Content calendar recommendations</li><li>Social media promotion workflow</li></ul>
-          </div>
-          <div class="keep-col">
+          </li>
+          <li class="card">
             <h3>Systems &amp; organization</h3>
             <ul><li>Step-by-step SOPs for you or your team</li><li>Guest onboarding process</li><li>Organized podcast files and branding assets</li></ul>
-          </div>
-          <div class="keep-col">
+          </li>
+          <li class="card">
             <h3>Training &amp; handoff</h3>
             <ul><li>A live training session to wrap up</li><li>A walkthrough of your accounts and templates</li><li>Your production process, step by step</li><li>Time to answer any questions you have</li></ul>
-          </div>
-      </div>
+          </li>
+      </ul>
       <p class="keep-note"><b>Everything we create is yours to keep.</b> If you'd rather not manage production yourself after
-        launch, I also offer ongoing podcast production. Podcast hosting, recording software, equipment, and other third-party
-        subscriptions aren't included in The Signal, and I'll help you choose what makes sense for your needs and budget before
-        you buy anything.</p>
+        launch, I also offer ongoing podcast production. Hosting, recording software, equipment, and other third-party
+        subscriptions aren't included, and I'll help you choose what fits your needs and budget before you buy anything.</p>
     </div>
   </section>
 
@@ -1347,5 +1318,16 @@
     })();
   </script>
   <!-- ============ /Workbook opt-in modal ============ -->
+  <script>
+    // Card decks: arrow buttons scroll one card at a time.
+    document.querySelectorAll('.deck-head').forEach(head => {
+      const deck = head.parentElement.querySelector('.deck'); if (!deck) return;
+      const btns = head.querySelectorAll('.deck-btn');
+      const step = () => { const c = deck.querySelector('.card'); return c ? c.getBoundingClientRect().width + 18 : 300; };
+      const sync = () => { btns[0].disabled = deck.scrollLeft < 4; btns[1].disabled = deck.scrollLeft + deck.clientWidth >= deck.scrollWidth - 4; };
+      btns.forEach(b => b.addEventListener('click', () => deck.scrollBy({ left: step() * +b.dataset.dir, behavior: 'smooth' })));
+      deck.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+    });
+  </script>
 </body>
 </html>
