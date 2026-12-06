@@ -69,7 +69,7 @@
       display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
     .stats b { display: block; font-family: var(--serif); font-weight: 600; font-size: clamp(2.6rem, 1.6rem + 3vw, 4.4rem); line-height: 1; color: var(--mulberry);
       font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144; }
-    .stats span { display: block; margin-top: 10px; color: var(--muted); font-size: 0.98rem; }
+    .stats span { display: block; margin-top: 10px; color: var(--muted); font-size: 1.05rem; }
     @media (max-width: 760px) { .stats { grid-template-columns: 1fr 1fr; gap: 32px 20px; } }
 
     .case { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 96px); align-items: center;
@@ -101,7 +101,7 @@
 
     /* working together */
     .together { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(40px, 7vw, 120px); align-items: start; }
-    .together-side { position: sticky; top: 120px; }
+    .together-side { }
     .together-side h2 { font-size: clamp(2.2rem, 1.4rem + 2.8vw, 3.8rem); line-height: 1.02; margin: 0 0 28px; }
     .together-side img { width: 100%; max-width: 360px; aspect-ratio: 1; object-fit: cover; display: block; }
     .steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
@@ -389,7 +389,6 @@
       <div class="together-side">
         <p class="eyebrow">What working together looks like</p>
         <h2 id="together-h" class="serif-h">You don't have to tell me what to do every week.</h2>
-        <img src="/assets/img/story-selfie.webp" width="800" height="800" loading="lazy" decoding="async" alt="">
       </div>
       <div>
         <ol class="steps">
