@@ -114,15 +114,10 @@
     .wood-close .paper-card { box-shadow: 12px 12px 0 #3E1626, 0 40px 70px -30px rgba(0,0,0,0.6); border-color: #3E1626; }
     @media (max-width: 600px) { .wood-close .paper-card { box-shadow: 8px 8px 0 #3E1626; } }
 
-    .offers li { border-top: 1px solid var(--rule); padding-top: 28px; }
+    .offers li { border-top: 0; padding-top: 0; }
     .offer-img { margin: 0 0 22px; position: relative; overflow: hidden; }
     .offer-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 0.6s cubic-bezier(.2,.7,.2,1); }
     .offers li:hover .offer-img img { transform: scale(1.04); }
-    .offer-img::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--hi); }
-    .offers li.featured .offer-img::after { background: var(--paper); }
-    .offers li:nth-child(1) .offer-img { border-radius: 999px 999px 0 0; }
-    .offers li:nth-child(2) .offer-img { border-radius: 0 0 999px 999px; }
-    .offers li:nth-child(2) .offer-img::after { top: 0; bottom: auto; }
     @media (prefers-reduced-motion: reduce) { .offer-img img { transition: none; } }
   </style>
   <link rel="stylesheet" href="/assets/css/chrome.css">
@@ -250,6 +245,7 @@
       </div>
       <ul class="offers">
         <li>
+          <figure class="offer-img"><img src="/assets/img/offer-cmo.webp" width="800" height="600" loading="lazy" decoding="async" alt="A woman at a wooden desk writing a plan in a notebook"></figure>
           <h3>Hand off your marketing</h3>
           <p class="meta">Fractional CMO</p>
           <p>Each month we decide what matters most, like a launch, a new funnel, or your emails, and then I build it in the
@@ -259,6 +255,7 @@
           <a href="/support.html" class="btn btn-gold">Explore marketing support</a>
         </li>
         <li class="featured">
+          <figure class="offer-img"><img src="/assets/img/offer-podcast.webp" width="1200" height="900" loading="lazy" decoding="async" alt="A smiling woman recording a podcast at a wooden table with a microphone and her phone"></figure>
           <h3>Launch a podcast</h3>
           <p class="meta">The Signal &middot; 6 to 8 weeks &middot; $1,297</p>
           <p>Go from an idea for a podcast to a branded, published show. I'll guide you through the decisions, handle the
