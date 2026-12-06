@@ -537,17 +537,25 @@
     .side-a-intro h2, .side-b-intro h2 { font-size: clamp(2.2rem, 1.3rem + 2.8vw, 3.8rem); line-height: 1.05; margin: 0 0 22px; }
     .side-a-intro h2 { max-width: 12ch; }
     .side-lede { color: #EAE2D4; font-size: 1.1rem; line-height: 1.6; max-width: 42ch; margin: 0; }
-    .vu { display: block; width: 100%; max-width: 300px; margin-top: clamp(40px, 5vw, 64px); }
-    .vu-labels { font: 500 11px/1 var(--sans); text-anchor: middle; letter-spacing: 0.02em; }
-    .vu-mark { font: italic 400 26px/1 var(--serif); }
     .phases { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(243,235,221,0.2); }
-    .phase { display: grid; grid-template-columns: clamp(76px, 8vw, 120px) minmax(0, 1fr); gap: clamp(16px, 2vw, 28px);
-      padding: clamp(32px, 4vw, 52px) 0; border-bottom: 1px solid rgba(243,235,221,0.2); }
-    .phase-no { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(3rem, 2rem + 3.4vw, 5.4rem);
-      line-height: 0.85; color: var(--gold); letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
-    .phase h3 { margin: 0; font-weight: 500; font-size: clamp(1.45rem, 1.15rem + 1vw, 2.1rem); line-height: 1.1; color: #F3EBDD; font-variation-settings: 'SOFT' 100; }
-    .phase-time { margin: 10px 0 14px; font: 600 0.78rem/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: #E0C08A; }
-    .phase p:not(.phase-time) { margin: 0; color: #EAE2D4; font-size: 1.06rem; line-height: 1.65; max-width: 50ch; }
+    .phase { border-bottom: 1px solid rgba(243,235,221,0.2); }
+    .phases summary, .keep-group summary { list-style: none; cursor: pointer; }
+    .phases summary::-webkit-details-marker, .keep-group summary::-webkit-details-marker { display: none; }
+    .phases summary { display: grid; grid-template-columns: clamp(72px, 7.5vw, 112px) minmax(0, 1fr) 28px; gap: clamp(14px, 2vw, 28px);
+      align-items: center; padding: clamp(22px, 2.6vw, 34px) 0; }
+    .phase-no { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(2.6rem, 1.8rem + 2.8vw, 4.6rem);
+      line-height: 0.85; color: var(--gold); letter-spacing: -0.02em; }
+    .phase-head { display: block; }
+    .phase h3 { margin: 0; font-weight: 500; font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.95rem); line-height: 1.1; color: #F3EBDD; font-variation-settings: 'SOFT' 100; }
+    .phase-time { display: block; margin-top: 8px; font: 600 0.76rem/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: #E0C08A; }
+    .phase details > p { margin: -6px 0 0; padding: 0 0 clamp(24px, 2.8vw, 36px) calc(clamp(72px, 7.5vw, 112px) + clamp(14px, 2vw, 28px));
+      color: #EAE2D4; font-size: 1.06rem; line-height: 1.65; max-width: calc(50ch + 140px); }
+    .tog { position: relative; width: 18px; height: 18px; justify-self: end; }
+    .tog::before, .tog::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1.5px solid #E0C08A; transition: transform 0.25s ease; }
+    .tog::after { transform: rotate(90deg); }
+    details[open] > summary .tog::after { transform: rotate(0deg); }
+    .phases summary:hover h3, .keep-group summary:hover h3 { color: #fff; }
+    .phases summary:focus-visible, .keep-group summary:focus-visible { outline: 2px solid #E0C08A; outline-offset: 4px; }
 
     /* ================= SIDE B: organized overview ================= */
     .side-b-sec { background: var(--mulberry); color: var(--paper); }
@@ -557,8 +565,11 @@
     .keep-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(40px, 6vw, 104px);
       margin-top: clamp(48px, 6vw, 80px); border-top: 1px solid rgba(243,235,221,0.28); }
     .keep-group { padding: clamp(28px, 3.4vw, 44px) 0; border-bottom: 1px solid rgba(243,235,221,0.28); }
-    .keep-group h3 { margin: 0 0 16px; font-weight: 500; font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem); line-height: 1.1; color: #F3EBDD; font-variation-settings: 'SOFT' 100; }
+    .keep-group summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .keep-group[open] summary { margin-bottom: 16px; }
+    .keep-group h3 { margin: 0; font-weight: 500; font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem); line-height: 1.1; color: #F3EBDD; font-variation-settings: 'SOFT' 100; }
     .keep-group ul { list-style: none; margin: 0; padding: 0; }
+    @media (min-width: 681px) { .keep-group summary { pointer-events: none; } .keep-group .tog { display: none; } }
     .keep-group li { position: relative; padding: 6px 0 6px 22px; color: #F1E6D8; font-size: 1.05rem; line-height: 1.5; }
     .keep-group li::before { content: ""; position: absolute; left: 0; top: 0.95em; width: 10px; border-top: 1px solid #E0C08A; }
     .keep-note { margin: clamp(36px, 4vw, 52px) 0 0; max-width: 68ch; color: #EAE2D4; font-size: 1.02rem; line-height: 1.65; }
@@ -566,11 +577,11 @@
     @media (max-width: 900px) {
       .side-a-grid { grid-template-columns: 1fr; }
       .side-a-intro { position: static; }
-      .vu { max-width: 220px; margin-top: 32px; }
     }
     @media (max-width: 680px) {
       .keep-grid { grid-template-columns: 1fr; }
-      .phase { grid-template-columns: 64px minmax(0, 1fr); }
+      .phases summary { grid-template-columns: 52px minmax(0, 1fr) 20px; }
+      .phase details > p { padding-left: calc(52px + 14px); }
     }
   </style>
 </head>
@@ -703,48 +714,37 @@
         <h2 id="sidea-h">Here's how we'll get your podcast up and running.</h2>
         <p class="side-lede">The Signal has two parts: launching your podcast and setting up a process to keep it going. Side A is
           the launch, one phase at a time.</p>
-        <svg class="vu" viewBox="0 0 320 210" aria-hidden="true" focusable="false"><rect x="1" y="1" width="318" height="208" fill="none" stroke="#F3EBDD" stroke-opacity="0.22"/><rect x="10" y="10" width="300" height="190" fill="none" stroke="#F3EBDD" stroke-opacity="0.1"/><g stroke-width="1.4" stroke-opacity="0.7"><line x1="60.4" y1="94.4" x2="71.1" y2="103.4" stroke="#F3EBDD"/><line x1="68.1" y1="86.1" x2="73.0" y2="91.0" stroke="#F3EBDD"/><line x1="76.4" y1="78.4" x2="85.4" y2="89.1" stroke="#F3EBDD"/><line x1="85.4" y1="71.5" x2="89.5" y2="77.2" stroke="#F3EBDD"/><line x1="95.0" y1="65.4" x2="102.0" y2="77.5" stroke="#F3EBDD"/><line x1="105.1" y1="60.2" x2="108.0" y2="66.5" stroke="#F3EBDD"/><line x1="115.5" y1="55.8" x2="120.3" y2="69.0" stroke="#F3EBDD"/><line x1="126.4" y1="52.4" x2="128.2" y2="59.2" stroke="#F3EBDD"/><line x1="137.4" y1="50.0" x2="139.9" y2="63.8" stroke="#F3EBDD"/><line x1="148.7" y1="48.5" x2="149.3" y2="55.5" stroke="#F3EBDD"/><line x1="160.0" y1="48.0" x2="160.0" y2="62.0" stroke="#F3EBDD"/><line x1="171.3" y1="48.5" x2="170.7" y2="55.5" stroke="#F3EBDD"/><line x1="182.6" y1="50.0" x2="180.1" y2="63.8" stroke="#F3EBDD"/><line x1="193.6" y1="52.4" x2="191.8" y2="59.2" stroke="#F3EBDD"/><line x1="204.5" y1="55.8" x2="199.7" y2="69.0" stroke="#E0C08A"/><line x1="214.9" y1="60.2" x2="212.0" y2="66.5" stroke="#E0C08A"/><line x1="225.0" y1="65.4" x2="218.0" y2="77.5" stroke="#E0C08A"/><line x1="234.6" y1="71.5" x2="230.5" y2="77.2" stroke="#E0C08A"/><line x1="243.6" y1="78.4" x2="234.6" y2="89.1" stroke="#E0C08A"/><line x1="251.9" y1="86.1" x2="247.0" y2="91.0" stroke="#E0C08A"/><line x1="259.6" y1="94.4" x2="248.9" y2="103.4" stroke="#E0C08A"/></g><path d="M60.4 94.4 A130 130 0 0 1 204.5 55.8" fill="none" stroke="#F3EBDD" stroke-opacity="0.5" stroke-width="1.2"/><path d="M204.5 55.8 A130 130 0 0 1 259.6 94.4" fill="none" stroke="#E0C08A" stroke-width="3"/><g class="vu-labels" fill="#F3EBDD" fill-opacity="0.6"><text x="51.5" y="84.3">-20</text><text x="87.0" y="55.6">-10</text><text x="114.9" y="43.1">-7</text><text x="139.7" y="37.4">-5</text><text x="170.2" y="36.4">-3</text><text x="209.9" y="44.8">0</text><text x="253.8" y="70.2">+3</text></g><text class="vu-mark" x="282" y="186" text-anchor="end" fill="#E0C08A">VU</text><line x1="160" y1="178" x2="134.2" y2="56.7" stroke="#F3EBDD" stroke-width="1.6"/><circle cx="160" cy="178" r="6" fill="#E0C08A"/></svg>
       </div>
       <ol class="phases">
           <li class="phase">
-            <span class="phase-no" aria-hidden="true">01</span>
-            <div class="phase-body">
-              <h3>Podcast strategy</h3>
-              <p class="phase-time">Weeks 1&ndash;2</p>
+            <details open>
+              <summary><span class="phase-no" aria-hidden="true">01</span><span class="phase-head"><h3>Podcast strategy</h3><span class="phase-time">Weeks 1&ndash;2</span></span><span class="tog" aria-hidden="true"></span></summary>
               <p>We'll start with your business, your audience, and what you want the podcast to do, then decide on your name, topics, format, and publishing schedule.</p>
-            </div>
+            </details>
           </li>
           <li class="phase">
-            <span class="phase-no" aria-hidden="true">02</span>
-            <div class="phase-body">
-              <h3>Cover art &amp; branding</h3>
-              <p class="phase-time">Weeks 2&ndash;4</p>
+            <details>
+              <summary><span class="phase-no" aria-hidden="true">02</span><span class="phase-head"><h3>Cover art &amp; branding</h3><span class="phase-time">Weeks 2&ndash;4</span></span><span class="tog" aria-hidden="true"></span></summary>
               <p>Cover art and graphics that complement your business branding while giving your podcast an identity of its own.</p>
-            </div>
+            </details>
           </li>
           <li class="phase">
-            <span class="phase-no" aria-hidden="true">03</span>
-            <div class="phase-body">
-              <h3>Hosting &amp; technical setup</h3>
-              <p class="phase-time">Weeks 3&ndash;6</p>
+            <details>
+              <summary><span class="phase-no" aria-hidden="true">03</span><span class="phase-head"><h3>Hosting &amp; technical setup</h3><span class="phase-time">Weeks 3&ndash;6</span></span><span class="tog" aria-hidden="true"></span></summary>
               <p>Hosting, RSS feed, and distribution to Apple Podcasts, Spotify, and other major directories, plus help choosing your equipment and learning how to record.</p>
-            </div>
+            </details>
           </li>
           <li class="phase">
-            <span class="phase-no" aria-hidden="true">04</span>
-            <div class="phase-body">
-              <h3>Episode production</h3>
-              <p class="phase-time">Weeks 4&ndash;7</p>
+            <details>
+              <summary><span class="phase-no" aria-hidden="true">04</span><span class="phase-head"><h3>Episode production</h3><span class="phase-time">Weeks 4&ndash;7</span></span><span class="tog" aria-hidden="true"></span></summary>
               <p>You record your first three episodes. I take care of the rest: intro and outro, trailer, editing, titles, and show notes.</p>
-            </div>
+            </details>
           </li>
           <li class="phase">
-            <span class="phase-no" aria-hidden="true">05</span>
-            <div class="phase-body">
-              <h3>Launch &amp; promotion</h3>
-              <p class="phase-time">Weeks 6&ndash;8</p>
+            <details>
+              <summary><span class="phase-no" aria-hidden="true">05</span><span class="phase-head"><h3>Launch &amp; promotion</h3><span class="phase-time">Weeks 6&ndash;8</span></span><span class="tog" aria-hidden="true"></span></summary>
               <p>Your launch schedule, promotional graphics, and announcement emails. I'll handle publishing, and you'll have materials ready to share with your audience.</p>
-            </div>
+            </details>
           </li>
       </ol>
     </div>
@@ -761,22 +761,22 @@
           member, or keep working with me, you'll have everything you need to keep it going.</p>
       </div>
       <div class="keep-grid">
-          <div class="keep-group">
-            <h3>Recording &amp; production</h3>
+          <details class="keep-group" open>
+            <summary><h3>Recording &amp; production</h3><span class="tog" aria-hidden="true"></span></summary>
             <ul><li>Recording instructions</li><li>Episode editing workflow</li><li>Episode publishing checklist</li></ul>
-          </div>
-          <div class="keep-group">
-            <h3>Content &amp; promotion</h3>
+          </details>
+          <details class="keep-group" open>
+            <summary><h3>Content &amp; promotion</h3><span class="tog" aria-hidden="true"></span></summary>
             <ul><li>Show notes templates</li><li>Content repurposing templates</li><li>Content calendar recommendations</li><li>Social media promotion workflow</li></ul>
-          </div>
-          <div class="keep-group">
-            <h3>Systems &amp; organization</h3>
+          </details>
+          <details class="keep-group" open>
+            <summary><h3>Systems &amp; organization</h3><span class="tog" aria-hidden="true"></span></summary>
             <ul><li>Step-by-step SOPs for you or your team</li><li>Guest onboarding process</li><li>Organized podcast files and branding assets</li></ul>
-          </div>
-          <div class="keep-group">
-            <h3>Training &amp; handoff</h3>
+          </details>
+          <details class="keep-group" open>
+            <summary><h3>Training &amp; handoff</h3><span class="tog" aria-hidden="true"></span></summary>
             <ul><li>A live training session to wrap up</li><li>A walkthrough of your podcast accounts and templates</li><li>Your production process, step by step</li><li>Time to answer any questions you have</li></ul>
-          </div>
+          </details>
       </div>
       <p class="keep-note"><b>Everything we create is yours to keep.</b> If you'd rather not manage production yourself after
         launch, I also offer ongoing podcast production. Podcast hosting, recording software, equipment, and other third-party
@@ -1335,5 +1335,13 @@
     })();
   </script>
   <!-- ============ /Workbook opt-in modal ============ -->
+  <script>
+    // Side B lists: open on wider screens, collapsed into dropdowns on phones.
+    (() => {
+      const mq = matchMedia('(max-width: 680px)');
+      const sync = () => document.querySelectorAll('.keep-group').forEach(d => { d.open = !mq.matches; });
+      sync(); mq.addEventListener('change', sync);
+    })();
+  </script>
 </body>
 </html>
