@@ -63,3 +63,42 @@ button.link { background: none; border: 0; padding: 0; font: inherit; font-weigh
 .sub-menu a:hover { background: #F4F2EE; color: var(--mulberry) !important; }
 .mm-label { margin: 18px 0 2px; font-size: 0.85rem; color: #5E564C; }
 .mm-link.mm-sub { padding-left: 16px; }
+
+/* ==================================================================
+   Fewer lines: no rules between sections, and lists separated by
+   space instead of hairlines. FAQ accordions and the footer keep theirs.
+   ================================================================== */
+.bg-paper + .bg-paper::before, .light + .light::before, .sec-light + .sec-light::before { display: none !important; }
+body { background: var(--paper); }
+.bg-paper + .bg-paper:not(.bonus), .light + .light:not(.bonus), .sec-light + .sec-light { padding-top: clamp(24px, 3vw, 48px) !important; }
+/* simple pages */
+.rows, .rows li { border: 0 !important; }
+.rows li { padding: 0 0 26px !important; }
+/* homepage */
+.story-c { border-top: 0 !important; }
+/* about */
+.few-wrap { border-top: 0 !important; padding-top: 0 !important; }
+/* podcast */
+.q-list li { border-top: 0 !important; padding: 10px 0 !important; }
+.payoff-list li, .payoff-list li:last-child { border: 0 !important; padding: 18px 0 !important; }
+.phases, .phases li { border: 0 !important; }
+.phases li { padding: 0 0 clamp(26px, 3vw, 36px) !important; }
+.keep-grid > li { border-top: 0 !important; padding-top: 0 !important; }
+.cost-text { border: 0 !important; }
+.start { border-top: 0 !important; padding-top: 0 !important; }
+/* support */
+.who-list, .who-list li { border: 0 !important; }
+.who-list li { padding: 8px 0 !important; }
+.areas, .area { border: 0 !important; }
+.area { padding: 0 0 clamp(36px, 4vw, 52px) !important; }
+.stats { border-top: 0 !important; }
+.case { border-top: 0 !important; padding-top: 0 !important; }
+.steps, .steps li { border: 0 !important; }
+.steps li { padding: 0 0 clamp(26px, 3vw, 34px) !important; }
+.kaye .rest { border-top: 0 !important; padding-top: 0 !important; }
+.way-main ul, .way-main li { border: 0 !important; }
+.way-main li { padding: 6px 0 !important; }
+.way-alt { border-top: 0 !important; }
+/* episode template */
+.timestamps, .timestamps li { border: 0 !important; }
+.timestamps li { padding: 6px 0 !important; }
