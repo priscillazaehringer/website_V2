@@ -156,6 +156,52 @@
     .way-alt button.link { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; font-weight: 600; color: var(--hi); text-decoration: underline; text-underline-offset: 3px; }
     .photo-band { margin: 0; height: clamp(280px, 42vw, 560px); overflow: hidden; background: #292622; }
     .photo-band video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+    /* ===== Round 3: calmer layouts ===== */
+    .own-head { max-width: 720px; }
+    .areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(44px, 5vw, 64px) clamp(40px, 6vw, 96px); }
+    .area { display: block; }
+    .area h3 { margin: 0 0 12px; font-size: clamp(1.4rem, 1.15rem + 0.8vw, 1.8rem); }
+    .area:first-child { grid-column: 1 / -1; max-width: 760px; }
+    .area:first-child h3 { font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.4rem); }
+    .area:first-child p:not(.inc) { font-size: clamp(1.1rem, 1.02rem + 0.3vw, 1.24rem); color: var(--ink); }
+    @media (max-width: 760px) { .areas { grid-template-columns: 1fr; } }
+
+    .work-head { max-width: 720px; }
+    .work-head h2 { font-size: clamp(2.2rem, 1.4rem + 2.8vw, 3.8rem); line-height: 1.02; margin: 0 0 20px; }
+    .work-head .lede { color: var(--muted); }
+    .stats { margin-top: clamp(40px, 5vw, 56px); padding-top: 0; }
+    .cases { display: grid; gap: clamp(72px, 9vw, 120px); margin-top: clamp(72px, 9vw, 120px); }
+    .cases .case { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 96px); align-items: center; margin: 0; padding: 0; }
+    .case-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .case-text h3 { margin: 0 0 16px; font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem); line-height: 1.1; }
+    .case-text p { color: var(--muted); max-width: 54ch; }
+    .case-text p.case-who { color: var(--mulberry); }
+    .case-text p.outcome { margin: 22px 0 0; padding-left: 18px; border-left: 2px solid var(--gold); color: var(--ink); font-family: var(--serif);
+      font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem); line-height: 1.3; font-variation-settings: 'SOFT' 100, 'WONK' 1; }
+    @media (max-width: 860px) { .cases .case { grid-template-columns: 1fr; } }
+
+    .ways-feature { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+    .ways-photo { margin: 0; }
+    .ways-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 45% 50%; }
+    .ways-kicker { margin: 0 0 14px; color: var(--mulberry); font-size: 1.02rem; }
+    .ways-main h2 { font-size: clamp(2.4rem, 1.4rem + 3.4vw, 4.4rem); line-height: 1; margin: 0 0 14px; }
+    .ways-meta { margin: 0 0 26px; color: var(--forest); font-weight: 600; }
+    .ways-main > p:not(.lede):not(.ways-kicker):not(.ways-meta) { color: var(--muted); }
+    .ways-list { list-style: none; margin: 28px 0 34px; padding: 0; }
+    .ways-list li { position: relative; padding: 7px 0 7px 30px; font-family: var(--serif); font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
+      font-variation-settings: 'SOFT' 100, 'WONK' 1; }
+    .ways-list li::before { content: ""; position: absolute; left: 2px; top: 0.85em; width: 14px; height: 7px; border-left: 2px solid var(--mulberry);
+      border-bottom: 2px solid var(--mulberry); transform: rotate(-45deg); }
+    .ways-alt { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16px clamp(40px, 6vw, 96px);
+      margin-top: clamp(64px, 8vw, 104px); }
+    .ways-alt h3 { margin: 0; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+    .ways-alt p { color: var(--muted); max-width: 58ch; }
+    @media (max-width: 860px) { .ways-feature, .ways-alt { grid-template-columns: 1fr; } .ways-photo img { aspect-ratio: 4 / 3; } }
+    .cal-rows { list-style: none; margin: 0; padding: 22px 0 4px; display: grid; gap: 18px; }
+    .cal-rows li { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 16px; font-size: 0.92rem; color: var(--ink); }
+    .cal-rows i { position: relative; display: block; height: 12px; background: #F0EEE9; }
+    .cal-rows i::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--s); width: var(--w); background: var(--c); }
+    @media (max-width: 480px) { .cal-rows li { grid-template-columns: 1fr; gap: 6px; } }
   </style>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -314,82 +360,76 @@
        client roadmap) and a real Ads Manager screenshot to replace the numbers panel. -->
   <section class="sec sec-light" id="work" aria-labelledby="work-h">
     <div class="wrap">
-      <div class="proof-head">
-        <div>
-          <h2 id="work-h" class="serif-h">A few things I've handled for clients.</h2>
-        </div>
-        <p>Since 2020 I've worked behind the scenes for brand strategists, coaches, health professionals, and agencies. Here
-          are a few examples, and the numbers behind them.</p>
+      <div class="work-head">
+        <h2 id="work-h" class="serif-h">A few things I've handled for clients.</h2>
+        <p class="lede">Since 2020 I've worked behind the scenes for brand strategists, coaches, health professionals, and
+          agencies. Here are a few examples, and the numbers behind them.</p>
       </div>
-      <ul class="stats" aria-label="By the numbers">
+      <ul class="stats">
         <li><b>6+</b><span>Years in business</span></li>
         <li><b>40+</b><span>Meta campaigns managed</span></li>
         <li><b>300+</b><span>Podcast episodes produced</span></li>
         <li><b>30+</b><span>Funnels and systems built</span></li>
       </ul>
 
-      <article class="case">
-        <div class="case-media">
-          <div class="snap-panel" role="img" aria-label="Campaign results over 30 days: 5 dollars a day in ad spend, about 7 new subscribers a day, about 70 cents per subscriber">
-            <div class="snap-top"><span><b>Lead generation campaign</b></span><span>30-day results</span></div>
-            <div class="snap-grid">
-              <div><b>$5</b><span>Ad spend per day</span></div>
-              <div><b>~7</b><span>New subscribers a day</span></div>
-              <div><b>$0.70</b><span>Per subscriber</span></div>
+      <div class="cases">
+        <article class="case">
+          <figure class="case-media">
+            <div class="snap-panel" role="img" aria-label="Lead generation campaign, 30-day results: $5 ad spend per day, about 7 new subscribers a day, $0.70 per subscriber">
+              <div class="snap-top"><span><b>Lead generation campaign</b></span><span>30-day results</span></div>
+              <div class="snap-grid">
+                <div><b>$5</b><span>Ad spend per day</span></div>
+                <div><b>~7</b><span>New subscribers a day</span></div>
+                <div><b>$0.70</b><span>Per subscriber</span></div>
+              </div>
             </div>
+          </figure>
+          <div class="case-text">
+            <p class="case-who">Solo practitioner</p>
+            <h3 class="serif-h">Growing an email list on a small budget</h3>
+            <p>They wanted a steady flow of new subscribers without spending a lot on ads. I built the lead magnet and opt-in
+              page, created the ads, set up the campaign, and reported on the results.</p>
+            <p class="outcome">About seven new subscribers a day at around $0.70 each, on $5 a day.</p>
           </div>
-        </div>
-        <div>
-          <p class="case-who">Solo practitioner</p>
-          <h3 class="serif-h">Growing an email list on a small budget</h3>
-          <dl>
-            <dt>What they needed</dt>
-            <dd>A steady flow of new subscribers without spending a lot on ads.</dd>
-            <dt>What I handled</dt>
-            <dd>The lead magnet, the opt-in page, the ad creative and copy, the campaign setup, and the reporting.</dd>
-            <dt>The outcome</dt>
-            <dd class="outcome">Around seven new subscribers a day at about $0.70 each, on $5 a day.</dd>
-          </dl>
-        </div>
-      </article>
+        </article>
 
-      <article class="case flip">
-        <figure class="case-media">
-          <div class="covers">
-            <img src="/assets/img/show-brand-gravity.webp" width="447" height="447" loading="lazy" decoding="async" alt="The Brand Gravity Show with Kaye Putnam, podcast cover">
-            <img src="/assets/img/show-growth.webp" width="600" height="600" loading="lazy" decoding="async" alt="The Growth Show with Whitney Bateson, podcast cover">
-            <img src="/assets/img/show-jaw-talk.webp" width="600" height="600" loading="lazy" decoding="async" alt="Jaw Talk with Dr. Tiffany Lamberton, podcast cover">
+        <article class="case">
+          <figure class="case-media">
+            <div class="covers">
+              <img src="/assets/img/show-brand-gravity.webp" width="447" height="447" loading="lazy" decoding="async" alt="The Brand Gravity Show with Kaye Putnam, podcast cover">
+              <img src="/assets/img/show-growth.webp" width="600" height="600" loading="lazy" decoding="async" alt="The Growth Show with Whitney Bateson, podcast cover">
+              <img src="/assets/img/show-jaw-talk.webp" width="600" height="600" loading="lazy" decoding="async" alt="Jaw Talk with Dr. Tiffany Lamberton, podcast cover">
+            </div>
+          </figure>
+          <div class="case-text">
+            <p class="case-who">Business, marketing, and healthcare shows</p>
+            <h3 class="serif-h">Podcasts that go out every week</h3>
+            <p>Each show needed to keep publishing on schedule without the host managing every step. I handle the editing, show
+              notes, publishing, guest coordination, and the promotion around each episode.</p>
+            <p class="outcome">300+ episodes produced, with client shows ranked in the top 10% and top 2.5% of podcasts.</p>
           </div>
-        </figure>
-        <div>
-          <p class="case-who">Business, marketing, and healthcare shows</p>
-          <h3 class="serif-h">Podcasts that go out every week</h3>
-          <dl>
-            <dt>What they needed</dt>
-            <dd>A show that kept publishing on schedule, without the host managing every step.</dd>
-            <dt>What I handled</dt>
-            <dd>Editing, show notes, publishing, guest coordination, and the promotion around each episode.</dd>
-            <dt>The outcome</dt>
-            <dd class="outcome">300+ episodes produced, with client shows ranked in the top 10% and top 2.5%.</dd>
-          </dl>
-        </div>
-      </article>
+        </article>
 
-      <article class="case text-only">
-        <p class="big-line">A holiday promotion, weekly webinars, and a podcast series, all landing at once.</p>
-        <div>
-          <p class="case-who">Marketing agency</p>
-          <dl>
-            <dt>What they needed</dt>
-            <dd>A way to run several campaigns at the same time without them competing with each other.</dd>
-            <dt>What I handled</dt>
-            <dd>One launch calendar that tied everything together, plus client roadmaps so the whole team could see what was
-              next.</dd>
-            <dt>The outcome</dt>
-            <dd class="outcome">Every piece had a job, and nothing fell through the cracks.</dd>
-          </dl>
-        </div>
-      </article>
+        <article class="case">
+          <figure class="case-media">
+            <div class="snap-panel cal-panel" role="img" aria-label="One launch calendar with three campaigns running at the same time: a holiday promotion, weekly webinars, and a podcast series">
+              <div class="snap-top"><span><b>Launch calendar</b></span><span>One plan, three campaigns</span></div>
+              <ul class="cal-rows">
+                <li><span>Holiday promotion</span><i style="--s: 8%; --w: 46%; --c: var(--mulberry);"></i></li>
+                <li><span>Weekly webinars</span><i style="--s: 0%; --w: 100%; --c: var(--forest);"></i></li>
+                <li><span>Podcast series</span><i style="--s: 34%; --w: 58%; --c: var(--gold);"></i></li>
+              </ul>
+            </div>
+          </figure>
+          <div class="case-text">
+            <p class="case-who">Marketing agency</p>
+            <h3 class="serif-h">A holiday promotion, weekly webinars, and a podcast series, all at once</h3>
+            <p>They needed several campaigns to run at the same time without competing with each other. I built one launch
+              calendar that tied everything together, plus client roadmaps so the whole team could see what was next.</p>
+            <p class="outcome">Every piece had a job, and nothing fell through the cracks.</p>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -455,18 +495,18 @@
   <!-- ===================== TWO WAYS ===================== -->
   <section class="tint sec sec-light" id="ways" aria-labelledby="ways-h">
     <div class="wrap">
-      <div class="ways-head">
-        <h2 id="ways-h" class="serif-h">Most clients start with ongoing support.</h2>
-        <p class="lede">That's where I can be the most help, because I get to know your business and stay with it. If you'd
-          rather start smaller, a single project works too.</p>
-      </div>
-      <div class="ways">
-        <div class="way-main">
-          <h3 class="serif-h">Ongoing fractional CMO</h3>
-          <p class="meta">A monthly block of hours &middot; a few clients at a time</p>
-          <p>I become your marketing lead. We plan each month together, and my time goes wherever your business needs it most,
-            whether that's a launch, a new funnel, your emails, or cleaning up the tech behind it all.</p>
-          <ul>
+      <div class="ways-feature">
+        <figure class="ways-photo">
+          <img src="/assets/img/story-plan.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Two women working together at a table">
+        </figure>
+        <div class="ways-main">
+          <p class="ways-kicker">Where most clients start</p>
+          <h2 id="ways-h" class="serif-h">Ongoing 1:1 marketing support</h2>
+          <p class="ways-meta">A monthly block of hours &middot; a few clients at a time</p>
+          <p class="lede">I become your marketing lead. We plan each month together, and my time goes wherever your business
+            needs it most, whether that's a launch, a new funnel, your emails, or the tech behind it all.</p>
+          <p>Because I get to know your business and stay with it, this is where I can help the most.</p>
+          <ul class="ways-list">
             <li>Monthly planning and a clear set of priorities</li>
             <li>Ideas and recommendations, not just task lists</li>
             <li>Project management and hands-on implementation</li>
@@ -474,11 +514,12 @@
           </ul>
           <button type="button" class="btn" data-open-inquiry>Ask about ongoing support</button>
         </div>
-        <div class="way-alt">
-          <h3 class="serif-h">One project</h3>
+      </div>
+      <div class="ways-alt">
+        <h3 class="serif-h">Rather start with one project?</h3>
+        <div>
           <p>A funnel to build, a sales page to finish, or an email sequence to write and connect. You get a price up front and
-            a clear finish line.</p>
-          <p>It's also an easy way to see what working together is like before committing to more.</p>
+            a clear finish line. It's also an easy way to see what working together is like before committing to more.</p>
           <button type="button" class="link" data-open-inquiry>Tell me about your project</button>
         </div>
       </div>

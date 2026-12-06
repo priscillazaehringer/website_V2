@@ -91,7 +91,7 @@ body { background: var(--paper); }
 .who-list, .who-list li { border: 0 !important; }
 .who-list li { padding: 8px 0 !important; }
 .areas, .area { border: 0 !important; }
-.area { padding: 0 0 clamp(36px, 4vw, 52px) !important; }
+.area { padding: 0 !important; }
 .stats { border-top: 0 !important; }
 .case { border-top: 0 !important; padding-top: 0 !important; }
 .steps, .steps li { border: 0 !important; }
