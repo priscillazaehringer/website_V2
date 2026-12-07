@@ -1,4 +1,5 @@
 ---
+import SiteHeader from '../components/SiteHeader.astro';
 import Seo from '../components/Seo.astro';
 ---
 <!DOCTYPE html>
@@ -576,43 +577,7 @@ import Seo from '../components/Seo.astro';
 
   <div id="grain" aria-hidden="true"></div>
 
-  <div class="top-stack" id="hdr-stack">
-    <header class="site-header" id="hdr">
-      <div class="container nav">
-        <a href="/" class="wordmark">Priscilla Zaehringer</a>
-        <nav class="nav-center" aria-label="Main">
-          <div class="nav-item has-sub">
-            <button type="button" class="nav-link" aria-expanded="false" aria-controls="servicesMenu">Services <span class="caret" aria-hidden="true"></span></button>
-            <div class="sub-menu" id="servicesMenu">
-              <a href="/support.html">1:1 marketing support</a>
-              <a href="/podcast.html">Podcast launch</a>
-            </div>
-          </div>
-          <a href="/about.html">About</a>
-          <a href="/field-notes.html">Field notes</a>
-        </nav>
-        <div class="nav-cta">
-          <button type="button" class="nav-pill" data-open-inquiry>Get in touch</button>
-          <button type="button" class="nav-toggle" id="navToggle" aria-controls="mobileMenu" aria-expanded="false" aria-label="Open menu">
-            <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
-          </button>
-        </div>
-      </div>
-    </header>
-      <div class="mobile-menu" id="mobileMenu">
-        <div class="mm-inner">
-          <nav class="mm-nav" aria-label="Mobile">
-            <a class="mm-link" href="/">Home</a>
-            <p class="mm-label">Services</p>
-            <a class="mm-link mm-sub" href="/support.html">1:1 marketing support</a>
-            <a class="mm-link mm-sub" href="/podcast.html">Podcast launch</a>
-            <a class="mm-link" href="/about.html">About</a>
-            <a class="mm-link" href="/field-notes.html">Field notes</a>
-            <button type="button" class="mm-cta" data-open-inquiry>Get in touch</button>
-          </nav>
-        </div>
-      </div>
-  </div>
+  <SiteHeader />
 
   <main id="main" tabindex="-1">
 
