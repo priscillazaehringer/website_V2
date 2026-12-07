@@ -8,7 +8,9 @@
  *
  * Canonical and Open Graph tags are written only for pages Google may index,
  * unless `og` is passed to force them (e.g. a hidden page that still gets shared).
+ * Also loads Vercel Web Analytics (cookie-free visit counts) on every page.
  */
+import Analytics from '@vercel/analytics/astro';
 interface Props {
   title: string;
   description?: string;
@@ -67,3 +69,4 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {ld.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
+<Analytics />
