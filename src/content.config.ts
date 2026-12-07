@@ -42,6 +42,9 @@ const blog = defineCollection({
     coverPhotoPosition: z.string().optional(),
     /** The podcast workbook callout: shown on Podcasting posts automatically; 'show' or 'hide' to override. */
     workbook: z.enum(['show', 'hide']).optional(),
+    // 'health': the post is for health and wellness practitioners, who are sent to Whitney Bateson's
+    // done-for-you funnel service; the sidebar leads with that and the 1:1 box says it's for everyone else.
+    audience: z.enum(['health']).optional(),
     /** Player iframe address (Spotify, Apple, YouTube or Acast embed URL) and its height. */
     embed: z.string().url().optional(),
     embedHeight: z.number().int().default(152),

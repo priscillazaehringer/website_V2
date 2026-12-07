@@ -4,6 +4,7 @@ seoTitle: "How to Write Meta Ads for Health & Nutrition Practices"
 description: "How to write Facebook and Instagram ads for a health or nutrition practice that reach the right person and get approved."
 date: 2026-12-07
 category: "Meta ads"
+audience: health
 image: /assets/img/blog/meta-ads-health-nutrition.webp
 imageAlt: "A woman smiling at her phone at a cafe table"
 embed: "https://embed.acast.com/65d4445a7e29af00164868b8/6aaefcf30a12e91774b2a8a4?episode-order=desc"
@@ -186,9 +187,11 @@ Meta updates these pages, so check the current wording before you launch. If an 
 
 ## Where good health ad hooks come from
 
-**They come from weeks of getting to know the practitioner before the ad gets written.** People often hope for a swipe file of compliant hooks. There isn't one, and I don't think it would help, because the best hook is specific to one practitioner and the people she serves.
+**They come from weeks of getting to know the practitioner before the ad gets written.** This is how we work in [Whitney Bateson's done-for-you funnel service](https://whitneybateson.com), where I write the ads for health and wellness practitioners. People often hope for a swipe file of compliant hooks. There isn't one, and I don't think it would help, because the best hook is specific to one practitioner and the people she serves.
 
-Every client starts with a real onboarding conversation, about half an hour, on how her services work, how she thinks, who she wants to reach, and what those people say to her. We gather testimonials. I read her blog posts, podcast guest spots, articles, LinkedIn, and Instagram.
+Every client in the done-for-you service starts with a real onboarding conversation, about half an hour, on how her services work, how she thinks, who she wants to reach, and what those people say to her. We gather testimonials. I read her blog posts, podcast guest spots, articles, LinkedIn, and Instagram.
+
+<img src="/assets/img/blog/meta-ads-health-nutrition-call.webp" width="1600" height="900" loading="lazy" alt="A smiling woman on a phone call at her desk with a laptop and an open notebook">
 
 I'm not looking for topics. I'm looking for the way she says things: the words she reaches for and her isms. Then we build the lead magnet, then the emails. **The ad is the last thing we write.**
 
@@ -196,11 +199,17 @@ By then, I know the question she gets asked over and over and how she answers it
 
 ## When the lead magnet is the real problem
 
-**Often the ad isn't the problem; the lead magnet is too educational and has no next step.** A lot of practitioners come to us with a lead magnet, sometimes three or four, that isn't doing much for their business.
+**Often the ad isn't the problem; the lead magnet is too educational and has no next step.** A lot of practitioners come to Whitney and me with a lead magnet, sometimes three or four, that isn't doing much for their business.
 
 Most of the time, it taught something useful and then just ended. Someone downloads it, learns something, and that's the end of the relationship. That's a list-building problem, not an ad problem, and better ads would only send more people to a dead end.
 
-A lead magnet that works solves one specific problem, gives her a feel for how the practitioner thinks, and points to what comes next: the welcome emails, a consult, or the program. A simple test is whether she knows what to do next, and who to do it with, by the time she finishes it.
+A lead magnet that works solves one specific problem, gives her a feel for how the practitioner thinks, and points to what comes next: the welcome emails, a consult, or the program. A simple test is whether she knows what to do next, and who to do it with, by the time she finishes it. That's why, in Whitney's done-for-you service, we build or rework the lead magnet before we write a single ad.
+
+<aside class="note-callout">
+<h2>Are you a health or wellness practitioner?</h2>
+<p>This is the process Whitney Bateson and I use in her done-for-you funnel service for nutrition, health, and wellness practitioners: we build the lead magnet, the emails, and the Meta ads, and launch them for you.</p>
+<p><a class="btn" href="https://whitneybateson.com">See how it works at whitneybateson.com</a></p>
+</aside>
 
 ## Should health ads use a Meta lead form or a landing page?
 
@@ -210,11 +219,6 @@ It performs well, it's simple, and it keeps the whole opt-in inside Meta. It als
 
 Behind the form, we connect it to the client's email platform, check that the right email sequence sends, and test that every lead lands where it should. Being careful in this space isn't only about the headline. It's the audience, the creative, the form, the funnel, and the automation behind it.
 
-<aside class="note-callout">
-<h2>Are you a health or wellness practitioner?</h2>
-<p>If you'd like a funnel like this built for you, with the lead magnet, the emails, and the Meta ads, Whitney Bateson and I build them together for nutrition, health, and wellness practitioners.</p>
-<p><a class="btn" href="https://whitneybateson.com">See how it works at whitneybateson.com</a></p>
-</aside>
 
 ## Why this makes for better ads
 
@@ -226,4 +230,4 @@ Once you stop leaning on copy that calls the reader out, you have to get more in
 
 **Recognition, not identification.**
 
-If you'd like help with your own marketing, from the plan to the ads that bring in leads, [see how 1:1 marketing support works](/support). You can also [read more about me](/about), or get notified when my own podcast, [Marketing Field Notes](/field-notes), launches.
+If you're a nutrition, health, or wellness practitioner and you'd like this built for you, start with [Whitney's done-for-you funnel service](https://whitneybateson.com). If you're in another field, like coaching, the arts, or professional services, [see how my 1:1 marketing support works](/support). You can also [read more about me](/about), or get notified when my own podcast, [Marketing Field Notes](/field-notes), launches.

@@ -14,6 +14,7 @@ category: "Meta ads"           # one of BLOG_CATEGORIES in src/config.ts
 image: /assets/img/blog/how-to-know-when-to-kill-a-facebook-ad.webp   # 1600x900; or: node scripts/make-cover.mjs <slug>
 imageAlt: "Describe the cover for someone who can't see it"
 # coverTitle: "Shorter title for the generated cover"
+# audience: health            # for health & wellness practitioners: sidebar sends them to Whitney Bateson
 # workbook: show              # podcast workbook callout (automatic on Podcasting posts; 'hide' to turn off)
 embed: https://open.spotify.com/embed/episode/EPISODE_ID
 embedHeight: 152

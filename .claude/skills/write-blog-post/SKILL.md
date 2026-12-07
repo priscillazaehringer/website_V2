@@ -73,10 +73,16 @@ This is an original article. From an episode, it's built from what she said, not
   policy, tool, and the host of a guest show. External links open in a new tab automatically.
 - **Linking back:** when a new post relates to existing ones, add a link to the new post from the
   most relevant older post too.
-- **Partner callout:** for posts aimed at health, nutrition, or wellness practitioners, add a short
-  `<aside class="note-callout">` before the closing section pointing to the done-for-you funnels
-  she builds with Whitney Bateson (link `https://whitneybateson.com`).
-- **Ending:** the main takeaway in a line or two, then one sentence linking to the matching service.
+- **Health and wellness posts go to Whitney:** health, nutrition, and wellness practitioners are
+  Whitney Bateson's clients; Priscilla's own services are for everyone else. On any post aimed at
+  them: set `audience: health` (the sidebar then leads with Whitney's done-for-you funnels and labels
+  the 1:1 box "Outside health and wellness?"); say plainly when a process or client story comes
+  from Whitney's done-for-you funnel service; put one `<aside class="note-callout">` pointing to
+  `https://whitneybateson.com` right after the section that describes that process; and split the
+  closing line two ways (practitioners to Whitney, other fields to `/support`). Never send health
+  practitioners to Priscilla's inquiry form.
+- **Ending:** the main takeaway in a line or two, then one sentence linking to the matching service
+  (on health posts, the two-way split above).
 
 ## 4. Frontmatter
 

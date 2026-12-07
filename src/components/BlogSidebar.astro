@@ -1,8 +1,18 @@
 ---
 // The blog sidebar: services, the podcast launch, the Field Notes podcast. Shown on every post.
+// On posts for health and wellness practitioners (audience: health), it leads with Whitney Bateson's
+// done-for-you funnel service, and the 1:1 box is labeled for everyone else, so the two never compete.
+const { health = false } = Astro.props;
 ---
+{health && (
+  <div class="side-block side-help">
+    <h3>Health or wellness practitioner?</h3>
+    <p>Whitney Bateson and I build done-for-you funnels for nutrition, health, and wellness practitioners: the lead magnet, the emails, and the Meta ads.</p>
+    <p class="side-links"><a class="link" href="https://whitneybateson.com">See Whitney's done-for-you funnels</a></p>
+  </div>
+)}
 <div class="side-block side-help">
-  <h3>Want help with your marketing?</h3>
+  <h3>{health ? 'Outside health and wellness?' : 'Want help with your marketing?'}</h3>
   <p><strong>Ongoing 1:1 marketing support.</strong> I become your marketing lead, bringing both strategy and hands-on implementation to your business.</p>
   <p><strong>Have a specific project in mind?</strong> A funnel built, a sales page launched, or an email sequence written and connected.</p>
   <p class="side-links"><a class="link" href="/support">See how it works</a> <button type="button" class="link" data-open-inquiry>Get in touch</button></p>
