@@ -1,58 +1,69 @@
 ---
 /**
- * One page per Field Notes blog post, from src/content/field-notes/<slug>.md, served at /blog/<slug>.
- * The layout is the old episode template; the episode player, timestamps and transcript show only when filled in.
+ * One page per blog post, from src/content/blog/<slug>.md, served at /blog/<slug>.
+ * Episode extras (player, timestamps, transcript) show only when filled in.
  */
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import InquiryDrawer from '../../components/InquiryDrawer.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteScript from '../../components/SiteScript.astro';
-import FieldNotesSidebar from '../../components/FieldNotesSidebar.astro';
+import BlogSidebar from '../../components/BlogSidebar.astro';
+import WorkbookCallout from '../../components/WorkbookCallout.astro';
 import Seo from '../../components/Seo.astro';
-import { FIELD_NOTES_LAUNCHED } from '../../config';
+import { BLOG_LAUNCHED } from '../../config';
+import { getPosts, related, categoryUrl, postUrl, niceDate, isoDate, type Post } from '../../lib/blog';
 
 export async function getStaticPaths() {
-  const all = (await getCollection('fieldNotes', ({ data }) => import.meta.env.DEV || !data.draft))
-    .sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
+  const all = await getPosts(); // newest first
   return all.map((entry, i) => ({
     params: { slug: entry.id },
-    props: { entry, prev: all[i - 1], next: all[i + 1] },
+    props: { entry, newer: all[i - 1], older: all[i + 1], more: related(entry, all) },
   }));
 }
 
-const { entry, prev, next } = Astro.props;
+interface Props { entry: Post; newer?: Post; older?: Post; more: Post[] }
+const { entry, newer, older, more } = Astro.props;
 const d = entry.data;
 const { Content } = await render(entry);
 const site = (Astro.site?.href ?? 'https://priscillazaehringer.com/').replace(/\/$/, '');
-const path = '/blog/' + entry.id;
+const path = postUrl(entry);
 const url = site + path;
-const iso = (x: Date) => x.toISOString().slice(0, 10);
-const nice = d.date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-const author = { '@type': 'Person', name: 'Priscilla Zaehringer', url: site + '/about' };
-const image = d.image ? (d.image.startsWith('http') ? d.image : site + d.image) : undefined;
+const abs = (u: string) => (u.startsWith('http') ? u : site + u);
+const author = { '@type': 'Person', name: 'Priscilla Zaehringer', jobTitle: 'Fractional CMO', url: site + '/about' };
 
-const main: Record<string, unknown> = {
-  '@type': 'BlogPosting', '@id': url + '#article', url, headline: d.title, description: d.description,
-  datePublished: iso(d.date), author, publisher: author, mainEntityOfPage: url,
+const article: Record<string, unknown> = {
+  '@type': 'BlogPosting', '@id': url + '#article', url, mainEntityOfPage: url,
+  headline: d.title, description: d.description, image: abs(d.image),
+  datePublished: isoDate(d.date), ...(d.updated && { dateModified: isoDate(d.updated) }),
+  articleSection: d.category, author, publisher: author,
+  ...(d.source?.url && { isBasedOn: { '@type': 'PodcastEpisode', url: d.source.url, partOfSeries: { '@type': 'PodcastSeries', name: d.source.show } } }),
 };
-if (d.updated) main.dateModified = iso(d.updated);
-if (d.source?.url) main.isBasedOn = { '@type': 'PodcastEpisode', url: d.source.url, partOfSeries: { '@type': 'PodcastSeries', name: d.source.show } };
-if (image) main.image = image;
-const graph: object[] = [main];
+const crumbs = [
+  { name: 'Home', url: site + '/' },
+  { name: 'Blog', url: site + '/blog' },
+  { name: d.category, url: site + categoryUrl(d.category) },
+  { name: d.title, url },
+];
+const graph: object[] = [article, {
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url })),
+}];
 if (d.faq.length) graph.push({
   '@type': 'FAQPage',
   mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 });
+
+const showWorkbook = d.workbook ? d.workbook === 'show' : d.category === 'Podcasting';
 const platforms = [['Apple Podcasts', d.listen.apple], ['Spotify', d.listen.spotify], ['YouTube', d.listen.youtube]].filter(([, u]) => u) as [string, string][];
 const transcript = d.transcript ? d.transcript.trim().split(/\n\s*\n/) : [];
-const pinHref = d.pin && `https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(url)}&media=${encodeURIComponent(d.pin.startsWith('http') ? d.pin : site + d.pin)}&description=${encodeURIComponent(d.title)}`;
+const pinHref = d.pin && `https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(url)}&media=${encodeURIComponent(abs(d.pin))}&description=${encodeURIComponent(d.title)}`;
 ---
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <Seo title={d.seoTitle ?? d.title + ' · Marketing Field Notes · Priscilla Zaehringer'} description={d.description} path={path}
-    noindex={!FIELD_NOTES_LAUNCHED || d.draft} og ogType="article" ogTitle={d.title + ' · Marketing Field Notes'} image={d.image}
+  <Seo title={d.seoTitle ?? d.title + ' | Priscilla Zaehringer'} description={d.description} path={path}
+    noindex={!BLOG_LAUNCHED || d.draft} og ogType="article" ogTitle={d.title} image={d.image}
     jsonLd={{ '@context': 'https://schema.org', '@graph': graph }} />
   <link rel="preload" href="/assets/fonts/golden-batch.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -62,7 +73,7 @@ const pinHref = d.pin && `https://www.pinterest.com/pin/create/button/?url=${enc
     .post-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3.4fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
     @media (max-width: 960px) { .post-grid { grid-template-columns: 1fr; } }
     .post-figure { margin: 0 0 28px; }
-    .post-figure img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 25%; }
+    .post-figure img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; }
     .player-embed iframe { width: 100%; border: 0; }
     .player-ph { display: grid; place-items: center; min-height: 152px; border: 1px dashed var(--rule); text-align: center; color: var(--muted); }
     .player-ph .k { display: block; font-family: var(--serif); font-size: 1.3rem; color: var(--ink); }
@@ -92,6 +103,30 @@ const pinHref = d.pin && `https://www.pinterest.com/pin/create/button/?url=${enc
     .transcript summary { padding: 18px 0; cursor: pointer; font-family: var(--serif); font-size: 1.2rem; }
     .ep-nav { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 40px; font-weight: 600; }
     .ep-nav a.disabled { color: var(--muted); pointer-events: none; opacity: 0.6; }
+    .author-bio { display: grid; grid-template-columns: 96px 1fr; gap: 20px; align-items: start; margin-top: 48px; padding: 24px; background: #ECF0EB; border-radius: 14px; }
+    .author-bio img { width: 96px; aspect-ratio: 1; object-fit: cover; object-position: 50% 20%; border-radius: 999px; }
+    .post-body .author-bio h2 { margin: 0 0 8px; font-size: 1.35rem; }
+    .author-bio p { margin: 0 0 10px; color: #4A433B; }
+    .page-hero .small a { color: inherit; }
+    @media (max-width: 560px) { .author-bio { grid-template-columns: 1fr; } }
+    .crumbs { font-size: 0.9rem; margin: 0 0 18px; color: #EEEBE6; }
+    .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
+    .crumbs li + li::before { content: "\203A"; margin-right: 6px; opacity: .7; }
+    .crumbs a { color: inherit; }
+    .cat-pill { display: inline-block; margin: 0 0 14px; padding: 4px 12px; border-radius: 999px; background: rgba(250,249,246,.14); color: #FAF9F6; font-size: 0.85rem; font-weight: 600; text-decoration: none; }
+    .cat-pill:hover { background: rgba(250,249,246,.24); }
+    .wb-callout { display: grid; grid-template-columns: 180px 1fr; gap: 24px; align-items: center; margin: 44px 0; padding: 24px; border-radius: 14px; background: #F3E7EA; }
+    .wb-callout img { width: 100%; height: auto; border-radius: 10px; }
+    .post-body .wb-callout h2 { margin: 0 0 8px; font-size: 1.45rem; }
+    .wb-callout p { margin: 0 0 14px; color: #4A433B; }
+    @media (max-width: 560px) { .wb-callout { grid-template-columns: 1fr; } }
+    .related { margin-top: 56px; }
+    .related-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    @media (max-width: 760px) { .related-grid { grid-template-columns: 1fr; } }
+    .related-grid a { display: block; text-decoration: none; color: inherit; }
+    .related-grid img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; margin-bottom: 10px; }
+    .related-grid .rc { font-size: 0.82rem; font-weight: 600; color: var(--mulberry); }
+    .related-grid h3 { font-size: 1.1rem; margin: 4px 0 0; color: var(--ink); }
     /* sidebar */
     .post-side { display: grid; gap: 36px; }
     .post-side .side-block { padding-top: 22px; border-top: 1px solid var(--rule); }
@@ -109,22 +144,24 @@ const pinHref = d.pin && `https://www.pinterest.com/pin/create/button/?url=${enc
   <main id="main" tabindex="-1">
   <section class="page-hero forest dk" id="top" aria-labelledby="hero-h">
     <div class="wrap">
-      <p class="small">Marketing Field Notes &middot; <time datetime={iso(d.date)}>{nice}</time>{d.number && <> &middot; From episode {d.number}</>}{d.source && <> &middot; From my episode on {d.source.url ? <a href={d.source.url}>{d.source.show}</a> : d.source.show}</>}</p>
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li><li><a href={categoryUrl(d.category)}>{d.category}</a></li></ol>
+      </nav>
+      <a class="cat-pill" href={categoryUrl(d.category)}>{d.category}</a>
       <h1 id="hero-h" style="max-width: 20ch;">{d.title}</h1>
+      <p class="small">By <a href="/about">Priscilla Zaehringer</a> &middot; <time datetime={isoDate(d.date)}>{niceDate(d.date)}</time>{d.updated && <> &middot; Updated <time datetime={isoDate(d.updated)}>{niceDate(d.updated)}</time></>}{d.number && <> &middot; From <a href="/field-notes">Marketing Field Notes</a>, episode {d.number}</>}{d.source && <> &middot; From my episode on {d.source.url ? <a href={d.source.url}>{d.source.show}</a> : d.source.show}</>}</p>
     </div>
   </section>
 
   <section class="sec bg-paper">
     <div class="wrap post-grid">
       <article class="post-main">
-        {d.image && (
-          <figure class="post-figure">
-            <img class="main" src={d.image} alt={d.imageAlt}>
-          </figure>
-        )}
+        <figure class="post-figure">
+          <img class="main" src={d.image} width="1600" height="900" alt={d.imageAlt} fetchpriority="high">
+        </figure>
         {d.embed && (
           <div class="player-embed">
-            <iframe src={d.embed} height={d.embedHeight} loading="lazy" title={d.number ? 'Listen to episode ' + d.number : 'Listen to the episode'}
+            <iframe src={d.embed} height={d.embedHeight} loading="lazy" title={d.source ? 'Listen: ' + d.source.show : 'Listen to the episode'}
               allow="autoplay *; clipboard-write; encrypted-media *; picture-in-picture" allowfullscreen></iframe>
           </div>
         )}
@@ -142,6 +179,8 @@ const pinHref = d.pin && `https://www.pinterest.com/pin/create/button/?url=${enc
 
           <Content />
 
+          {showWorkbook && <WorkbookCallout />}
+
           {d.timestamps.length > 0 && (
             <>
               <h2>In the episode</h2>
@@ -151,7 +190,7 @@ const pinHref = d.pin && `https://www.pinterest.com/pin/create/button/?url=${enc
 
           {d.links.length > 0 && (
             <>
-              <h2>Links &amp; mentions</h2>
+              <h2>Links &amp; sources</h2>
               <ul class="ep-links">{d.links.map((l) => <li><a href={l.url}>{l.label}</a></li>)}</ul>
             </>
           )}
@@ -167,7 +206,7 @@ const pinHref = d.pin && `https://www.pinterest.com/pin/create/button/?url=${enc
             <figure class="pin-fig">
               <div class="pin-img">
                 <img src={d.pin} width="1000" height="1500" loading="lazy" alt={'Pinterest graphic: ' + d.title}>
-                <a class="pin-save" href={pinHref} target="_blank" rel="noopener">Save</a>
+                <a class="pin-save" href={pinHref}>Save</a>
               </div>
               <figcaption>Loved this one? Pin it for later.</figcaption>
             </figure>
@@ -180,15 +219,39 @@ const pinHref = d.pin && `https://www.pinterest.com/pin/create/button/?url=${enc
             </details>
           )}
 
-          <nav class="ep-nav" aria-label="More Field Notes">
-            {prev ? <a href={'/blog/' + prev.id}>&larr; Previous</a> : <a class="disabled" href="#" aria-disabled="true">&larr; Previous</a>}
+          <section class="author-bio" aria-labelledby="author-h">
+            <img src="/assets/img/about-headshot-600.webp" width="600" height="900" loading="lazy" alt="Priscilla Zaehringer">
+            <div>
+              <h2 id="author-h">About the author</h2>
+              <p><strong>Priscilla Zaehringer</strong> is a fractional CMO and marketing partner for coaches, consultants, and small business owners. Since 2020, she's produced more than 300 podcast episodes, managed more than 40 Meta ad campaigns, and built the funnels and marketing systems behind them. She has an MBA and a background in sociology.</p>
+              <a class="link" href="/about">More about Priscilla</a>
+            </div>
+          </section>
+
+          {more.length > 0 && (
+            <section class="related" aria-labelledby="related-h">
+              <h2 id="related-h">Related posts</h2>
+              <ul class="related-grid">
+                {more.map((p) => (
+                  <li><a href={postUrl(p)}>
+                    <img src={p.data.image} width="1600" height="900" loading="lazy" alt="">
+                    <span class="rc">{p.data.category}</span>
+                    <h3>{p.data.title}</h3>
+                  </a></li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <nav class="ep-nav" aria-label="More posts">
+            {older ? <a href={postUrl(older)}>&larr; Older</a> : <a class="disabled" href="#" aria-disabled="true">&larr; Older</a>}
             <a href="/blog">All posts</a>
-            {next ? <a href={'/blog/' + next.id}>Next &rarr;</a> : <a class="disabled" href="#" aria-disabled="true">Next &rarr;</a>}
+            {newer ? <a href={postUrl(newer)}>Newer &rarr;</a> : <a class="disabled" href="#" aria-disabled="true">Newer &rarr;</a>}
           </nav>
         </div>
       </article>
 
-      <aside class="post-side"><FieldNotesSidebar /></aside>
+      <aside class="post-side"><BlogSidebar /></aside>
     </div>
   </section>
   </main>

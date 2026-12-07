@@ -1,64 +1,95 @@
 ---
 name: write-blog-post
-description: Turn a podcast episode (a Marketing Field Notes episode, or a show Priscilla guested on or took over) into an SEO blog post for priscillazaehringer.com/blog. Use when given a transcript, show notes or a draft and asked for a blog post, article or "SEO post", or when revising one.
+description: Write or revise an SEO blog post for priscillazaehringer.com/blog, built to rank in Google and be cited by AI assistants (ChatGPT, Gemini, Perplexity, Claude, Google AI Overviews). Use for any blog post, article or "SEO post": from a podcast transcript (Marketing Field Notes or a show Priscilla was on), from notes or a draft, or from a topic.
 ---
 
-# Write a blog post from a podcast episode
+# Write a blog post
 
-Posts are SEO articles written from podcast episodes. Each post is one Markdown file in
-`src/content/field-notes/<slug>.md` and appears at `/blog/<slug>`. The page, the archive listing,
-prev/next links, Google data (BlogPosting, FAQ) and the sitemap all follow from that file.
-`src/content/field-notes/_example.md` lists every field. See `docs/field-notes.md` for how the pieces fit.
+Each post is one Markdown file, `src/content/blog/<slug>.md`, shown at `/blog/<slug>`.
+The page, byline, author bio, archive listing, prev/next links, Google data (BlogPosting, FAQ)
+and sitemap entry all follow from that file. `src/content/blog/_example.md` lists every field;
+`docs/blog.md` explains how the pieces fit.
 
 ## 1. Gather
 
-From the person: the transcript (required), plus any of: which show it's from and the episode link,
-episode number (Field Notes only), player embed URL, image, a search phrase they want to target.
-If the episode link or embed is missing, write the post anyway and list what's missing at the end.
+Ask for whatever is missing that only Priscilla has: the source material (transcript, notes, draft,
+or her own take on the topic), which show an episode is from and its link, any image, and any phrase
+she wants to target. Then write with what you have and list the gaps at the end.
 
-## 2. Pick one search phrase
+## 2. Choose the target phrase and the questions around it
 
-Choose the phrase a business owner would type to find this episode's main idea, ideally close to
-Priscilla's services (fractional CMO, marketing strategy and support, Meta ads, podcast launch).
-Use it in: the file name (short, lowercase, hyphens), `seoTitle` (under ~60 characters),
-`description` (~150 characters), the headline, the first section, and at least one H2.
-Don't repeat it unnaturally.
+- **Primary phrase:** what a small business owner would type into Google or ask an AI to find this
+  post's main idea, ideally close to her services (fractional CMO, marketing strategy and support,
+  Meta ads, funnels, podcast launch). Prefer a specific, lower-competition phrase over a broad one.
+  If a keyword tool is connected (Semrush, Ahrefs), check volume and difficulty; otherwise say the
+  choice is a judgment call.
+- **Related questions ("fan-out"):** 4 to 8 variations and follow-up questions people ask around it.
+  These become H2s and FAQ entries.
+- **Search intent:** search the primary phrase and look at what ranks (how-to, list, comparison,
+  opinion). Match that format, and note anything the top results cover that the post should too.
 
-## 3. Write the article
+## 3. Write
 
-This is an original article built from the episode, not a cleaned-up transcript.
+This is an original article. From an episode, it's built from what she said, not a cleaned-up transcript.
 
-- **Voice:** Priscilla's: first person, plain, warm, direct, short paragraphs. Keep her memorable
-  lines and phrases word for word (e.g. a refrain like "Recognition, not identification") and her
-  examples. Don't add claims, numbers or stories she didn't say.
-- **Structure:** open with the episode's hook; a short line on who she is and why she has this view;
-  then H2 sections. Write H2s the way people search ("What Meta's personal attributes policy means
-  for health ads"), not clever labels. End with the takeaway and one line linking to the matching
-  service page (`/support` or `/podcast`).
-- **Leave out:** time-limited promos (live trainings, dates, "this Monday"), "you're listening to",
-  YouTube/audio asides, filler.
-- **Accuracy:** anything about a platform's rules (Meta, Google, Apple) gets checked against the
-  official page and linked. Soften advice into what she does ("I use...") rather than guarantees.
-- **Privacy:** no client names or details she didn't make public in the episode.
-- **Formatting:** bold a few key phrases; avoid em dashes and walls of bullets.
+- **Voice:** Priscilla's: first person, plain, warm, direct. Keep her memorable lines word for word and
+  her real examples. Never add claims, stories or numbers she didn't give you.
+- **Intro:** open with a hook that names the reader's problem and says the post solves it; put the
+  primary phrase in the first two or three sentences; one line on why she knows this.
+- **Sections:** H2s phrased the way people search (use the fan-out questions); H3s where a section has
+  parts. **Start every section with a one- or two-sentence direct answer**, then the detail. That
+  opening is what readers skim and what AI tools quote.
+- **Paragraphs:** two or three sentences, one idea each. Bold a few key phrases. No em dashes, no
+  walls of bullets.
+- **Examples:** concrete and real (her campaigns, her clients' situations without names).
+- **Stats:** only numbers she gave or that you verified, each linked to the original source,
+  preferably from the last 12 months. Common claims without a solid source get soft wording
+  ("you'll often hear") or get cut.
+- **Accuracy:** check anything about a platform's rules (Meta, Google, Apple) against the official
+  page and link it. Frame advice as what she does, not guarantees.
+- **Leave out:** time-limited promos (trainings, dates, "this Monday"), "you're listening to", asides
+  about audio or video, client details she didn't make public.
+- **Links:** link to everything that helps the reader. Internal: her service pages (`/support`,
+  `/podcast`), `/about`, `/field-notes`, the free workbook (`/#workbook`) where podcasting comes up,
+  and other blog posts on related topics (check `src/content/blog/`). Use descriptive anchor text
+  and the final address (`/support`, never `/support.html`). External: every source, platform
+  policy, tool, and the host of a guest show. External links open in a new tab automatically.
+- **Linking back:** when a new post relates to existing ones, add a link to the new post from the
+  most relevant older post too.
+- **Ending:** the main takeaway in a line or two, then one sentence linking to the matching service.
 
-## 4. Fill the extras
+## 4. Frontmatter
 
-- `takeaways`: 3 to 5 full sentences someone could quote on their own.
-- `faq`: 3 or 4 questions people actually ask, answered in 1 to 3 sentences, consistent with the article.
+- `seoTitle`: 55 characters or fewer, primary phrase near the start, unique on the site.
+- `description`: about 105 to 120 characters, includes a related phrase, makes someone want to click.
+- `title`: the on-page headline (can be longer and more natural than `seoTitle`).
+- Slug (file name): short, lowercase, hyphens, contains the primary phrase.
+- `takeaways`: 3 to 5 full sentences that each make sense quoted on their own.
+- `faq`: 3 or 4 real questions from the fan-out list, answered in 1 to 3 sentences.
 - `links`: sources cited, the host's site for guest shows, tools mentioned.
-- **Guest or takeover episode:** set `source: { show: "...", url: "..." }`, credit and link the host
-  in the opening, and suggest Priscilla ask the host to link back to the post.
-- **Field Notes episode:** set `number`, `embed` and `listen`; add `timestamps` and `transcript` if given.
-- `date`: the day the post is published.
+- `date`: publish day. When revising a published post with real new information, set `updated`.
+- `category`: one of `BLOG_CATEGORIES` in `src/config.ts` (Meta ads, Funnels & email, Marketing
+  strategy, Podcasting). Don't invent new ones; suggest one to Priscilla if nothing fits.
+- **Cover image (required):** `image` (1600x900 `.webp` in `public/assets/img/blog/<slug>.webp`) and
+  `imageAlt`. Use her cover if she sends one (convert and resize with sharp). Otherwise generate the
+  branded cover with `node scripts/make-cover.mjs <slug>` (set `coverTitle` if the headline is long).
+  Give it a photo with `coverPhoto` (and `coverPhotoPosition`): prefer Priscilla's own photos in
+  `public/assets/img/` (the cutouts like `hero-cutout.webp` blend into the background best) over
+  stock. Look at the result before using it. Images inside the article are welcome where they help.
+- `workbook`: the free podcast workbook callout appears on Podcasting posts automatically. Set
+  `workbook: show` on any other post where a podcast comes up naturally; `hide` to turn it off.
+- **From a Field Notes episode:** `number`, `embed`, `listen`; `timestamps` and `transcript` if given.
+- **From another show:** `source: { show, url }`; credit and link the host in the intro, and suggest
+  she ask the host to link back to the post.
 
-## 5. Check and publish
+## 5. Check and hand over
 
-1. `npx astro build` must finish without errors. Check `dist/blog/<slug>.html`: title, description,
-   one h1, the FAQ data parses.
-2. Read the post once more for voice: does it sound like her talking?
-3. Commit on the working branch and push for a Vercel preview. Give Priscilla the preview and the
-   post text for review. Merge to `main` only when she explicitly says so.
+1. `npx astro build` finishes without errors. In `dist/blog/<slug>.html` check: the title length,
+   the description, one h1, and that the structured data parses.
+2. Reread for voice and for direct answers at the top of each section.
+3. Commit on the working branch, push, and give Priscilla the Vercel preview plus the target phrase,
+   the fan-out questions used, and any gaps (image, episode link, sources). Merge to `main` only
+   when she explicitly says so.
 
-Until `FIELD_NOTES_LAUNCHED` (or the blog's own switch) in `src/config.ts` is on, blog pages are
-hidden from Google and left out of the sitemap. Say which state it's in when handing over.
+While `BLOG_LAUNCHED` in `src/config.ts` is false, the blog is hidden from Google, the sitemap and
+the menu. Say which state it's in when handing over.
