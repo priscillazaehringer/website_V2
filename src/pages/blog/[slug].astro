@@ -37,6 +37,7 @@ const main: Record<string, unknown> = {
   datePublished: iso(d.date), author, publisher: author, mainEntityOfPage: url,
 };
 if (d.updated) main.dateModified = iso(d.updated);
+if (d.source?.url) main.isBasedOn = { '@type': 'PodcastEpisode', url: d.source.url, partOfSeries: { '@type': 'PodcastSeries', name: d.source.show } };
 if (image) main.image = image;
 const graph: object[] = [main];
 if (d.faq.length) graph.push({
@@ -108,7 +109,7 @@ const pinHref = d.pin && `https://www.pinterest.com/pin/create/button/?url=${enc
   <main id="main" tabindex="-1">
   <section class="page-hero forest dk" id="top" aria-labelledby="hero-h">
     <div class="wrap">
-      <p class="small">Marketing Field Notes &middot; <time datetime={iso(d.date)}>{nice}</time>{d.number && <> &middot; From episode {d.number}</>}</p>
+      <p class="small">Marketing Field Notes &middot; <time datetime={iso(d.date)}>{nice}</time>{d.number && <> &middot; From episode {d.number}</>}{d.source && <> &middot; From my episode on {d.source.url ? <a href={d.source.url}>{d.source.show}</a> : d.source.show}</>}</p>
       <h1 id="hero-h" style="max-width: 20ch;">{d.title}</h1>
     </div>
   </section>

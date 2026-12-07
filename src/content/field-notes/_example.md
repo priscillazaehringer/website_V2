@@ -7,7 +7,8 @@ title: "How to know when to kill a Facebook ad"
 seoTitle: "How to Know When to Kill a Facebook Ad | Marketing Field Notes"
 description: "One or two sentences on what this covers and who it's for, about 155 characters."
 date: 2027-01-12
-number: 1
+number: 1                    # a Field Notes episode, OR use source for another show:
+# source: { show: "The Growth Show with Whitney Bateson", url: "https://..." }
 draft: false
 image: /assets/img/field-notes/ad-test.webp
 imageAlt: "Describe the image for someone who can't see it"

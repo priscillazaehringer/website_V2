@@ -22,8 +22,10 @@ const fieldNotes = defineCollection({
     updated: z.coerce.date().optional(),
     /** Kept out of the build entirely until set to false. */
     draft: z.boolean().default(false),
-    /** The episode this post comes from. */
+    /** The Field Notes episode this post comes from. */
     number: z.number().int().optional(),
+    /** For a post from another show you were on, e.g. a guest spot or takeover. */
+    source: z.object({ show: z.string(), url: z.string().url().optional() }).optional(),
     image: z.string().optional(),
     imageAlt: z.string().default(''),
     /** Player iframe address (Spotify, Apple or YouTube embed URL) and its height. */
