@@ -41,6 +41,18 @@ const jsonLd = {
   <link rel="stylesheet" href="/assets/css/signal.css">
   <style is:inline>
     .page-hero.forest { background: var(--forest); }
+    /* Local art in the header corner: tilted, running off the bottom edge like a pinned print. */
+    .page-hero.local { position: relative; overflow: hidden; }
+    .page-hero.local .wrap { position: relative; z-index: 2; }
+    .page-hero.local .hero-copy { max-width: 620px; }
+    .hero-art { position: absolute; z-index: 1; right: clamp(24px, 5vw, 110px); bottom: -50px; width: clamp(320px, 36vw, 540px);
+      margin: 0; transform: rotate(8deg); border-radius: 14px; overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,0.35); }
+    .hero-art img { display: block; width: 100%; height: auto; }
+    @media (max-width: 1100px) { .page-hero.local .hero-copy { max-width: 560px; } .hero-art { width: 350px; right: 28px; bottom: -40px; } }
+    @media (max-width: 860px) {
+      .page-hero.local { padding-bottom: 300px; }
+      .hero-art { width: 280px; right: 34px; bottom: 0; transform: rotate(7deg) translateY(30px); }
+    }
     .local-cta { margin-top: 40px; padding: 28px; border-radius: 14px; background: #ECF0EB; }
     .local-cta h2 { margin-top: 0 !important; }
     .local-cta p:last-child { margin-bottom: 0; }
@@ -52,12 +64,13 @@ const jsonLd = {
   <SiteHeader />
   <main id="main" tabindex="-1">
 
-  <section class="page-hero forest dk" id="top" aria-labelledby="hero-h">
-    <div class="wrap">
+  <section class="page-hero forest dk local" id="top" aria-labelledby="hero-h">
+    <figure class="hero-art"><img src="/assets/img/local-see-der-rabbits.webp" width="900" height="680" fetchpriority="high" decoding="async" alt="A hand-drawn See Der Rabbits design: a white rabbit with a red and white ruffled collar on a blue circle of stars"></figure>
+    <div class="wrap"><div class="hero-copy">
       <p class="small">Cedar Rapids &amp; Iowa City, Iowa</p>
       <h1 id="hero-h">A fractional CMO for Corridor service businesses.</h1>
       <p class="lede">For established service-based businesses in Cedar Rapids and Iowa City, like dental and orthodontic practices, dietitians, consultants, coaches, artists, and non-profits, that have an offer that sells and want someone to take ownership of their marketing. I happen to be local too, so I can be in the room when it matters.</p>
-    </div>
+    </div></div>
   </section>
 
   <section class="sec bg-paper">
