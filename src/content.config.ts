@@ -1,7 +1,7 @@
 /**
  * Field Notes blog: one Markdown file per post in src/content/field-notes/. Posts are SEO articles
  * written from podcast episodes; the episode player, timestamps and transcript are optional extras.
- * The file name is the web address: how-to-know-when-to-kill-an-ad.md -> /field-notes/how-to-know-when-to-kill-an-ad
+ * The file name is the web address: how-to-know-when-to-kill-an-ad.md -> /blog/how-to-know-when-to-kill-an-ad
  * Files starting with _ (like _example.md) are references and never published.
  */
 import { defineCollection } from 'astro:content';

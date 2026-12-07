@@ -1,5 +1,6 @@
 ---
 import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import Seo from '../components/Seo.astro';
 ---
 <!DOCTYPE html>
@@ -989,28 +990,7 @@ import Seo from '../components/Seo.astro';
   </main>
 
   <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="foot-grid">
-        <div class="foot-brand">
-          <a href="/" class="foot-script">Priscilla Zaehringer</a>
-          <p class="foot-bio">I'm a marketing and operations partner from Iowa. I help small business owners figure out
-            what they want to do with their marketing and then actually get it done.</p>
-          <button type="button" class="link foot-talk" data-open-inquiry>Get in touch</button>
-        </div>
-        <nav class="foot-links" aria-label="Footer">
-          <a href="/">Home</a>
-          <a href="/support.html">1:1 marketing support</a>
-          <a href="/podcast.html">Podcast launch</a>
-          <a href="/about.html">About</a>
-          <a href="/field-notes.html">Field notes</a>
-        </nav>
-      </div>
-      <div class="foot-bottom">
-        <span>© <span id="yr"></span> Priscilla Zaehringer · <a href="/privacy.html">Privacy</a></span>
-      </div>
-    </div>
-  </footer>
+  <SiteFooter />
 
   <!-- INQUIRY DRAWER -->
   <div class="drawer-overlay" id="inquiryOverlay"></div>
@@ -1273,7 +1253,7 @@ import Seo from '../components/Seo.astro';
         "name": "Priscilla Zaehringer",
         "url": "https://priscillazaehringer.com/",
         "jobTitle": "Fractional CMO and Podcast Producer",
-        "description": "Iowa-based marketing partner offering Meta ads management, podcast production, and business operations support for small business owners.",
+        "description": "Marketing partner offering Meta ads management, podcast production, and business operations support for small business owners.",
         "address": { "@type": "PostalAddress", "addressRegion": "IA", "addressCountry": "US" },
         "sameAs": [
           "https://www.instagram.com/cillaz.co/",

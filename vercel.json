@@ -32,5 +32,17 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/episodes",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/field-notes/episode-template",
+      "destination": "/blog",
+      "permanent": true
+    }
   ]
 }

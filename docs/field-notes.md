@@ -2,7 +2,7 @@
 
 The podcast lives on the **Field Notes page** (`/field-notes`): what the show is, buttons to the major
 platforms, and a large player. The **blog** is SEO articles written from the episodes, one page each at
-`/field-notes/<slug>`, listed newest first on `/episodes`.
+`/blog/<slug>`, listed newest first on `/blog`.
 
 ## The pieces
 
@@ -11,8 +11,8 @@ platforms, and a large player. The **blog** is SEO articles written from the epi
 | `src/config.ts` | The launch switch (`FIELD_NOTES_LAUNCHED`) and the show's platform links and player (`FIELD_NOTES_SHOW`) |
 | `src/content/field-notes/<slug>.md` | One blog post. The file name is the web address |
 | `src/content/field-notes/_example.md` | Every field a post can use. Never published |
-| `src/pages/field-notes/[slug].astro` | The post layout (from the old episode template) |
-| `src/pages/episodes.astro` | The archive. Shows "Until then" until the first post exists |
+| `src/pages/blog/[slug].astro` | The post layout (from the old episode template) |
+| `src/pages/blog.astro` | The blog archive. Shows "Until then" until the first post exists |
 | `src/components/FieldNotesSidebar.astro` | The sidebar on every post. Edit once, every post updates |
 
 ## Publishing a post
