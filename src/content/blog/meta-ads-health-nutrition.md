@@ -4,12 +4,13 @@ seoTitle: "How to Write Meta Ads for Health & Nutrition Practices"
 description: "How to write Meta ads for health and nutrition practices that stop the right person without calling anyone out."
 date: 2026-12-07
 category: "Meta ads"
-image: /assets/img/blog/meta-ads-for-health-and-nutrition-practices.webp
+image: /assets/img/blog/meta-ads-health-nutrition.webp
 imageAlt: "A woman smiling at her phone at a cafe table"
 embed: "https://embed.acast.com/65d4445a7e29af00164868b8/6aaefcf30a12e91774b2a8a4?episode-order=desc"
 embedHeight: 190
 source:
   show: "The Growth Show with Whitney Bateson"
+  url: "https://whitneybateson.com/ep-140-how-to-run-meta-ads-in-health-nutrition-without-getting-flagged-with-priscilla-zaehringer/"
 takeaways:
   - "In health and nutrition ads, aim for recognition, not identification: the right person should see themselves in the ad without the ad saying anything about their health."
   - "Meta's personal attributes rule is about context, not banned words. \"A guide to nutrition during menopause\" is about a topic. \"Struggling with weight gain in menopause?\" is about the person reading it."
@@ -21,6 +22,8 @@ links:
     url: "https://transparency.meta.com/policies/ad-standards/objectionable-content/privacy-violations-personal-attributes/"
   - label: "Meta's Advertising Standards: personal health and appearance"
     url: "https://transparency.meta.com/policies/ad-standards/objectionable-content/personal-health-and-appearance"
+  - label: "The Growth Show, episode 140: How to run Meta ads in health & nutrition without getting flagged"
+    url: "https://whitneybateson.com/ep-140-how-to-run-meta-ads-in-health-nutrition-without-getting-flagged-with-priscilla-zaehringer/"
   - label: "Whitney Bateson"
     url: "https://whitneybateson.com"
 faq:
@@ -28,6 +31,8 @@ faq:
     a: "Yes. Nutrition practices, therapists, and functional medicine providers can all advertise on Facebook and Instagram. The ads have to follow Meta's policies, including the personal attributes rule, which means an ad can't state or imply something about the health of the person seeing it."
   - q: "Can I mention menopause, GLP-1s, or anxiety in a Facebook ad?"
     a: "The topic usually isn't the problem; the framing is. An ad about a topic, like a guide to nutrition during menopause, reads very differently from an ad that assigns the condition to the reader, like \"Struggling with weight gain in menopause?\" Watch for \"you\" and \"your\" language that implies the reader has a condition."
+  - q: "How do you run Meta ads for a health business without getting flagged?"
+    a: "Write inside the rules from the start instead of testing the edge. Advertise a free resource, describe the situation the reader is in rather than a condition she has, avoid \"you\" language that implies a health issue, and consider Meta's native lead form so there's no separate landing page to review."
   - q: "Is there a list of words you can't use in Meta health ads?"
     a: "Not a useful one. The same word can be fine in one sentence and a problem in another, because what matters is whether the ad implies something personal about the reader. Context matters more than vocabulary."
   - q: "Should health ads use a Meta lead form or a landing page?"
@@ -44,7 +49,7 @@ Those are two Meta ads running right now for health and nutrition clients. They'
 
 I'm the one on [Whitney Bateson's](https://whitneybateson.com) team who builds a lot of our done-for-you funnels. I write the ads, create the graphics, set up the campaigns, and submit everything to Meta. I also [run ads for coaches, artists, and service providers](/support), and for my own business, so I see quickly where health ads need different thinking.
 
-This post comes from an episode of *The Growth Show* I took over, recorded from my closet (the quietest place in my house).
+This post comes from [an episode of *The Growth Show*](https://whitneybateson.com/ep-140-how-to-run-meta-ads-in-health-nutrition-without-getting-flagged-with-priscilla-zaehringer/) I took over, recorded from my closet (the quietest place in my house).
 
 ## Why do Meta ads for health businesses need a different approach?
 

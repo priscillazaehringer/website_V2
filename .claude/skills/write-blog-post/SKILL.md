@@ -63,7 +63,8 @@ This is an original article. From an episode, it's built from what she said, not
 - `seoTitle`: 55 characters or fewer, primary phrase near the start, unique on the site.
 - `description`: about 105 to 120 characters, includes a related phrase, makes someone want to click.
 - `title`: the on-page headline (can be longer and more natural than `seoTitle`).
-- Slug (file name): short, lowercase, hyphens, contains the primary phrase.
+- Slug (file name): keywords only, 3 to 5 words, lowercase with hyphens, no filler words
+  ("how", "to", "in", "and", "for"). E.g. `meta-ads-health-nutrition`. Never change it once published.
 - `takeaways`: 3 to 5 full sentences that each make sense quoted on their own.
 - `faq`: 3 or 4 real questions from the fan-out list, answered in 1 to 3 sentences.
 - `links`: sources cited, the host's site for guest shows, tools mentioned.
