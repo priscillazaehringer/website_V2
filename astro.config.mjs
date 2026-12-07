@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import sitemap from './integrations/sitemap.mjs';
 
 export default defineConfig({
   site: 'https://priscillazaehringer.com',
@@ -8,4 +9,5 @@ export default defineConfig({
   build: { format: 'file' },
   // Keep the HTML as written while we verify the move; can be turned on later.
   compressHTML: false,
+  integrations: [sitemap()],
 });

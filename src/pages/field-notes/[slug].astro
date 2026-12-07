@@ -1,0 +1,199 @@
+---
+/**
+ * One page per Field Notes blog post, from src/content/field-notes/<slug>.md.
+ * The layout is the old episode template; the episode player, timestamps and transcript show only when filled in.
+ */
+import { getCollection, render } from 'astro:content';
+import InquiryDrawer from '../../components/InquiryDrawer.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteScript from '../../components/SiteScript.astro';
+import FieldNotesSidebar from '../../components/FieldNotesSidebar.astro';
+import Seo from '../../components/Seo.astro';
+import { FIELD_NOTES_LAUNCHED } from '../../config';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('fieldNotes', ({ data }) => import.meta.env.DEV || !data.draft))
+    .sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
+  return all.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, prev: all[i - 1], next: all[i + 1] },
+  }));
+}
+
+const { entry, prev, next } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const site = (Astro.site?.href ?? 'https://priscillazaehringer.com/').replace(/\/$/, '');
+const path = '/field-notes/' + entry.id;
+const url = site + path;
+const iso = (x: Date) => x.toISOString().slice(0, 10);
+const nice = d.date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const author = { '@type': 'Person', name: 'Priscilla Zaehringer', url: site + '/about' };
+const image = d.image ? (d.image.startsWith('http') ? d.image : site + d.image) : undefined;
+
+const main: Record<string, unknown> = {
+  '@type': 'BlogPosting', '@id': url + '#article', url, headline: d.title, description: d.description,
+  datePublished: iso(d.date), author, publisher: author, mainEntityOfPage: url,
+};
+if (d.updated) main.dateModified = iso(d.updated);
+if (image) main.image = image;
+const graph: object[] = [main];
+if (d.faq.length) graph.push({
+  '@type': 'FAQPage',
+  mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+});
+const platforms = [['Apple Podcasts', d.listen.apple], ['Spotify', d.listen.spotify], ['YouTube', d.listen.youtube]].filter(([, u]) => u) as [string, string][];
+const transcript = d.transcript ? d.transcript.trim().split(/\n\s*\n/) : [];
+const pinHref = d.pin && `https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(url)}&media=${encodeURIComponent(d.pin.startsWith('http') ? d.pin : site + d.pin)}&description=${encodeURIComponent(d.title)}`;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <Seo title={d.seoTitle ?? d.title + ' · Marketing Field Notes · Priscilla Zaehringer'} description={d.description} path={path}
+    noindex={!FIELD_NOTES_LAUNCHED || d.draft} og ogType="article" ogTitle={d.title + ' · Marketing Field Notes'} image={d.image}
+    jsonLd={{ '@context': 'https://schema.org', '@graph': graph }} />
+  <link rel="preload" href="/assets/fonts/golden-batch.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/signal.css">
+  <style is:inline>
+    .page-hero.forest { background: var(--forest); }
+    .post-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3.4fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+    @media (max-width: 960px) { .post-grid { grid-template-columns: 1fr; } }
+    .post-figure { margin: 0 0 28px; }
+    .post-figure img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 25%; }
+    .player-embed iframe { width: 100%; border: 0; }
+    .player-ph { display: grid; place-items: center; min-height: 152px; border: 1px dashed var(--rule); text-align: center; color: var(--muted); }
+    .player-ph .k { display: block; font-family: var(--serif); font-size: 1.3rem; color: var(--ink); }
+    .platforms { margin: 14px 0 0; font-size: 0.95rem; }
+    .platforms .sep { margin: 0 10px; color: var(--rule); }
+    .post-body { margin-top: clamp(36px, 5vw, 56px); }
+    .post-body > p, .post-body li { color: #4A433B; }
+    .post-body h2 { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.2rem); margin: 1.8em 0 0.6em; }
+    .post-body h3 { margin: 1.4em 0 0.5em; color: var(--mulberry); }
+    .lead-in { font-weight: 600; color: var(--ink); }
+    .takeaways { padding: 24px 28px 12px; background: #ECF0EB; margin-bottom: 36px; }
+    .takeaways h2 { margin-top: 0 !important; font-size: 1.5rem !important; }
+    .takeaways ul, .ep-links { padding-left: 1.2em; }
+    .timestamps { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
+    .timestamps li { display: grid; grid-template-columns: 70px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+    .timestamps .ts { font-variant-numeric: tabular-nums; color: var(--mulberry); font-weight: 600; }
+    .post-body .faq .qa { padding: 16px 0; border-bottom: 1px solid var(--rule); }
+    .post-body .faq .q { margin: 0 0 6px; font-family: var(--serif); font-size: 1.2rem; color: var(--ink); }
+    .post-body .faq .a { margin: 0; color: var(--muted); }
+    .pin-fig { margin: 40px 0; max-width: 340px; }
+    .pin-img { position: relative; }
+    .pin-ph { display: grid; place-items: center; aspect-ratio: 2 / 3; border: 1px dashed var(--rule); text-align: center; color: var(--muted); padding: 20px; }
+    .pin-ph .k { display: block; font-family: var(--serif); font-size: 1.2rem; color: var(--ink); }
+    .pin-save { position: absolute; top: 12px; right: 12px; padding: 8px 14px; background: var(--mulberry); color: #FFFFFF; text-decoration: none; font-size: 0.85rem; font-weight: 600; }
+    .pin-fig figcaption { margin-top: 10px; font-size: 0.92rem; color: var(--muted); }
+    .transcript { margin: 32px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .transcript summary { padding: 18px 0; cursor: pointer; font-family: var(--serif); font-size: 1.2rem; }
+    .ep-nav { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 40px; font-weight: 600; }
+    .ep-nav a.disabled { color: var(--muted); pointer-events: none; opacity: 0.6; }
+    /* sidebar */
+    .post-side { display: grid; gap: 36px; }
+    .post-side .side-block { padding-top: 22px; border-top: 1px solid var(--rule); }
+    .post-side img { width: 120px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: 0 0 999px 999px; margin-bottom: 16px; }
+    .post-side h3 { font-size: 1.35rem; margin: 0 0 10px; }
+    .post-side p { color: var(--muted); font-size: 1rem; }
+    .post-side .notify input { min-height: 48px; }
+    .post-side .notify .btn { min-height: 48px; }
+  </style>
+  <link rel="stylesheet" href="/assets/css/chrome.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <SiteHeader />
+  <main id="main" tabindex="-1">
+  <section class="page-hero forest dk" id="top" aria-labelledby="hero-h">
+    <div class="wrap">
+      <p class="small">Marketing Field Notes &middot; <time datetime={iso(d.date)}>{nice}</time>{d.number && <> &middot; From episode {d.number}</>}</p>
+      <h1 id="hero-h" style="max-width: 20ch;">{d.title}</h1>
+    </div>
+  </section>
+
+  <section class="sec bg-paper">
+    <div class="wrap post-grid">
+      <article class="post-main">
+        {d.image && (
+          <figure class="post-figure">
+            <img class="main" src={d.image} alt={d.imageAlt}>
+          </figure>
+        )}
+        {d.embed && (
+          <div class="player-embed">
+            <iframe src={d.embed} height={d.embedHeight} loading="lazy" title={d.number ? 'Listen to episode ' + d.number : 'Listen to the episode'}
+              allow="autoplay *; clipboard-write; encrypted-media *; picture-in-picture" allowfullscreen></iframe>
+          </div>
+        )}
+        {platforms.length > 0 && (
+          <p class="platforms">{platforms.map(([name, u], i) => <>{i > 0 && <span class="sep">|</span>}<a href={u}>{name}</a></>)}</p>
+        )}
+
+        <div class="post-body">
+          {d.takeaways.length > 0 && (
+            <div class="takeaways">
+              <h2>Key takeaways</h2>
+              <ul>{d.takeaways.map((t) => <li>{t}</li>)}</ul>
+            </div>
+          )}
+
+          <Content />
+
+          {d.timestamps.length > 0 && (
+            <>
+              <h2>In the episode</h2>
+              <ul class="timestamps">{d.timestamps.map((t) => <li><span class="ts">{t.time}</span><span>{t.label}</span></li>)}</ul>
+            </>
+          )}
+
+          {d.links.length > 0 && (
+            <>
+              <h2>Links &amp; mentions</h2>
+              <ul class="ep-links">{d.links.map((l) => <li><a href={l.url}>{l.label}</a></li>)}</ul>
+            </>
+          )}
+
+          {d.faq.length > 0 && (
+            <section class="faq">
+              <h2>Questions this answers</h2>
+              {d.faq.map((f) => <div class="qa"><p class="q">{f.q}</p><p class="a">{f.a}</p></div>)}
+            </section>
+          )}
+
+          {d.pin && (
+            <figure class="pin-fig">
+              <div class="pin-img">
+                <img src={d.pin} width="1000" height="1500" loading="lazy" alt={'Pinterest graphic: ' + d.title}>
+                <a class="pin-save" href={pinHref} target="_blank" rel="noopener">Save</a>
+              </div>
+              <figcaption>Loved this one? Pin it for later.</figcaption>
+            </figure>
+          )}
+
+          {transcript.length > 0 && (
+            <details class="transcript">
+              <summary>Read the transcript</summary>
+              <div class="tx">{transcript.map((p) => <p>{p}</p>)}</div>
+            </details>
+          )}
+
+          <nav class="ep-nav" aria-label="More Field Notes">
+            {prev ? <a href={'/field-notes/' + prev.id}>&larr; Previous</a> : <a class="disabled" href="#" aria-disabled="true">&larr; Previous</a>}
+            <a href="/episodes">All posts</a>
+            {next ? <a href={'/field-notes/' + next.id}>Next &rarr;</a> : <a class="disabled" href="#" aria-disabled="true">Next &rarr;</a>}
+          </nav>
+        </div>
+      </article>
+
+      <aside class="post-side"><FieldNotesSidebar /></aside>
+    </div>
+  </section>
+  </main>
+
+  <SiteFooter />
+  <InquiryDrawer />
+  <SiteScript />
+</body>
+</html>

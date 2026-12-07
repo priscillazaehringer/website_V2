@@ -4,11 +4,18 @@ import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteScript from '../components/SiteScript.astro';
 import Seo from '../components/Seo.astro';
+import { getCollection } from 'astro:content';
+import { FIELD_NOTES_LAUNCHED } from '../config';
+
+// Newest first. Drafts are left out.
+const notes = (await getCollection('fieldNotes', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const nice = (x: Date) => x.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 ---
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <Seo title="Show notes · Marketing Field Notes · Priscilla Zaehringer" description="Every episode of Marketing Field Notes, with notes and links. The show launches in 2027." noindex />
+  <Seo title="Show notes · Marketing Field Notes · Priscilla Zaehringer" description="Every episode of Marketing Field Notes, with notes and links. The show launches in 2027." path="/episodes" noindex={!FIELD_NOTES_LAUNCHED} />
   <link rel="preload" href="/assets/fonts/golden-batch.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/signal.css">
@@ -37,7 +44,21 @@ import Seo from '../components/Seo.astro';
     </div>
   </section>
 
-  <!-- EPISODE ARCHIVE: when the show launches, replace this section with the episode list (newest first). -->
+  {notes.length > 0 ? (
+  <section class="sec bg-paper" aria-labelledby="all-h">
+    <div class="wrap split">
+      <h2 id="all-h">All posts</h2>
+      <ul class="rows">
+        {notes.map((n) => (
+          <li><a class="row-link" href={'/field-notes/' + n.id}>
+            <h3>{n.data.title}</h3>
+            <p><time datetime={n.data.date.toISOString().slice(0, 10)}>{nice(n.data.date)}</time> &middot; {n.data.description}</p>
+          </a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  ) : (
   <section class="sec bg-paper" aria-labelledby="until-h">
     <div class="wrap split">
       <h2 id="until-h">Until then</h2>
@@ -48,6 +69,7 @@ import Seo from '../components/Seo.astro';
       </ul>
     </div>
   </section>
+  )}
 
   <section class="band-close mulberry" aria-labelledby="close-h">
     <div class="wrap">

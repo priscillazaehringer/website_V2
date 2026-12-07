@@ -4,11 +4,13 @@ import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteScript from '../components/SiteScript.astro';
 import Seo from '../components/Seo.astro';
+import { FIELD_NOTES_LAUNCHED, FIELD_NOTES_SHOW as show } from '../config';
+const platforms = [['Apple Podcasts', show.apple], ['Spotify', show.spotify], ['YouTube', show.youtube]].filter(([, u]) => u);
 ---
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <Seo title="Marketing Field Notes · A podcast by Priscilla Zaehringer" description="Marketing Field Notes is a short podcast on what's actually happening in marketing, from someone doing the work. Hosted by Priscilla Zaehringer. Launching in 2027." noindex />
+  <Seo title="Marketing Field Notes · A podcast by Priscilla Zaehringer" description="Marketing Field Notes is a short podcast on what's actually happening in marketing, from someone doing the work. Hosted by Priscilla Zaehringer. Launching in 2027." path="/field-notes" noindex={!FIELD_NOTES_LAUNCHED} />
   <link rel="preload" href="/assets/fonts/golden-batch.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/signal.css">
@@ -20,6 +22,8 @@ import Seo from '../components/Seo.astro';
     .fn-hero .notify input { border-color: transparent; }
     .fn-hero .notify-note { color: #EEEBE6; }
     .fn-hero .platforms { margin: 22px 0 0; font-size: 0.95rem; color: #EEEBE6; }
+    .fn-hero .listen-btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 0; }
+    .fn-player iframe { display: block; width: 100%; border: 0; border-radius: 14px; }
     @media (max-width: 860px) { .fn-grid { grid-template-columns: 1fr; } .fn-cover { justify-self: start; max-width: 320px; order: -1; } }
     .host { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 8vw, 120px); align-items: center; }
     .host .arch-portrait { max-width: 440px; }
@@ -57,7 +61,11 @@ import Seo from '../components/Seo.astro';
           <button type="submit" class="btn btn-paper">Get notified</button>
         </form>
         <p class="notify-note">One email when episode one is live. Unsubscribe anytime.</p>
+        {platforms.length > 0 ? (
+          <p class="listen-btns">{platforms.map(([name, u]) => <a class="btn btn-paper" href={u} target="_blank" rel="noopener">{name}</a>)}</p>
+        ) : (
         <p class="platforms">Apple Podcasts, Spotify and YouTube links are coming at launch.</p>
+        )}
       </div>
       <figure class="fn-cover">
         <img src="/assets/img/marketing-field-notes-700.webp"
@@ -67,6 +75,16 @@ import Seo from '../components/Seo.astro';
       </figure>
     </div>
   </section>
+
+  {show.embed && (
+  <section class="sec bg-paper fn-player" aria-labelledby="listen-h">
+    <div class="wrap">
+      <h2 id="listen-h">Listen</h2>
+      <iframe src={show.embed} height={show.embedHeight} loading="lazy" title="Marketing Field Notes player"
+        allow="autoplay *; clipboard-write; encrypted-media *; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </section>
+  )}
 
   <!-- ===================== WHAT IT IS ===================== -->
   <section class="sec bg-paper" id="about" aria-labelledby="what-h">
