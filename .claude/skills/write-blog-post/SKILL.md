@@ -36,8 +36,10 @@ This is an original article. From an episode, it's built from what she said, not
   her real examples. Never add claims, stories or numbers she didn't give you.
 - **Intro:** open with a hook that names the reader's problem and says the post solves it; put the
   primary phrase in the first two or three sentences; one line on why she knows this.
-- **Sections:** H2s phrased the way people search (use the fan-out questions); H3s where a section has
-  parts. **Start every section with a one- or two-sentence direct answer**, then the detail. That
+- **Sections:** H2s phrased the way people search; H3s where a section has parts. Mix questions and
+  statements: make a heading a question only when the section answers a real search (use the
+  fan-out questions, about half the H2s at most); examples, stories and the wrap-up get plain
+  statements. Headings in sentence case. **Start every section with a one- or two-sentence direct answer**, then the detail. That
   opening is what readers skim and what AI tools quote.
 - **Paragraphs:** two or three sentences, one idea each. Bold a few key phrases. No em dashes, no
   walls of bullets.
@@ -65,7 +67,8 @@ This is an original article. From an episode, it's built from what she said, not
 
 - `seoTitle`: 55 characters or fewer, primary phrase near the start, unique on the site.
 - `description`: about 105 to 120 characters, includes a related phrase, makes someone want to click.
-- `title`: the on-page headline (can be longer and more natural than `seoTitle`).
+- `title`: the on-page headline, in title case like a book title ("How to Write Meta Ads for Health
+  and Nutrition Practices"); can be longer and more natural than `seoTitle`.
 - Slug (file name): keywords only, 3 to 5 words, lowercase with hyphens, no filler words
   ("how", "to", "in", "and", "for"). E.g. `meta-ads-health-nutrition`. Never change it once published.
 - `takeaways`: 3 to 5 full sentences that each make sense quoted on their own.
@@ -74,6 +77,13 @@ This is an original article. From an episode, it's built from what she said, not
 - `date`: publish day. When revising a published post with real new information, set `updated`.
 - `category`: one of `BLOG_CATEGORIES` in `src/config.ts` (Meta ads, Funnels & email, Marketing
   strategy, Podcasting). Don't invent new ones; suggest one to Priscilla if nothing fits.
+- **Images in the article:** for longer posts, 1 or 2 photos between sections to break up the text
+  (`![alt text](/assets/img/blog/<slug>-<name>.webp)`, about 1600px wide, compressed). Suggest search
+  phrases if she hasn't sent any.
+- **Placing pieces:** the key takeaways and the episode player go right after the intro automatically.
+  Put `::workbook` on its own line to place the podcast workbook callout where it fits (posts that touch
+  on podcasting or content); `::takeaways` or `::player` move those pieces if needed. Use at most one
+  callout in the article body besides the workbook.
 - **Cover image (required):** a real photo with no text on it (Priscilla's preference), saved as
   `public/assets/img/blog/<slug>.webp` at 1600x900: crop to 16:9 keeping the subject in frame, resize,
   and compress with sharp (quality ~82), then look at it. If she hasn't sent one, suggest 3 or 4

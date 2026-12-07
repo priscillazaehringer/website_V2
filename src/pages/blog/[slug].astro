@@ -9,7 +9,7 @@ import SiteFooter from '../../components/SiteFooter.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteScript from '../../components/SiteScript.astro';
 import BlogSidebar from '../../components/BlogSidebar.astro';
-import WorkbookCallout from '../../components/WorkbookCallout.astro';
+import { workbookHtml } from '../../../integrations/remark-blog-slots.mjs';
 import Seo from '../../components/Seo.astro';
 import { BLOG_LAUNCHED } from '../../config';
 import { getPosts, related, categoryUrl, postUrl, niceDate, isoDate, type Post } from '../../lib/blog';
@@ -54,8 +54,8 @@ if (d.faq.length) graph.push({
   mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 });
 
-const showWorkbook = d.workbook ? d.workbook === 'show' : d.category === 'Podcasting';
-const platforms = [['Apple Podcasts', d.listen.apple], ['Spotify', d.listen.spotify], ['YouTube', d.listen.youtube]].filter(([, u]) => u) as [string, string][];
+// The workbook callout goes at the end of the article unless the post places it with ::workbook.
+const showWorkbook = (d.workbook ? d.workbook === 'show' : d.category === 'Podcasting') && !entry.body?.includes('::workbook');
 const transcript = d.transcript ? d.transcript.trim().split(/\n\s*\n/) : [];
 const pinHref = d.pin && `https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(url)}&media=${encodeURIComponent(abs(d.pin))}&description=${encodeURIComponent(d.title)}`;
 ---
@@ -70,6 +70,16 @@ const pinHref = d.pin && `https://www.pinterest.com/pin/create/button/?url=${enc
   <link rel="stylesheet" href="/assets/css/signal.css">
   <style is:inline>
     .page-hero.forest { background: var(--forest); }
+    .post-hero { position: relative; overflow: hidden; background: #1F2A25; color: #FAF9F6; min-height: clamp(440px, 52vw, 640px); display: flex; align-items: flex-end; }
+    .post-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+    .post-hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgba(22, 26, 24, .9) 0%, rgba(22, 26, 24, .62) 45%, rgba(22, 26, 24, .25) 100%); }
+    .post-hero .wrap { position: relative; z-index: 2; width: 100%; }
+    .post-hero h1 { color: #FAF9F6; }
+    .post-hero .small { color: #EEEBE6; }
+    .post-body img { max-width: 100%; height: auto; border-radius: 14px; }
+    .post-body p > img:only-child { display: block; margin: 8px 0; }
+    .player-embed { margin: 0 0 36px; }
+    .player-embed figcaption { font-family: var(--serif); font-size: 1.2rem; color: var(--ink); margin: 0 0 12px; }
     .post-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3.4fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
     @media (max-width: 960px) { .post-grid { grid-template-columns: 1fr; } }
     .post-figure { margin: 0 0 28px; }
@@ -84,7 +94,7 @@ const pinHref = d.pin && `https://www.pinterest.com/pin/create/button/?url=${enc
     .post-body h2 { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.2rem); margin: 1.8em 0 0.6em; }
     .post-body h3 { margin: 1.4em 0 0.5em; color: var(--mulberry); }
     .lead-in { font-weight: 600; color: var(--ink); }
-    .takeaways { padding: 24px 28px 12px; background: #ECF0EB; margin-bottom: 36px; }
+    .takeaways { padding: 24px 28px 12px; background: #ECF0EB; margin: 32px 0 36px; border-radius: 14px; }
     .takeaways h2 { margin-top: 0 !important; font-size: 1.5rem !important; }
     .takeaways ul, .ep-links { padding-left: 1.2em; }
     .timestamps { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
@@ -117,7 +127,7 @@ const pinHref = d.pin && `https://www.pinterest.com/pin/create/button/?url=${enc
     .cat-pill:hover { background: rgba(250,249,246,.24); }
     .wb-callout { display: grid; grid-template-columns: 180px 1fr; gap: 24px; align-items: center; margin: 44px 0; padding: 24px; border-radius: 14px; background: #F3E7EA; }
     .wb-callout img { width: 100%; height: auto; border-radius: 10px; }
-    .post-body .wb-callout h2 { margin: 0 0 8px; font-size: 1.45rem; }
+    .wb-callout .wb-h { margin: 0 0 8px; font-family: var(--serif); font-size: 1.45rem; color: var(--ink); }
     .wb-callout p { margin: 0 0 14px; color: #4A433B; }
     @media (max-width: 560px) { .wb-callout { grid-template-columns: 1fr; } }
     .note-callout { margin: 44px 0; padding: 28px; border-radius: 14px; background: #ECF0EB; }
@@ -132,13 +142,15 @@ const pinHref = d.pin && `https://www.pinterest.com/pin/create/button/?url=${enc
     .related-grid .rc { font-size: 0.82rem; font-weight: 600; color: var(--mulberry); }
     .related-grid h3 { font-size: 1.1rem; margin: 4px 0 0; color: var(--ink); }
     /* sidebar */
-    .post-side { display: grid; gap: 36px; }
-    .post-side .side-block { padding-top: 22px; border-top: 1px solid var(--rule); }
-    .post-side img { width: 120px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: 0 0 999px 999px; margin-bottom: 16px; }
-    .post-side h3 { font-size: 1.35rem; margin: 0 0 10px; }
-    .post-side p { color: var(--muted); font-size: 1rem; }
-    .post-side .notify input { min-height: 48px; }
-    .post-side .notify .btn { min-height: 48px; }
+    .post-side { display: grid; gap: 20px; position: sticky; top: calc(var(--stack-h, 80px) + 24px); }
+    @media (max-width: 960px) { .post-side { position: static; } }
+    .post-side .side-block { padding: 24px; border-radius: 14px; background: #F1EEE8; }
+    .post-side .side-help { background: #ECF0EB; }
+    .post-side h3 { font-size: 1.3rem; margin: 0 0 10px; }
+    .post-side p { color: var(--muted); font-size: 0.98rem; margin: 0 0 12px; }
+    .post-side p strong { color: var(--ink); }
+    .post-side .side-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 4px 0 0; }
+    .post-side button.link { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
   </style>
   <link rel="stylesheet" href="/assets/css/chrome.css">
 </head>
@@ -146,7 +158,8 @@ const pinHref = d.pin && `https://www.pinterest.com/pin/create/button/?url=${enc
   <a class="skip-link" href="#main">Skip to content</a>
   <SiteHeader />
   <main id="main" tabindex="-1">
-  <section class="page-hero forest dk" id="top" aria-labelledby="hero-h">
+  <section class="page-hero post-hero dk" id="top" aria-labelledby="hero-h">
+    <img class="post-hero-img" src={d.image} width="1600" height="900" alt={d.imageAlt} fetchpriority="high">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb">
         <ol><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li><li><a href={categoryUrl(d.category)}>{d.category}</a></li></ol>
@@ -160,30 +173,10 @@ const pinHref = d.pin && `https://www.pinterest.com/pin/create/button/?url=${enc
   <section class="sec bg-paper">
     <div class="wrap post-grid">
       <article class="post-main">
-        <figure class="post-figure">
-          <img class="main" src={d.image} width="1600" height="900" alt={d.imageAlt} fetchpriority="high">
-        </figure>
-        {d.embed && (
-          <div class="player-embed">
-            <iframe src={d.embed} height={d.embedHeight} loading="lazy" title={d.source ? 'Listen: ' + d.source.show : 'Listen to the episode'}
-              allow="autoplay *; clipboard-write; encrypted-media *; picture-in-picture" allowfullscreen></iframe>
-          </div>
-        )}
-        {platforms.length > 0 && (
-          <p class="platforms">{platforms.map(([name, u], i) => <>{i > 0 && <span class="sep">|</span>}<a href={u}>{name}</a></>)}</p>
-        )}
-
         <div class="post-body">
-          {d.takeaways.length > 0 && (
-            <div class="takeaways">
-              <h2>Key takeaways</h2>
-              <ul>{d.takeaways.map((t) => <li>{t}</li>)}</ul>
-            </div>
-          )}
-
           <Content />
 
-          {showWorkbook && <WorkbookCallout />}
+          {showWorkbook && <Fragment set:html={workbookHtml} />}
 
           {d.timestamps.length > 0 && (
             <>
@@ -192,18 +185,18 @@ const pinHref = d.pin && `https://www.pinterest.com/pin/create/button/?url=${enc
             </>
           )}
 
-          {d.links.length > 0 && (
-            <>
-              <h2>Links &amp; sources</h2>
-              <ul class="ep-links">{d.links.map((l) => <li><a href={l.url}>{l.label}</a></li>)}</ul>
-            </>
-          )}
-
           {d.faq.length > 0 && (
             <section class="faq">
               <h2>Questions this answers</h2>
               {d.faq.map((f) => <div class="qa"><p class="q">{f.q}</p><p class="a">{f.a}</p></div>)}
             </section>
+          )}
+
+          {d.links.length > 0 && (
+            <>
+              <h2>Links &amp; sources</h2>
+              <ul class="ep-links">{d.links.map((l) => <li><a href={l.url}>{l.label}</a></li>)}</ul>
+            </>
           )}
 
           {d.pin && (

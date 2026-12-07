@@ -1,5 +1,5 @@
 ---
-title: "How to write Meta ads for health and nutrition practices"
+title: "How to Write Meta Ads for Health and Nutrition Practices"
 seoTitle: "How to Write Meta Ads for Health & Nutrition Practices"
 description: "How to write Meta ads for health and nutrition practices that stop the right person without calling anyone out."
 date: 2026-12-07
@@ -51,7 +51,7 @@ I'm the one on [Whitney Bateson's](https://whitneybateson.com) team who builds a
 
 This post comes from [an episode of *The Growth Show*](https://whitneybateson.com/ep-140-how-to-run-meta-ads-in-health-nutrition-without-getting-flagged-with-priscilla-zaehringer/) I took over, recorded from my closet (the quietest place in my house).
 
-## Why do Meta ads for health businesses need a different approach?
+## Why health ads need a different approach
 
 **Because a health ad has to make the right person stop without sounding like it knows something private about her.** Every good ad wants the reader to think, *"Oh my God, this is for me."* Health ads have to get there without naming her body, a diagnosis, a medication, or something she's going through.
 
@@ -59,7 +59,7 @@ You want someone to recognize themselves in what you're saying. You don't want t
 
 **Recognition, not identification.** They sound similar. Once you sit down to write a Facebook ad, they're very different.
 
-## Should health ads sell a program or a free resource?
+## Start with a free resource, not a paid program
 
 **Start with a free resource.** When I run Meta ads for a nutrition practice, a therapist, or a functional medicine provider, I'm usually not running a cold ad straight to a paid service.
 
@@ -79,7 +79,7 @@ Picture it from the other side. You're on Instagram on your lunch break, and an 
 
 That's the experience Meta is trying to avoid.
 
-## Do you still need to be specific in health marketing?
+## You still need to be specific
 
 **Yes. Everything except the cold ad should be built for one specific person.** Know who you help, their problem, and their language. Your offer, your freebie, and the emails that follow should all be written for her.
 
@@ -118,7 +118,7 @@ What I like is the friction. She's spent 20 or 30 years hearing that she needs t
 
 The idea does the work. She recognized herself, and no one identified her. Once you take the diagnosis or medication away as the easy hook, you have to find the interesting part, and that usually makes a better ad anyway.
 
-## Where do good health ad hooks come from?
+## Where good health ad hooks come from
 
 **From weeks of knowing the practitioner before the ad gets written.** People often hope for a swipe file of compliant hooks. There isn't one, and I don't think it would help.
 
@@ -128,7 +128,7 @@ I'm not after topics. I'm after the way she says things: the words she reaches f
 
 By then, I know the question she gets asked over and over and how she answers it. The line is usually sitting in that pile, and I just have to dig for it. The hook is the last 5% of the process. Skip the other 95%, and rewriting the headline won't save it.
 
-## What if your lead magnet isn't working?
+## When the lead magnet is the real problem
 
 **Usually it's too educational, with no next step.** A lot of practitioners come to us with a lead magnet, sometimes three or four, that isn't doing much.
 

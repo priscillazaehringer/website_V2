@@ -12,7 +12,7 @@ The blog lives at `/blog`, separate from the podcast. Some posts are written fro
 | `src/pages/blog.astro` | The archive, newest first |
 | `src/components/BlogSidebar.astro` | The sidebar on every post |
 | `src/pages/blog/category/[category].astro` | One page per category; hidden from Google until it has 3 posts |
-| `src/components/WorkbookCallout.astro` | The free podcast workbook callout (Podcasting posts, or `workbook: show`) |
+| `integrations/remark-blog-slots.mjs` | Puts the key takeaways and episode player after the intro; `::workbook` on its own line places the workbook callout |
 | `scripts/make-cover.mjs` | Makes a branded 1600x900 cover from a post's title: `node scripts/make-cover.mjs <slug>` |
 | `integrations/external-links.mjs` | Makes every outside link on the site open in a new tab |
 | `.claude/skills/write-blog-post/` | The Skill Claude follows to write a post |
@@ -22,6 +22,12 @@ The blog lives at `/blog`, separate from the podcast. Some posts are written fro
 Every post has one category (set in `src/config.ts`: Meta ads, Funnels & email, Marketing strategy,
 Podcasting) and a cover photo (no text; Claude crops it to 1600x900). If you don't have one, Claude
 suggests stock search terms. A branded text cover can be generated as a fallback.
+
+## Post layout
+
+Photo header with the title, then: intro, key takeaways, episode player ("Prefer to listen?"),
+the article (with photos between sections where they help), the Q&A, links and sources, the author bio,
+and related posts. Titles are in title case; section headings mix questions and statements.
 
 ## Publishing a post
 
