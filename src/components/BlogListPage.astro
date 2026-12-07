@@ -80,7 +80,7 @@ const jsonLd = crumbs ? {
         <ul class="post-cards">
           {posts.map((p) => (
             <li><article>
-              <a href={postUrl(p)} tabindex="-1" aria-hidden="true"><img src={p.data.image} width="1600" height="900" loading="lazy" alt=""></a>
+              <a href={postUrl(p)} tabindex="-1" aria-hidden="true"><img src={p.data.image} width="1600" height="900" loading="lazy" alt={p.data.imageAlt}></a>
               <a class="pc" href={categoryUrl(p.data.category)}>{p.data.category}</a>
               <h2><a href={postUrl(p)}>{p.data.title}</a></h2>
               <p>{p.data.description}</p>
