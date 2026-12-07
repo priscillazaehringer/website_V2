@@ -1,0 +1,100 @@
+---
+/**
+ * Local page for the Cedar Rapids / Iowa City area (the Corridor). Deliberately low-key: linked only
+ * from the footer, not the menu. Its job is local search ("marketing consultant Cedar Rapids").
+ * The structured data names the service area without a street address.
+ */
+import InquiryDrawer from '../components/InquiryDrawer.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteScript from '../components/SiteScript.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Seo from '../components/Seo.astro';
+
+const site = 'https://priscillazaehringer.com';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${site}/cedar-rapids-iowa-city-marketing#business`,
+  name: 'Priscilla Zaehringer',
+  description: 'Fractional CMO and marketing support: marketing strategy plus hands-on funnels, email marketing, Meta ads, launches, and podcasts.',
+  url: `${site}/cedar-rapids-iowa-city-marketing`,
+  image: `${site}/assets/img/about-headshot.webp`,
+  email: 'priscilla@priscillazaehringer.com',
+  areaServed: [
+    { '@type': 'City', name: 'Cedar Rapids', containedInPlace: { '@type': 'State', name: 'Iowa' } },
+    { '@type': 'City', name: 'Iowa City', containedInPlace: { '@type': 'State', name: 'Iowa' } },
+  ],
+  founder: { '@type': 'Person', name: 'Priscilla Zaehringer', jobTitle: 'Fractional CMO', url: `${site}/about` },
+  sameAs: [
+    'https://www.instagram.com/cillaz.co/',
+    'https://www.facebook.com/pzaehringer',
+    'https://www.pinterest.com/priscillazaehringer/',
+  ],
+};
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <Seo title="Marketing Consultant in Cedar Rapids & Iowa City" description="Fractional CMO and marketing support for Cedar Rapids and Iowa City businesses: strategy plus hands-on funnels, email, Meta ads, and podcasts." path="/cedar-rapids-iowa-city-marketing" jsonLd={jsonLd} />
+  <link rel="preload" href="/assets/fonts/golden-batch.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/signal.css">
+  <style is:inline>
+    .page-hero.forest { background: var(--forest); }
+    .local-cta { margin-top: 40px; padding: 28px; border-radius: 14px; background: #ECF0EB; }
+    .local-cta h2 { margin-top: 0 !important; }
+    .local-cta p:last-child { margin-bottom: 0; }
+  </style>
+  <link rel="stylesheet" href="/assets/css/chrome.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <SiteHeader />
+  <main id="main" tabindex="-1">
+
+  <section class="page-hero forest dk" id="top" aria-labelledby="hero-h">
+    <div class="wrap">
+      <p class="small">Cedar Rapids &amp; Iowa City, Iowa</p>
+      <h1 id="hero-h">Marketing help for Corridor businesses.</h1>
+      <p class="lede">I'm a fractional CMO based in the Cedar Rapids and Iowa City area. Most of my clients run businesses online all over the country, and I'd love to work with more businesses close to home.</p>
+    </div>
+  </section>
+
+  <section class="sec bg-paper">
+    <div class="wrap">
+      <article class="prose">
+        <h2>What a fractional CMO does for a local business</h2>
+        <p><strong>I lead your marketing and do the work, without you hiring a full-time marketing director.</strong> Together we decide where your marketing should focus, and then I build and run it: the plan, the pages, the emails, the ads, and the systems behind them.</p>
+        <p>Since 2020, I've worked with coaches, consultants, health professionals, brand strategists, and agencies. I've managed more than 40 Meta ad campaigns, built more than 30 funnels and systems, and produced more than 300 podcast episodes.</p>
+
+        <h2>What I can help with</h2>
+        <ul>
+          <li><strong>Marketing planning and strategy:</strong> quarterly plans, promotional calendars, offer positioning, and funnel strategy.</li>
+          <li><strong>Lead generation and email marketing:</strong> lead magnets, opt-in pages, welcome and nurture sequences, and <a href="/blog/category/meta-ads">Meta lead generation ads</a>.</li>
+          <li><strong>Launches and campaigns:</strong> sales pages, webinar funnels, launch emails, and performance reviews.</li>
+          <li><strong>Podcast and content marketing:</strong> production, show notes, and repurposing; for a brand new show, see <a href="/podcast">The Signal</a>.</li>
+          <li><strong>Marketing operations:</strong> email platforms, integrations, automations, and SOPs.</li>
+        </ul>
+        <p>You can work with me on an ongoing basis or for a single project. <a href="/support">See how 1:1 marketing support works</a>.</p>
+
+        <h2>Working together locally</h2>
+        <p>Most of the work happens online, the same as with any client: video calls, shared documents, and a project board you can check anytime. If you're in the Cedar Rapids or Iowa City area and you'd rather meet in person for a kickoff or a planning session, we can do that too.</p>
+
+        <h2>Who it's a good fit for</h2>
+        <p>Established service businesses, consultants, coaches, and experts in the Corridor who have an offer that sells and want someone to take ownership of their marketing, from the strategy to the execution. <a href="/about">Read more about me</a> or browse <a href="/blog">the blog</a> to see how I think about marketing.</p>
+
+        <div class="local-cta">
+          <h2>Tell me about your business</h2>
+          <p>Share a little about what you're working on, and I'll get back to you about whether we're a fit.</p>
+          <p><button type="button" class="btn" data-open-inquiry>Get in touch</button></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  </main>
+  <SiteFooter />
+  <InquiryDrawer />
+  <SiteScript />
+</body>
+</html>
