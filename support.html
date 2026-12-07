@@ -43,6 +43,8 @@
     .split h2 { font-size: clamp(2.2rem, 1.4rem + 2.8vw, 3.8rem); line-height: 1.02; margin: 0; }
     .who-body .lede { margin-top: 0; }
     .who-body p:not(.lede) { color: var(--muted); }
+    .who-label { margin: 30px 0 0; font-weight: 600; color: var(--ink) !important; }
+    .who-label + .who-list { margin-top: 14px; }
     .who-list { list-style: none; margin: 30px 0 0; padding: 0; border-top: 1px solid var(--rule); }
     .who-list li { padding: 16px 0; border-bottom: 1px solid var(--rule); font-family: var(--serif); font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem); line-height: 1.3;
       font-variation-settings: 'SOFT' 100, 'WONK' 1; }
@@ -105,6 +107,9 @@
     .together-side img { width: 100%; max-width: 360px; aspect-ratio: 1; object-fit: cover; display: block; }
     .steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
     .steps li { padding: clamp(26px, 3vw, 38px) 0; border-bottom: 1px solid var(--rule); }
+    .steps { counter-reset: step; }
+    .steps li { counter-increment: step; }
+    .steps h3::before { content: counter(step, decimal-leading-zero) "."; margin-right: 0.5em; color: var(--hi); }
     .steps h3 { margin: 0 0 10px; font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem); line-height: 1.15; }
     .steps p { margin: 0; color: var(--muted); max-width: 58ch; }
     .no-list { margin: clamp(36px, 5vw, 56px) 0 0; padding-left: 22px; border-left: 2px solid var(--hi); font-family: var(--serif); font-weight: 500; font-style: italic;
@@ -299,17 +304,21 @@
   <section class="sec sec-light" id="who" aria-labelledby="who-h">
     <div class="wrap who-center">
       <div>
-        <h2 id="who-h" class="serif-h">You've outgrown doing it all yourself.</h2>
+        <h2 id="who-h" class="serif-h">You shouldn't be the only person thinking about how to grow your business.</h2>
       </div>
       <div class="who-body">
-        <p class="lede">You have an offer that sells and an audience that trusts you. What you don't have is someone who can
-          look at the whole picture, decide what matters right now, and then make it happen.</p>
-        <p>Maybe you hired a strategist who handed you a great plan you never had time to carry out. Or you've got help, but
-          you're still the one deciding every next step. Either way, your marketing still runs through you.</p>
+        <p class="lede">You've built a business that works. You have an offer that sells, clients who trust you, and ideas for
+          where you want to go next.</p>
+        <p>But you're still the one coming up with marketing ideas, figuring out what to prioritize, coordinating the moving
+          pieces, and making sure everything actually gets done.</p>
+        <p>You don't need another strategy document or another set of hands waiting for direction. You need someone who
+          understands your business, brings ideas to the table, and works alongside you to move things forward.</p>
+        <p class="who-label">This is for you if:</p>
         <ul class="who-list">
-          <li>You're a coach, consultant, expert, or service provider with an established business</li>
-          <li>You want a marketing partner, not another person to manage</li>
-          <li>You care about doing things well and in a way that feels like you</li>
+          <li>You're an established coach, consultant, expert, or service provider ready for your next stage of growth.</li>
+          <li>You want to spend more time serving your clients and less time managing your marketing.</li>
+          <li>You value having someone to think through ideas, opportunities, and decisions with.</li>
+          <li>You want someone who takes ownership of both the strategy and the execution.</li>
         </ul>
       </div>
     </div>
@@ -319,49 +328,46 @@
   <section class="tint sec sec-light" id="ownership" aria-labelledby="own-h">
     <div class="wrap">
       <div class="own-head">
-        <h2 id="own-h" class="serif-h">The planning and the doing.</h2>
-        <p class="lede">Most clients come to me needing a little of everything. Here's where I spend my time, all inside the
-          tools you already use.</p>
+        <h2 id="own-h" class="serif-h">Marketing strategy and execution, in one place.</h2>
+        <p class="lede">Your marketing shouldn't operate as a collection of disconnected projects. I look at how everything works
+          together, from how people discover your business to how they become paying clients.</p>
+        <p class="lede">What we work on depends on your goals, your priorities, and where your business needs the most
+          attention.</p>
       </div>
       <ol class="areas">
         <li class="area">
           <h3 class="serif-h">Marketing planning and strategy</h3>
           <div>
-            <p>We look at your offers, your audience, and what's coming up on your calendar, then decide what to focus on and
-              what can wait. You always know what's happening this month and why.</p>
-            <p class="inc"><b>Includes</b> quarterly plans, launch and promo calendars, offer and funnel mapping</p>
+            <p>Together, we decide where to focus your marketing efforts, what opportunities are worth pursuing, and what can wait. You'll know what we're working toward and why.</p>
+            <p class="inc"><b>Think:</b> quarterly marketing plans, promotional calendars, offer positioning, and funnel strategy.</p>
           </div>
         </li>
         <li class="area">
           <h3 class="serif-h">Lead generation and email marketing</h3>
           <div>
-            <p>Growing your list and turning those subscribers into clients, with lead magnets people actually want and emails
-              that sound like you wrote them.</p>
-            <p class="inc"><b>Includes</b> lead magnets and opt-in pages, welcome and nurture sequences, Meta lead-gen ads</p>
+            <p>We build ways to consistently bring new people into your business, nurture those relationships, and turn subscribers into paying clients.</p>
+            <p class="inc"><b>Think:</b> lead magnets, opt-in pages, welcome and nurture sequences, and Meta lead generation ads.</p>
           </div>
         </li>
         <li class="area">
           <h3 class="serif-h">Launches and marketing campaigns</h3>
           <div>
-            <p>From the first plan to the last email. I map out the campaign, build the pages, write and schedule the emails,
-              and keep all the moving pieces on track.</p>
-            <p class="inc"><b>Includes</b> sales and landing pages, webinar funnels, launch and promo emails, deadline timers</p>
+            <p>I manage your campaigns from the initial idea through execution and review, so you're not the one coordinating every deadline, deliverable, and moving piece.</p>
+            <p class="inc"><b>Think:</b> sales pages, webinar funnels, launch emails, promotional campaigns, and performance reviews.</p>
           </div>
         </li>
         <li class="area">
           <h3 class="serif-h">Podcast and content marketing</h3>
           <div>
-            <p>Content that keeps showing up even when you're busy, and that's set up to bring people back to your offers.</p>
-            <p class="inc"><b>Includes</b> podcast production, show notes and episode promotion, repurposing one piece into many.
-              For a brand new show, see <a href="/podcast.html">The Signal</a>.</p>
+            <p>We make the most of your expertise and the content you're already creating, building a marketing presence that supports your offers without constantly requiring more of your time.</p>
+            <p class="inc"><b>Think:</b> podcast production, show notes, episode promotion, and content repurposing. For a brand new podcast, see <a href="/podcast.html">The Signal</a>.</p>
           </div>
         </li>
         <li class="area">
           <h3 class="serif-h">Marketing operations and technology</h3>
           <div>
-            <p>The systems behind your marketing. I connect your tools, clean up what's messy, and make sure leads land where
-              they should without you checking.</p>
-            <p class="inc"><b>Includes</b> Kit, Flodesk, and Mailchimp setup, Zapier automations, project management and SOPs</p>
+            <p>I make sure the systems supporting your marketing work together, identify gaps, and build processes that don't depend on you remembering every little thing.</p>
+            <p class="inc"><b>Think:</b> email marketing platforms, integrations, automations, project management, and SOPs.</p>
           </div>
         </li>
       </ol>
@@ -375,15 +381,13 @@
   </div>
 
   <!-- ===================== EXAMPLES OF MY WORK ===================== -->
-  <!-- Sources: stats = About page. Ads numbers = the client campaign on ads.html. Podcast rankings and agency
-       example = earlier copy on this page. TODO: real screenshots for the agency example (launch calendar or
-       client roadmap) and a real Ads Manager screenshot to replace the numbers panel. -->
+  <!-- Sources: stats = About page. -->
   <section class="sec sec-light" id="work" aria-labelledby="work-h">
     <div class="wrap">
       <div class="work-head">
-        <h2 id="work-h" class="serif-h">A few things I've handled for clients.</h2>
-        <p class="lede">Since 2020 I've worked behind the scenes for brand strategists, coaches, health professionals, and
-          agencies. Here are a few examples, and the numbers behind them.</p>
+        <h2 id="work-h" class="serif-h">Experience across the entire marketing ecosystem.</h2>
+        <p class="lede">Since 2020, I've worked alongside coaches, consultants, health professionals, brand strategists, and
+          agencies to build, manage, and grow their marketing.</p>
       </div>
       <ul class="stats">
         <li><b>6+</b><span>Years in business</span></li>
@@ -391,30 +395,6 @@
         <li><b>300+</b><span>Podcast episodes produced</span></li>
         <li><b>30+</b><span>Funnels and systems built</span></li>
       </ul>
-
-      <div class="cases">
-        <article class="case-card">
-          <p class="case-who">Solo practitioner</p>
-          <h3 class="serif-h">Growing an email list on a small budget</h3>
-          <p>They wanted a steady flow of new subscribers without spending a lot on ads. I built the lead magnet and opt-in
-            page, created the ads, set up the campaign, and reported on the results.</p>
-          <p class="outcome">About seven new subscribers a day at around $0.70 each, on $5 a day.</p>
-        </article>
-        <article class="case-card">
-          <p class="case-who">Business, marketing, and healthcare shows</p>
-          <h3 class="serif-h">Podcasts that go out every week</h3>
-          <p>Each show needed to keep publishing on schedule without the host managing every step. I handle the editing, show
-            notes, publishing, guest coordination, and the promotion around each episode.</p>
-          <p class="outcome">300+ episodes produced, with client shows ranked in the top 10% and top 2.5% of podcasts.</p>
-        </article>
-        <article class="case-card">
-          <p class="case-who">Marketing agency</p>
-          <h3 class="serif-h">A holiday promotion, weekly webinars, and a podcast series, all at once</h3>
-          <p>They needed several campaigns to run at the same time without competing with each other. I built one launch
-            calendar that tied everything together, plus client roadmaps so the whole team could see what was next.</p>
-          <p class="outcome">Every piece had a job, and nothing fell through the cracks.</p>
-        </article>
-      </div>
     </div>
   </section>
 
@@ -430,28 +410,23 @@
         <ol class="steps">
           <li>
             <h3 class="serif-h">I get to know your business</h3>
-            <p>Before I touch anything, I learn how your business works: your offers, your audience, what's worked before,
-              and where you want to go.</p>
+            <p>I take the time to understand your offers, your audience, what's worked before, how your business operates, and where you want to go.</p>
           </li>
           <li>
             <h3 class="serif-h">We decide what matters most</h3>
-            <p>We regularly connect to talk through goals, upcoming projects, and priorities. I help determine where our time
-              and resources will make the biggest difference.</p>
+            <p>We regularly connect to talk through goals, upcoming projects, and priorities. Together, we determine where our time and resources will make the biggest difference.</p>
           </li>
           <li>
             <h3 class="serif-h">I bring ideas to the table</h3>
-            <p>I'm paying attention to what's working, where there are gaps, and what opportunities we might be missing. I'll
-              bring recommendations and ideas to our conversations, too.</p>
+            <p>I'm paying attention to what's working, where there are gaps, and what opportunities we might be missing. You won't be the only one bringing ideas and recommendations to our conversations.</p>
           </li>
           <li>
             <h3 class="serif-h">I keep things moving</h3>
-            <p>I manage deadlines, coordinate the moving pieces, follow up with the people involved, and make sure projects
-              move forward between our conversations.</p>
+            <p>I manage deadlines, coordinate the moving pieces, follow up with the people involved, and make sure projects move forward between our conversations.</p>
           </li>
           <li>
             <h3 class="serif-h">And I do the work</h3>
-            <p>The pages, the emails, the campaigns, the funnels, and the tech behind them. I'm not just helping you decide
-              what to do. I'm helping you make it happen.</p>
+            <p>The pages, the emails, the campaigns, the funnels, and the tech behind them. I don't just recommend what needs to happen. I make it happen.</p>
           </li>
         </ol>
         <p class="no-list">You're still an active part of your marketing. You're just no longer the only person responsible for
