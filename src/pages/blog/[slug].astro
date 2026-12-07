@@ -231,7 +231,7 @@ const pinHref = d.pin && `https://www.pinterest.com/pin/create/button/?url=${enc
               <ul class="related-grid">
                 {more.map((p) => (
                   <li><a href={postUrl(p)}>
-                    <img src={p.data.image} width="1600" height="900" loading="lazy" alt="">
+                    <img src={p.data.image} width="1600" height="900" loading="lazy" alt={p.data.imageAlt}>
                     <span class="rc">{p.data.category}</span>
                     <h3>{p.data.title}</h3>
                   </a></li>
