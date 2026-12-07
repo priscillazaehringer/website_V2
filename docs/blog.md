@@ -12,7 +12,7 @@ The blog lives at `/blog`, separate from the podcast. Some posts are written fro
 | `src/pages/blog.astro` | The archive, newest first |
 | `src/components/BlogSidebar.astro` | The sidebar on every post |
 | `src/pages/blog/category/[category].astro` | One page per category; hidden from Google until it has 3 posts |
-| `integrations/remark-blog-slots.mjs` | Puts the key takeaways and episode player after the intro; `::workbook` on its own line places the workbook callout |
+| `integrations/remark-blog-slots.mjs` | Puts the key takeaways (`**bold**` allowed) and episode player after the intro; `::workbook` on its own line places the workbook callout |
 | `scripts/make-cover.mjs` | Makes a branded 1600x900 cover from a post's title: `node scripts/make-cover.mjs <slug>` |
 | `integrations/external-links.mjs` | Makes every outside link on the site open in a new tab |
 | `.claude/skills/write-blog-post/` | The Skill Claude follows to write a post |

@@ -10,10 +10,12 @@
  * Only touches Markdown files in src/content/blog/.
  */
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// Takeaways may bold a term with **double asterisks**, e.g. "**Hook:** the first line of an ad".
+const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 
 function takeawaysHtml(items) {
   if (!items?.length) return '';
-  return `<div class="takeaways"><h2>Key takeaways</h2><ul>${items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>`;
+  return `<div class="takeaways"><h2>Key takeaways</h2><ul>${items.map((t) => `<li>${inline(t)}</li>`).join('')}</ul></div>`;
 }
 
 function playerHtml(fm) {

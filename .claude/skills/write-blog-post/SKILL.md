@@ -21,8 +21,11 @@ she wants to target. Then write with what you have and list the gaps at the end.
 - **Primary phrase:** what a small business owner would type into Google or ask an AI to find this
   post's main idea, ideally close to her services (fractional CMO, marketing strategy and support,
   Meta ads, funnels, podcast launch). Prefer a specific, lower-competition phrase over a broad one.
-  If a keyword tool is connected (Semrush, Ahrefs), check volume and difficulty; otherwise say the
-  choice is a judgment call.
+  If a keyword tool is connected (Semrush, Ahrefs, Ubersuggest) or a Keysearch API key is saved, check
+  volume and difficulty; otherwise say the choice is a judgment call.
+- **Wording people search:** search the phrase and its variants and note the words that rank and the
+  questions people ask (e.g. people type "Facebook ads" more than "Meta ads"; "ad rejected"; the
+  policy's name). Work those words into headings, the intro, the copy and the FAQ, naturally.
 - **Related questions ("fan-out"):** 4 to 8 variations and follow-up questions people ask around it.
   These become H2s and FAQ entries.
 - **Search intent:** search the primary phrase and look at what ranks (how-to, list, comparison,
@@ -32,10 +35,16 @@ she wants to target. Then write with what you have and list the gaps at the end.
 
 This is an original article. From an episode, it's built from what she said, not a cleaned-up transcript.
 
+- **Expand, don't transcribe:** take the main ideas ("the meat and potatoes") and her best lines, then
+  expand each one: explain why it's true, add a worked example, and back it up with outside research
+  (official platform docs, studies, reputable articles), linked inline. Each section should add
+  something the episode didn't say out loud. Length is fine when every section earns its place;
+  useful additions are rewrite examples, a short checklist, related rules, common mistakes.
 - **Voice:** Priscilla's: first person, plain, warm, direct. Keep her memorable lines word for word and
   her real examples. Never add claims, stories or numbers she didn't give you.
-- **Intro:** open with a hook that names the reader's problem and says the post solves it; put the
-  primary phrase in the first two or three sentences; one line on why she knows this.
+- **Intro:** open with a hook, then say plainly what the post is about and who it's for (put the
+  primary phrase here) before any thesis or "short version"; a first-time reader should never meet
+  the main idea before knowing the topic. Then one line on why she knows this.
 - **Sections:** H2s phrased the way people search; H3s where a section has parts. Mix questions and
   statements: make a heading a question only when the section answers a real search (use the
   fan-out questions, about half the H2s at most); examples, stories and the wrap-up get plain
@@ -43,6 +52,12 @@ This is an original article. From an episode, it's built from what she said, not
   opening is what readers skim and what AI tools quote.
 - **Paragraphs:** two or three sentences, one idea each. Bold a few key phrases. No em dashes, no
   walls of bullets.
+- **Sounds human, not AI:** avoid stock phrases like "written that way on purpose", "here's the
+  thing", "the truth is", "let's dive in", "game-changer", "unlock", "navigate", "landscape",
+  "in today's world", "it's worth noting", "that's where X comes in", and stacks of "not X, it's Y"
+  lines (keep her own signature contrasts). Avoid lists of three adjectives and tidy one-line
+  paragraphs that only restate. Read it aloud: if Priscilla wouldn't say it, rewrite it.
+- **Emojis:** only where she asks for them (e.g. ✍️ before quoted ad lines, a face on a playful aside).
 - **Examples:** concrete and real (her campaigns, her clients' situations without names).
 - **Stats:** only numbers she gave or that you verified, each linked to the original source,
   preferably from the last 12 months. Common claims without a solid source get soft wording
@@ -71,7 +86,10 @@ This is an original article. From an episode, it's built from what she said, not
   and Nutrition Practices"); can be longer and more natural than `seoTitle`.
 - Slug (file name): keywords only, 3 to 5 words, lowercase with hyphens, no filler words
   ("how", "to", "in", "and", "for"). E.g. `meta-ads-health-nutrition`. Never change it once published.
-- `takeaways`: 3 to 5 full sentences that each make sense quoted on their own.
+- `takeaways`: 4 to 6 entries written like a glossary for a first-time reader: start each with the
+  bolded term (`**Hook:** ...`), define it in plain words, then say what it means for the reader.
+  Define any jargon the post uses (hook, lead magnet, cold ad, the platform policy's name). Each
+  entry makes sense quoted on its own. `**bold**` renders in takeaways only.
 - `faq`: 3 or 4 real questions from the fan-out list, answered in 1 to 3 sentences.
 - `links`: sources cited, the host's site for guest shows, tools mentioned.
 - `date`: publish day. When revising a published post with real new information, set `updated`.
