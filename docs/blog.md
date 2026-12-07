@@ -20,7 +20,8 @@ The blog lives at `/blog`, separate from the podcast. Some posts are written fro
 ## Categories and covers
 
 Every post has one category (set in `src/config.ts`: Meta ads, Funnels & email, Marketing strategy,
-Podcasting) and a cover image. Send your own cover (1600x900, 16:9) or Claude generates a branded one.
+Podcasting) and a cover photo (no text; Claude crops it to 1600x900). If you don't have one, Claude
+suggests stock search terms. A branded text cover can be generated as a fallback.
 
 ## Publishing a post
 

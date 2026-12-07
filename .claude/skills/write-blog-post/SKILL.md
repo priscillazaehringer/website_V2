@@ -70,12 +70,13 @@ This is an original article. From an episode, it's built from what she said, not
 - `date`: publish day. When revising a published post with real new information, set `updated`.
 - `category`: one of `BLOG_CATEGORIES` in `src/config.ts` (Meta ads, Funnels & email, Marketing
   strategy, Podcasting). Don't invent new ones; suggest one to Priscilla if nothing fits.
-- **Cover image (required):** `image` (1600x900 `.webp` in `public/assets/img/blog/<slug>.webp`) and
-  `imageAlt`. Use her cover if she sends one (convert and resize with sharp). Otherwise generate the
-  branded cover with `node scripts/make-cover.mjs <slug>` (set `coverTitle` if the headline is long).
-  Give it a photo with `coverPhoto` (and `coverPhotoPosition`): prefer Priscilla's own photos in
-  `public/assets/img/` (the cutouts like `hero-cutout.webp` blend into the background best) over
-  stock. Look at the result before using it. Images inside the article are welcome where they help.
+- **Cover image (required):** a real photo with no text on it (Priscilla's preference), saved as
+  `public/assets/img/blog/<slug>.webp` at 1600x900: crop to 16:9 keeping the subject in frame, resize,
+  and compress with sharp (quality ~82), then look at it. If she hasn't sent one, suggest 3 or 4
+  stock search phrases that fit the post (no scales, before/after or diagnosis imagery for health
+  topics) and ask her to pick one; remind her to use photos licensed for commercial use. Write
+  `imageAlt` describing the photo. Only as a fallback, `node scripts/make-cover.mjs <slug>` makes a
+  branded text cover.
 - `workbook`: the free podcast workbook callout appears on Podcasting posts automatically. Set
   `workbook: show` on any other post where a podcast comes up naturally; `hide` to turn it off.
 - **From a Field Notes episode:** `number`, `embed`, `listen`; `timestamps` and `transcript` if given.

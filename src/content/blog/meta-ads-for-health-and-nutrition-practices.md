@@ -5,10 +5,7 @@ description: "How to write Meta ads for health and nutrition practices that stop
 date: 2026-12-07
 category: "Meta ads"
 image: /assets/img/blog/meta-ads-for-health-and-nutrition-practices.webp
-imageAlt: "Priscilla Zaehringer writing in a notebook, next to the title How to write Meta ads for health and nutrition practices"
-coverTitle: "How to write Meta ads for health and nutrition practices"
-coverPhoto: /assets/img/hero-cutout.webp
-coverPhotoPosition: "50% 30%"
+imageAlt: "A woman smiling at her phone at a cafe table"
 embed: "https://embed.acast.com/65d4445a7e29af00164868b8/6aaefcf30a12e91774b2a8a4?episode-order=desc"
 embedHeight: 190
 source:
