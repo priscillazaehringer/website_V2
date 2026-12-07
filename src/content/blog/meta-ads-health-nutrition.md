@@ -191,6 +191,8 @@ Meta updates these pages, so check the current wording before you launch. If an 
 
 Every client in the done-for-you service starts with a real onboarding conversation, about half an hour, on how her services work, how she thinks, who she wants to reach, and what those people say to her. We gather testimonials. I read her blog posts, podcast guest spots, articles, LinkedIn, and Instagram.
 
+<img src="/assets/img/blog/meta-ads-health-nutrition-call.webp" width="1600" height="900" loading="lazy" alt="A smiling woman on a phone call at her desk with a laptop and an open notebook">
+
 I'm not looking for topics. I'm looking for the way she says things: the words she reaches for and her isms. Then we build the lead magnet, then the emails. **The ad is the last thing we write.**
 
 By then, I know the question she gets asked over and over and how she answers it. The line is usually already sitting in everything I've gathered, and I just have to dig for it. The hook is the last 5% of the process. Skip the other 95%, and no amount of rewriting the headline will save it.
