@@ -17,7 +17,7 @@
   <link rel="preload" href="/assets/fonts/golden-batch.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/signal.css">
-  <style>
+  <style is:inline>
     /* ================= Marketing support: personal, strategic, asymmetrical ================= */
     .serif-h { font-family: var(--serif); font-weight: 600; letter-spacing: -0.02em; font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144; }
     .eyebrow { margin: 0 0 18px; font: 600 0.8rem/1.3 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--hi, var(--mulberry)); }
@@ -675,7 +675,7 @@
     </div>
   </aside>
 
-  <script>
+  <script is:inline>
     const hdr = document.getElementById('hdr');
     const onScroll = () => hdr.classList.toggle('stuck', window.scrollY > 60);
     onScroll(); addEventListener('scroll', onScroll, { passive: true });
@@ -805,7 +805,7 @@
       });
     }
   </script>
-<script>
+<script is:inline>
     // Background video: pause/play control (WCAG 2.2.2) and respect reduced motion.
     document.querySelectorAll('.has-video').forEach(sec => {
       const v = sec.querySelector('.bg-video'), b = sec.querySelector('.video-toggle');
@@ -819,7 +819,7 @@
       b.addEventListener('click', () => { if (v.paused) { v.play(); set(false); } else { v.pause(); set(true); } });
     });
   </script>
-  <script type="application/ld+json">
+  <script is:inline type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Service",
@@ -835,7 +835,7 @@
   "url": "https://priscillazaehringer.com/support"
 }
   </script>
-  <script type="application/ld+json">
+  <script is:inline type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -891,7 +891,7 @@
   ]
 }
   </script>
-  <script>
+  <script is:inline>
     // Respect reduced motion: show the still frame instead of playing the desk video.
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.photo-band video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
     else document.querySelectorAll('.photo-band video').forEach(v => {

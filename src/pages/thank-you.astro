@@ -6,10 +6,9 @@
   <meta name="theme-color" content="#254B3D">
   <meta name="color-scheme" content="light">
   <!-- noindex while staging. Remove this tag at launch. -->
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <title>Privacy policy · Priscilla Zaehringer</title>
-  <meta name="description" content="How Priscilla Zaehringer collects, uses, and protects your information.">
-  <link rel="canonical" href="https://priscillazaehringer.com/privacy">
+  <meta name="robots" content="noindex, nofollow">
+  <title>It's on its way · Priscilla Zaehringer</title>
+  <meta name="description" content="Thanks for signing up.">
   <link rel="preload" href="/assets/fonts/golden-batch.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/signal.css">
@@ -17,11 +16,16 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <style>
+  <style is:inline>
     .page-hero.forest { background: var(--forest); }
     .page-hero.mulberry { background: var(--mulberry); }
     .band-close.mulberry { background: var(--mulberry); }
     .band-close.forest { background: var(--forest); }
+    .ty-note { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start; max-width: 760px; }
+    .ty-note img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: 0 0 999px 999px; }
+    .ty-note h2 { font-size: clamp(1.8rem, 1.4rem + 1.4vw, 2.6rem); margin-bottom: 16px; }
+    .ty-note p { color: var(--muted); }
+    @media (max-width: 600px) { .ty-note { grid-template-columns: 1fr; } .ty-note img { max-width: 160px; } }
   </style>
   <link rel="stylesheet" href="/assets/css/chrome.css">
 </head>
@@ -72,74 +76,39 @@
 
   <section class="page-hero forest dk" id="top" aria-labelledby="hero-h">
     <div class="wrap">
-      <p class="small">Effective date: August 9, 2026</p>
-      <h1 id="hero-h">Privacy policy</h1>
-      <p class="lede" style="max-width: 60ch;">This Privacy Policy explains how Corridor Virtual Assistant LLC, doing business as Priscilla Zaehringer (&ldquo;I,&rdquo; &ldquo;me,&rdquo; or &ldquo;my&rdquo;), collects, uses, and protects your information when you visit priscillazaehringer.com (the &ldquo;Site&rdquo;) or contact me through it. I&rsquo;m a marketing and operations partner based in Iowa, United States, and I try to keep this straightforward.</p>
+      <h1 id="hero-h">It's on its way.</h1>
+      <p class="lede">Check your inbox in a few minutes. If it isn't there, look in your promotions tab or spam folder. That's
+        almost always where it is.</p>
+      <p style="max-width: 52ch; color: var(--muted);">One small thing worth doing: add
+        <a href="mailto:priscilla@priscillazaehringer.com">priscilla@priscillazaehringer.com</a> to your contacts so what I send
+        you next lands in your inbox.</p>
     </div>
   </section>
 
-  <section class="sec bg-paper">
+  <section class="sec bg-paper" aria-labelledby="hi-h">
     <div class="wrap">
-      <article class="prose">
+      <div class="ty-note">
+        <img src="/assets/img/about-headshot-600.webp" width="600" height="900" loading="lazy" decoding="async" alt="Priscilla Zaehringer">
+        <div>
+          <h2 id="hi-h">Hi, I'm Priscilla.</h2>
+          <p>I'm a marketing and operations partner. I help small business owners figure out what they want to do with
+            their marketing and then actually get it done.</p>
+          <p>Most people find me because they're doing too much themselves. If that sounds familiar, you're in the right place.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        
-        <p>If you have questions, email me at <a href="mailto:priscilla@priscillazaehringer.com">priscilla@priscillazaehringer.com</a>.</p>
-
-        <h2>Information I collect</h2>
-        <p><strong>Information you give me.</strong> When you fill out a form on the Site, whether an inquiry form or an email signup, I collect what you choose to share. Depending on the form, that can include your name, email address, website, and details about your business, your goals, your budget, and how you found me.</p>
-        <p><strong>Information collected automatically.</strong> The Site does not use analytics software or advertising and tracking pixels, and it does not set tracking cookies of its own. My hosting provider (Vercel) automatically logs basic technical data such as your IP address, browser type, and the pages you visit, to keep the Site secure and running. If I add analytics or a Meta (Facebook) advertising pixel in the future, I will update this policy first.</p>
-
-        <h2>How I use your information</h2>
-        <p>I use your information to:</p>
-        <ul>
-          <li>respond to your inquiry and communicate with you about working together;</li>
-          <li>deliver any resource, guide, or email sequence you sign up for;</li>
-          <li>send occasional emails if you have opted in (you can unsubscribe anytime);</li>
-          <li>operate, maintain, and improve the Site.</li>
-        </ul>
-        <p>I do <strong>not</strong> sell your personal information.</p>
-
-        <h2>How your information is shared</h2>
-        <p>I share information only with the service providers that help me run my business, and only as needed:</p>
-        <ul>
-          <li><strong>Formspree</strong>, which processes and delivers form submissions (<a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener">privacy policy</a>).</li>
-          <li><strong>Kit</strong> (formerly ConvertKit), which manages email signups and email marketing (<a href="https://kit.com/privacy" target="_blank" rel="noopener">privacy policy</a>).</li>
-          <li><strong>Vercel</strong>, which hosts the Site (<a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener">privacy policy</a>).</li>
-        </ul>
-        <p>I may also disclose information if required by law, or to protect my rights, safety, or property.</p>
-
-        <h2>Email marketing</h2>
-        <p>If you opt in, I may send you emails with updates, resources, or news about my services. Every email includes an unsubscribe link, and you can opt out at any time, in line with the CAN-SPAM Act.</p>
-
-        <h2>Cookies</h2>
-        <p>The Site does not set its own tracking cookies. Third-party services listed above (for example, an embedded Kit form) may set functional cookies needed to operate. You can control or block cookies through your browser settings.</p>
-
-        <h2>How long I keep your information</h2>
-        <p>I keep your information for as long as needed to respond to you, provide the services you have requested, and meet legal or record-keeping obligations. You can ask me to delete your information at any time (see below).</p>
-
-        <h2>Your choices and rights</h2>
-        <p>You can:</p>
-        <ul>
-          <li><strong>unsubscribe</strong> from emails using the link in any email;</li>
-          <li><strong>ask me</strong> to access, correct, or delete the personal information I hold about you, by emailing <a href="mailto:priscilla@priscillazaehringer.com">priscilla@priscillazaehringer.com</a>.</li>
-        </ul>
-        <p>Depending on where you live, you may have additional rights. If you are in the European Economic Area or the UK, you have rights under the GDPR, including access, correction, deletion, restriction, portability, and objection. If you are a California resident, you have rights under the CCPA and CPRA, including to know, delete, and opt out of the &ldquo;sale&rdquo; of personal information, which I do not do. To exercise any of these, just email me.</p>
-
-        <h2>Data security</h2>
-        <p>I use reasonable measures, and rely on reputable providers, to protect your information. That said, no method of transmission over the internet is completely secure, and I cannot guarantee absolute security.</p>
-
-        <h2>Children&rsquo;s privacy</h2>
-        <p>The Site is meant for business owners and is not directed to children under 16, and I do not knowingly collect information from them.</p>
-
-        <h2>Links to other sites</h2>
-        <p>The Site may link to other websites, for example my Instagram or a podcast platform. I am not responsible for the privacy practices of those sites, and I encourage you to read their policies.</p>
-
-        <h2>Changes to this policy</h2>
-        <p>I may update this policy from time to time. When I do, I will change the &ldquo;Effective date&rdquo; above. Significant changes may be communicated by email or a notice on the Site.</p>
-
-        <h2>Contact</h2>
-        <p>Questions about this policy or your information? Email me at <a href="mailto:priscilla@priscillazaehringer.com">priscilla@priscillazaehringer.com</a>.</p>
-      </article>
+  <section class="tint sec bg-paper" aria-labelledby="more-h">
+    <div class="wrap split">
+      <h2 id="more-h">While you're here</h2>
+      <ul class="rows">
+        <li><a class="row-link" href="/"><h3>Home</h3><p>The short version of what I do and who it's for.</p></a></li>
+        <li><a class="row-link" href="/support.html"><h3>1:1 marketing support</h3><p>Ongoing help with your marketing, or one project to start.</p></a></li>
+        <li><a class="row-link" href="/podcast.html"><h3>Podcast launch</h3><p>The Signal: your podcast planned, branded, set up, and published.</p></a></li>
+        <li><a class="row-link" href="/about.html"><h3>About</h3><p>Who I am and how I work.</p></a></li>
+        <li><a class="row-link" href="/field-notes.html"><h3>Marketing Field Notes</h3><p>My podcast, launching in 2027.</p></a></li>
+      </ul>
     </div>
   </section>
 
@@ -151,7 +120,7 @@
       <div class="foot-grid">
         <div class="foot-brand">
           <a href="/" class="foot-script">Priscilla Zaehringer</a>
-          <p class="foot-bio">I'm a marketing and operations partner from Iowa. I help small business owners figure out
+          <p class="foot-bio">I'm a marketing and operations partner. I help small business owners figure out
             what they want to do with their marketing and then actually get it done.</p>
           <button type="button" class="link foot-talk" data-open-inquiry>Get in touch</button>
         </div>
@@ -241,7 +210,7 @@
     </div>
   </aside>
 
-  <script>
+  <script is:inline>
     // Header turns solid after leaving the hero top
     const hdr = document.getElementById('hdr');
     const onScroll = () => hdr.classList.toggle('stuck', window.scrollY > 60);

@@ -21,7 +21,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <style>
+  <style is:inline>
     /* ================= About (on the shared Signal system) ================= */
     /* hero: text + candid photo */
     .hero { padding-block: clamp(72px, 9vw, 130px); }
@@ -355,7 +355,7 @@
     </div>
   </aside>
 
-  <script>
+  <script is:inline>
     // Header solid on scroll
     const hdr = document.getElementById('hdr');
     const onScroll = () => hdr.classList.toggle('stuck', window.scrollY > 60);
@@ -498,7 +498,7 @@
     window.fp = fp;
   </script>
 
-  <script type="application/ld+json">
+  <script is:inline type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [

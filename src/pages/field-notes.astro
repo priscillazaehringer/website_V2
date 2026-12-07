@@ -7,8 +7,8 @@
   <meta name="color-scheme" content="light">
   <!-- noindex while staging. Remove this tag at launch. -->
   <meta name="robots" content="noindex, nofollow">
-  <title>Show notes · Marketing Field Notes · Priscilla Zaehringer</title>
-  <meta name="description" content="Every episode of Marketing Field Notes, with notes and links. The show launches in 2027.">
+  <title>Marketing Field Notes · A podcast by Priscilla Zaehringer</title>
+  <meta name="description" content="Marketing Field Notes is a short podcast on what's actually happening in marketing, from someone doing the work. Hosted by Priscilla Zaehringer. Launching in 2027.">
   <link rel="preload" href="/assets/fonts/golden-batch.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/signal.css">
@@ -16,11 +16,27 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <style>
-    .page-hero.forest { background: var(--forest); }
-    .page-hero.mulberry { background: var(--mulberry); }
-    .band-close.mulberry { background: var(--mulberry); }
-    .band-close.forest { background: var(--forest); }
+  <style is:inline>
+    .fn-hero { background: var(--mulberry); }
+    .fn-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 7vw, 112px); align-items: center; }
+    .fn-cover { margin: 0; justify-self: end; width: 100%; max-width: 440px; }
+    .fn-cover img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+    .fn-hero .notify input { border-color: transparent; }
+    .fn-hero .notify-note { color: #EEEBE6; }
+    .fn-hero .platforms { margin: 22px 0 0; font-size: 0.95rem; color: #EEEBE6; }
+    @media (max-width: 860px) { .fn-grid { grid-template-columns: 1fr; } .fn-cover { justify-self: start; max-width: 320px; order: -1; } }
+    .host { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 8vw, 120px); align-items: center; }
+    .host .arch-portrait { max-width: 440px; }
+    .host h2 { margin-bottom: 24px; }
+    .host p { color: var(--muted); }
+    @media (max-width: 860px) { .host { grid-template-columns: 1fr; } .host .arch-portrait { max-width: 320px; } }
+    .fn-close { background: var(--forest); }
+    .gain-h { max-width: 18ch; margin-bottom: clamp(32px, 4vw, 56px); }
+    .gains { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3.5vw, 48px) clamp(28px, 4vw, 64px); }
+    .gains h3 { font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); margin: 0 0 8px; }
+    .gains p { margin: 0; color: var(--muted); }
+    @media (max-width: 900px) { .gains { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .gains { grid-template-columns: 1fr; } }
   </style>
   <link rel="stylesheet" href="/assets/css/chrome.css">
 </head>
@@ -69,38 +85,110 @@
   <main id="main" tabindex="-1">
 
 
-  <section class="page-hero forest dk" id="top" aria-labelledby="hero-h">
-    <div class="wrap">
-      <p class="small">Marketing Field Notes</p>
-      <h1 id="hero-h">Show notes</h1>
-      <p class="lede">Every episode will live here, with notes and links. The show launches in 2027.</p>
+  <!-- ===================== HERO ===================== -->
+  <section class="page-hero fn-hero dk" id="top" aria-labelledby="hero-h">
+    <div class="wrap fn-grid">
+      <div>
+        <p class="small">A podcast launching in 2027</p>
+        <h1 id="hero-h">Marketing Field Notes</h1>
+        <p class="lede">What's actually happening in marketing, from someone doing the work.</p>
+        <form class="notify" id="notify" action="https://app.kit.com/forms/9800626/subscriptions" method="post" target="_blank">
+          <input type="email" name="email_address" placeholder="Your email" required aria-label="Email address">
+          <button type="submit" class="btn btn-paper">Get notified</button>
+        </form>
+        <p class="notify-note">One email when episode one is live. Unsubscribe anytime.</p>
+        <p class="platforms">Apple Podcasts, Spotify and YouTube links are coming at launch.</p>
+      </div>
+      <figure class="fn-cover">
+        <img src="/assets/img/marketing-field-notes-700.webp"
+             srcset="/assets/img/marketing-field-notes-700.webp 700w, /assets/img/marketing-field-notes.webp 1000w"
+             sizes="(max-width: 860px) 320px, 440px" width="700" height="700" fetchpriority="high" decoding="async"
+             alt="Marketing Field Notes, a podcast by Priscilla Zaehringer">
+      </figure>
     </div>
   </section>
 
-  <!-- EPISODE ARCHIVE: when the show launches, replace this section with the episode list (newest first). -->
-  <section class="sec bg-paper" aria-labelledby="until-h">
+  <!-- ===================== WHAT IT IS ===================== -->
+  <section class="sec bg-paper" id="about" aria-labelledby="what-h">
     <div class="wrap split">
-      <h2 id="until-h">Until then</h2>
-      <ul class="rows">
-        <li><a class="row-link" href="/field-notes.html"><h3>What the show is about</h3><p>Short episodes on what's working in marketing right now.</p></a></li>
-        <li><a class="row-link" href="/podcast.html"><h3>Want to launch your own podcast?</h3><p>See what's included in The Signal.</p></a></li>
-        <li><a class="row-link" href="/support.html"><h3>Need help with your marketing now?</h3><p>See how 1:1 marketing support works.</p></a></li>
+      <h2 id="what-h">What the show is</h2>
+      <div class="body">
+        <p class="lede">Everyone has an opinion about what you should be doing with your marketing, what's stopped working,
+          and what you're missing. Marketing Field Notes helps you sort through it: what's actually happening, what matters for
+          your business, and what you don't need to lose sleep over.</p>
+        <p>I work inside a lot of businesses at once, in their ad accounts, funnels, launches, and emails. That gives me a view
+          you can't get from inside your own. Each episode is something I noticed in that work, what I think it means, and what
+          you might want to consider.</p>
+        <p>Most marketing podcasts help you do more marketing. This one is about making better marketing decisions. Episodes
+          are 10 to 15 minutes, made for business owners who handle most of their marketing themselves.</p>
+        <p class="pull">Less second-guessing. More perspective. A little less alone in figuring it all out.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WHAT YOU GET ===================== -->
+  <section class="tint sec bg-paper" aria-labelledby="gain-h">
+    <div class="wrap">
+      <h2 id="gain-h" class="gain-h">What you'll take from it</h2>
+      <ul class="gains">
+        <li><h3>A filter for the noise</h3><p>Instead of being pulled in every direction by conflicting advice.</p></li>
+        <li><h3>Confidence in your priorities</h3><p>Instead of wondering whether you're doing enough.</p></li>
+        <li><h3>Informed, without following everything</h3><p>Instead of feeling behind on every new trend.</p></li>
+        <li><h3>A better read on what's working</h3><p>Instead of guessing whether something is paying off.</p></li>
+        <li><h3>A more critical ear</h3><p>Instead of taking marketing advice at face value.</p></li>
+        <li><h3>Company</h3><p>Other businesses are working through the same things you are.</p></li>
       </ul>
     </div>
   </section>
 
-  <section class="band-close mulberry" aria-labelledby="close-h">
+  <!-- ===================== TOPICS ===================== -->
+  <section class="sec bg-paper" aria-labelledby="topics-h">
+    <div class="wrap split">
+      <h2 id="topics-h">What we'll get into</h2>
+      <ul class="rows">
+        <li><h3>What's working in ads this month</h3><p>Real tests, real numbers, and the changes I'd make before you spend another dollar.</p></li>
+        <li><h3>Funnels and launches, unfiltered</h3><p>What held up under pressure, what quietly broke, and why.</p></li>
+        <li><h3>Content and podcasting that compounds</h3><p>Turning one idea into months of visibility without burning out.</p></li>
+        <li><h3>Systems behind the scenes</h3><p>The tools, automations, and small decisions that keep it all moving.</p></li>
+        <li><h3>What I'm changing my mind about</h3><p>The advice I used to give that I don't anymore, and what replaced it.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== HOST ===================== -->
+  <section class="tint sec bg-paper" aria-labelledby="host-h">
+    <div class="wrap host">
+      <figure class="arch-portrait">
+        <img src="/assets/img/about.webp" width="510" height="637" loading="lazy" decoding="async" alt="Priscilla Zaehringer">
+      </figure>
+      <div>
+        <h2 id="host-h">Hi, I'm Priscilla.</h2>
+        <p class="lede" style="color: var(--ink);">I'm a marketing and operations partner. I plan marketing and build it, so
+          these episodes come from whatever I worked on that week.</p>
+        <p>I keep a running notebook during client work: what I noticed, where I saw it, and what I want to understand better.
+          That notebook is where episodes come from. Client details stay private. The lessons don't have to.</p>
+        <p>It's the same judgment clients hire me for. Knowing how to build a funnel is useful. Knowing when one is worth
+          building is the part that matters.</p>
+        <a href="/about.html" class="link">More about me</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CLOSING ===================== -->
+  <section class="band-close fn-close" aria-labelledby="close-h">
     <div class="wrap">
       <div class="close-plain">
         <h2 id="close-h">Be there for episode one.</h2>
         <p>Leave your email and I'll send one note when the first episode is live.</p>
-        <form class="notify" id="notify-shownotes" action="https://app.kit.com/forms/9800626/subscriptions" method="post" target="_blank">
+        <form class="notify" action="https://app.kit.com/forms/9800626/subscriptions" method="post" target="_blank">
           <input type="email" name="email_address" placeholder="Your email" required aria-label="Email address">
           <button type="submit" class="btn btn-paper">Get notified</button>
         </form>
       </div>
     </div>
   </section>
+
+  <!-- When episodes go live, add a "Latest episodes" section above the closing (see field-notes/README.md). -->
 
   </main>
 
@@ -200,7 +288,7 @@
     </div>
   </aside>
 
-  <script>
+  <script is:inline>
     // Header turns solid after leaving the hero top
     const hdr = document.getElementById('hdr');
     const onScroll = () => hdr.classList.toggle('stuck', window.scrollY > 60);

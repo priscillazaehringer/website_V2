@@ -7,8 +7,8 @@
   <meta name="color-scheme" content="light">
   <!-- noindex while staging. Remove this tag at launch. -->
   <meta name="robots" content="noindex, nofollow">
-  <title>Marketing Field Notes · A podcast by Priscilla Zaehringer</title>
-  <meta name="description" content="Marketing Field Notes is a short podcast on what's actually happening in marketing, from someone doing the work. Hosted by Priscilla Zaehringer. Launching in 2027.">
+  <title>Episode title · Marketing Field Notes · Priscilla Zaehringer</title>
+  <meta name="description" content="EXAMPLE: one or two sentences on what this episode covers and who it's for.">
   <link rel="preload" href="/assets/fonts/golden-batch.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/signal.css">
@@ -16,27 +16,54 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <style>
-    .fn-hero { background: var(--mulberry); }
-    .fn-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 7vw, 112px); align-items: center; }
-    .fn-cover { margin: 0; justify-self: end; width: 100%; max-width: 440px; }
-    .fn-cover img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-    .fn-hero .notify input { border-color: transparent; }
-    .fn-hero .notify-note { color: #EEEBE6; }
-    .fn-hero .platforms { margin: 22px 0 0; font-size: 0.95rem; color: #EEEBE6; }
-    @media (max-width: 860px) { .fn-grid { grid-template-columns: 1fr; } .fn-cover { justify-self: start; max-width: 320px; order: -1; } }
-    .host { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 8vw, 120px); align-items: center; }
-    .host .arch-portrait { max-width: 440px; }
-    .host h2 { margin-bottom: 24px; }
-    .host p { color: var(--muted); }
-    @media (max-width: 860px) { .host { grid-template-columns: 1fr; } .host .arch-portrait { max-width: 320px; } }
-    .fn-close { background: var(--forest); }
-    .gain-h { max-width: 18ch; margin-bottom: clamp(32px, 4vw, 56px); }
-    .gains { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3.5vw, 48px) clamp(28px, 4vw, 64px); }
-    .gains h3 { font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); margin: 0 0 8px; }
-    .gains p { margin: 0; color: var(--muted); }
-    @media (max-width: 900px) { .gains { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 560px) { .gains { grid-template-columns: 1fr; } }
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Episode title · Marketing Field Notes">
+  <meta property="og:description" content="Short, honest notes on what's actually happening in marketing, from someone doing the work.">
+  <meta property="og:url" content="https://priscillazaehringer.com/field-notes/episode-template">
+  <link rel="canonical" href="https://priscillazaehringer.com/field-notes/EPISODE_SLUG">
+  <style is:inline>
+    .page-hero.forest { background: var(--forest); }
+    .post-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3.4fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+    @media (max-width: 960px) { .post-grid { grid-template-columns: 1fr; } }
+    .post-figure { margin: 0 0 28px; }
+    .post-figure img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 25%; }
+    .player-embed iframe { width: 100%; border: 0; }
+    .player-ph { display: grid; place-items: center; min-height: 152px; border: 1px dashed var(--rule); text-align: center; color: var(--muted); }
+    .player-ph .k { display: block; font-family: var(--serif); font-size: 1.3rem; color: var(--ink); }
+    .platforms { margin: 14px 0 0; font-size: 0.95rem; }
+    .platforms .sep { margin: 0 10px; color: var(--rule); }
+    .post-body { margin-top: clamp(36px, 5vw, 56px); }
+    .post-body > p, .post-body li { color: #4A433B; }
+    .post-body h2 { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.2rem); margin: 1.8em 0 0.6em; }
+    .post-body h3 { margin: 1.4em 0 0.5em; color: var(--mulberry); }
+    .lead-in { font-weight: 600; color: var(--ink); }
+    .takeaways { padding: 24px 28px 12px; background: #ECF0EB; margin-bottom: 36px; }
+    .takeaways h2 { margin-top: 0 !important; font-size: 1.5rem !important; }
+    .takeaways ul, .ep-links { padding-left: 1.2em; }
+    .timestamps { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
+    .timestamps li { display: grid; grid-template-columns: 70px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+    .timestamps .ts { font-variant-numeric: tabular-nums; color: var(--mulberry); font-weight: 600; }
+    .post-body .faq .qa { padding: 16px 0; border-bottom: 1px solid var(--rule); }
+    .post-body .faq .q { margin: 0 0 6px; font-family: var(--serif); font-size: 1.2rem; color: var(--ink); }
+    .post-body .faq .a { margin: 0; color: var(--muted); }
+    .pin-fig { margin: 40px 0; max-width: 340px; }
+    .pin-img { position: relative; }
+    .pin-ph { display: grid; place-items: center; aspect-ratio: 2 / 3; border: 1px dashed var(--rule); text-align: center; color: var(--muted); padding: 20px; }
+    .pin-ph .k { display: block; font-family: var(--serif); font-size: 1.2rem; color: var(--ink); }
+    .pin-save { position: absolute; top: 12px; right: 12px; padding: 8px 14px; background: var(--mulberry); color: #FFFFFF; text-decoration: none; font-size: 0.85rem; font-weight: 600; }
+    .pin-fig figcaption { margin-top: 10px; font-size: 0.92rem; color: var(--muted); }
+    .transcript { margin: 32px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .transcript summary { padding: 18px 0; cursor: pointer; font-family: var(--serif); font-size: 1.2rem; }
+    .ep-nav { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 40px; font-weight: 600; }
+    .ep-nav a.disabled { color: var(--muted); pointer-events: none; opacity: 0.6; }
+    /* sidebar (/partials/sidebar.html) */
+    .post-side { display: grid; gap: 36px; }
+    .post-side .side-block { padding-top: 22px; border-top: 1px solid var(--rule); }
+    .post-side img { width: 120px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: 0 0 999px 999px; margin-bottom: 16px; }
+    .post-side h3 { font-size: 1.35rem; margin: 0 0 10px; }
+    .post-side p { color: var(--muted); font-size: 1rem; }
+    .post-side .notify input { min-height: 48px; }
+    .post-side .notify .btn { min-height: 48px; }
   </style>
   <link rel="stylesheet" href="/assets/css/chrome.css">
 </head>
@@ -85,110 +112,104 @@
   <main id="main" tabindex="-1">
 
 
-  <!-- ===================== HERO ===================== -->
-  <section class="page-hero fn-hero dk" id="top" aria-labelledby="hero-h">
-    <div class="wrap fn-grid">
-      <div>
-        <p class="small">A podcast launching in 2027</p>
-        <h1 id="hero-h">Marketing Field Notes</h1>
-        <p class="lede">What's actually happening in marketing, from someone doing the work.</p>
-        <form class="notify" id="notify" action="https://app.kit.com/forms/9800626/subscriptions" method="post" target="_blank">
-          <input type="email" name="email_address" placeholder="Your email" required aria-label="Email address">
-          <button type="submit" class="btn btn-paper">Get notified</button>
-        </form>
-        <p class="notify-note">One email when episode one is live. Unsubscribe anytime.</p>
-        <p class="platforms">Apple Podcasts, Spotify and YouTube links are coming at launch.</p>
-      </div>
-      <figure class="fn-cover">
-        <img src="/assets/img/marketing-field-notes-700.webp"
-             srcset="/assets/img/marketing-field-notes-700.webp 700w, /assets/img/marketing-field-notes.webp 1000w"
-             sizes="(max-width: 860px) 320px, 440px" width="700" height="700" fetchpriority="high" decoding="async"
-             alt="Marketing Field Notes, a podcast by Priscilla Zaehringer">
-      </figure>
-    </div>
-  </section>
-
-  <!-- ===================== WHAT IT IS ===================== -->
-  <section class="sec bg-paper" id="about" aria-labelledby="what-h">
-    <div class="wrap split">
-      <h2 id="what-h">What the show is</h2>
-      <div class="body">
-        <p class="lede">Everyone has an opinion about what you should be doing with your marketing, what's stopped working,
-          and what you're missing. Marketing Field Notes helps you sort through it: what's actually happening, what matters for
-          your business, and what you don't need to lose sleep over.</p>
-        <p>I work inside a lot of businesses at once, in their ad accounts, funnels, launches, and emails. That gives me a view
-          you can't get from inside your own. Each episode is something I noticed in that work, what I think it means, and what
-          you might want to consider.</p>
-        <p>Most marketing podcasts help you do more marketing. This one is about making better marketing decisions. Episodes
-          are 10 to 15 minutes, made for business owners who handle most of their marketing themselves.</p>
-        <p class="pull">Less second-guessing. More perspective. A little less alone in figuring it all out.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== WHAT YOU GET ===================== -->
-  <section class="tint sec bg-paper" aria-labelledby="gain-h">
+  <section class="page-hero forest dk" id="top" aria-labelledby="hero-h">
     <div class="wrap">
-      <h2 id="gain-h" class="gain-h">What you'll take from it</h2>
-      <ul class="gains">
-        <li><h3>A filter for the noise</h3><p>Instead of being pulled in every direction by conflicting advice.</p></li>
-        <li><h3>Confidence in your priorities</h3><p>Instead of wondering whether you're doing enough.</p></li>
-        <li><h3>Informed, without following everything</h3><p>Instead of feeling behind on every new trend.</p></li>
-        <li><h3>A better read on what's working</h3><p>Instead of guessing whether something is paying off.</p></li>
-        <li><h3>A more critical ear</h3><p>Instead of taking marketing advice at face value.</p></li>
-        <li><h3>Company</h3><p>Other businesses are working through the same things you are.</p></li>
-      </ul>
+      <p class="small">Marketing Field Notes &middot; August 12, 2026</p>
+      <h1 id="hero-h" style="max-width: 20ch;">EXAMPLE: The ad test that saved a $4k launch</h1>
     </div>
   </section>
 
-  <!-- ===================== TOPICS ===================== -->
-  <section class="sec bg-paper" aria-labelledby="topics-h">
-    <div class="wrap split">
-      <h2 id="topics-h">What we'll get into</h2>
-      <ul class="rows">
-        <li><h3>What's working in ads this month</h3><p>Real tests, real numbers, and the changes I'd make before you spend another dollar.</p></li>
-        <li><h3>Funnels and launches, unfiltered</h3><p>What held up under pressure, what quietly broke, and why.</p></li>
-        <li><h3>Content and podcasting that compounds</h3><p>Turning one idea into months of visibility without burning out.</p></li>
-        <li><h3>Systems behind the scenes</h3><p>The tools, automations, and small decisions that keep it all moving.</p></li>
-        <li><h3>What I'm changing my mind about</h3><p>The advice I used to give that I don't anymore, and what replaced it.</p></li>
-      </ul>
+  <section class="sec bg-paper">
+    <div class="wrap post-grid">
+      <article class="post-main">
+        <figure class="post-figure">
+            <img class="main" src="/assets/img/about.webp" width="510" height="637" alt="EXAMPLE — episode feature image">
+          </figure>
+
+          <!-- ===== PLAYER =====
+               Paste ONE embed below and delete the .player-ph placeholder.
+               Spotify:  <iframe src="https://open.spotify.com/embed/episode/EPISODE_ID" height="152" loading="lazy" allow="clipboard-write; encrypted-media; picture-in-picture"></iframe>
+               Apple:    <iframe src="https://embed.podcasts.apple.com/us/podcast/SLUG/idPODCAST_ID?i=EPISODE_ID" height="175" loading="lazy" allow="autoplay *; encrypted-media *"></iframe>
+               YouTube:  <iframe src="https://www.youtube.com/embed/VIDEO_ID" height="315" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+          -->
+          <div class="player-embed">
+            <div class="player-ph"><div><span class="k">Player</span><span class="sub">Paste your Spotify, Apple, or YouTube embed here.</span></div></div>
+          </div>
+          <p class="platforms"><a href="#">Apple Podcasts</a><span class="sep">|</span><a href="#">Spotify</a><span class="sep">|</span><a href="#">YouTube</a></p>
+
+          <div class="post-body">
+            <!-- KEY TAKEAWAYS — 3-5 crisp, skimmable bullets. This is what Google and AI tools quote,
+                 so make each a complete, useful sentence in plain language. -->
+            <div class="takeaways">
+              <h2>Key takeaways</h2>
+              <ul>
+                <li>EXAMPLE &mdash; the single most useful point from this episode, as a full sentence.</li>
+                <li>EXAMPLE &mdash; a second concrete takeaway someone could act on today.</li>
+                <li>EXAMPLE &mdash; a third, ideally with a number or specific detail.</li>
+              </ul>
+            </div>
+            <p><span class="lead-in">EXAMPLE &mdash;</span> Open with the hook: the story or the stakes that make someone
+              want to hear this one. Two or three sentences that pull them in before you get into the how.</p>
+            <p>A second paragraph to set the scene &mdash; what was going on, what you were trying to solve, and why it
+              matters for anyone running their own marketing.</p>
+
+            <h2>You have to decide it's worth doing</h2>
+            <p>EXAMPLE &mdash; The first big idea of the episode. Keep it in your voice: plain, honest, specific. Short
+              paragraphs read better than long ones.</p>
+
+            <h3>Give yourself permission first</h3>
+            <p>EXAMPLE &mdash; A supporting point under that idea. Use these accent sub-headings to break the post into
+              skimmable moments.</p>
+
+            <h2>In this episode</h2>
+            <ul class="timestamps">
+              <li><span class="ts">00:00</span><span>EXAMPLE &mdash; Cold open / the setup</span></li>
+              <li><span class="ts">02:15</span><span>EXAMPLE &mdash; What was actually going wrong</span></li>
+              <li><span class="ts">06:40</span><span>EXAMPLE &mdash; The one change that moved it</span></li>
+              <li><span class="ts">11:20</span><span>EXAMPLE &mdash; What I'd do differently next time</span></li>
+            </ul>
+
+            <h2>Links &amp; mentions</h2>
+            <ul class="ep-links">
+              <li><a href="#">EXAMPLE &mdash; a tool, article, or account mentioned</a></li>
+              <li><a href="#">EXAMPLE &mdash; another link</a></li>
+            </ul>
+
+            <!-- OPTIONAL — "Questions this episode answers." Reads as natural podcast content, and
+                 Google/AI can still read it. Delete this whole <section> for any episode where it doesn't fit. -->
+            <section class="faq">
+              <h2>Questions this episode answers</h2>
+              <div class="qa"><p class="q">EXAMPLE &mdash; a question someone would type or ask an AI?</p><p class="a">EXAMPLE &mdash; a clear, direct answer in 1-3 sentences.</p></div>
+              <div class="qa"><p class="q">EXAMPLE &mdash; a second common question?</p><p class="a">EXAMPLE &mdash; a clear, direct answer.</p></div>
+            </section>
+
+            <!-- ===== PINTEREST PIN =====
+                 Replace .pin-ph with your tall 2:3 graphic: <img src="/assets/img/pins/EPISODE_SLUG.png" alt="">
+                 and point the Save button's url= at this page and media= at that image's full URL. -->
+            <figure class="pin-fig">
+              <div class="pin-img">
+                <div class="pin-ph"><span class="k">Pinterest pin</span><span class="sub">Drop your tall 1000&times;1500 graphic here</span></div>
+                <a class="pin-save" href="https://www.pinterest.com/pin/create/button/?url=https://priscillazaehringer.com/field-notes/EPISODE_SLUG&amp;media=https://priscillazaehringer.com/assets/img/pins/EPISODE_SLUG.png&amp;description=Marketing%20Field%20Notes" target="_blank" rel="noopener"><span aria-hidden="true">&#128204;</span> Save to Pinterest<span class="sr-only"> (opens in a new tab)</span></a>
+              </div>
+              <figcaption>Loved this one? Pin it for later.</figcaption>
+            </figure>
+
+            <details class="transcript">
+              <summary>Read the transcript</summary>
+              <div class="tx"><p>EXAMPLE &mdash; paste the full transcript here. Optional, but great for accessibility and SEO.</p></div>
+            </details>
+
+            <nav class="ep-nav" aria-label="Episode navigation">
+              <a class="disabled" href="#">&larr; Previous episode</a>
+              <a href="/episodes.html">All episodes</a>
+              <a class="disabled" href="#">Next episode &rarr;</a>
+            </nav>
+          </div>
+      </article>
+      <!-- Shared sidebar: edit /partials/sidebar.html once and every episode updates. -->
+      <aside class="post-side" data-include="/partials/sidebar.html"></aside>
     </div>
   </section>
-
-  <!-- ===================== HOST ===================== -->
-  <section class="tint sec bg-paper" aria-labelledby="host-h">
-    <div class="wrap host">
-      <figure class="arch-portrait">
-        <img src="/assets/img/about.webp" width="510" height="637" loading="lazy" decoding="async" alt="Priscilla Zaehringer">
-      </figure>
-      <div>
-        <h2 id="host-h">Hi, I'm Priscilla.</h2>
-        <p class="lede" style="color: var(--ink);">I'm a marketing and operations partner. I plan marketing and build it, so
-          these episodes come from whatever I worked on that week.</p>
-        <p>I keep a running notebook during client work: what I noticed, where I saw it, and what I want to understand better.
-          That notebook is where episodes come from. Client details stay private. The lessons don't have to.</p>
-        <p>It's the same judgment clients hire me for. Knowing how to build a funnel is useful. Knowing when one is worth
-          building is the part that matters.</p>
-        <a href="/about.html" class="link">More about me</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== CLOSING ===================== -->
-  <section class="band-close fn-close" aria-labelledby="close-h">
-    <div class="wrap">
-      <div class="close-plain">
-        <h2 id="close-h">Be there for episode one.</h2>
-        <p>Leave your email and I'll send one note when the first episode is live.</p>
-        <form class="notify" action="https://app.kit.com/forms/9800626/subscriptions" method="post" target="_blank">
-          <input type="email" name="email_address" placeholder="Your email" required aria-label="Email address">
-          <button type="submit" class="btn btn-paper">Get notified</button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- When episodes go live, add a "Latest episodes" section above the closing (see field-notes/README.md). -->
 
   </main>
 
@@ -288,7 +309,7 @@
     </div>
   </aside>
 
-  <script>
+  <script is:inline>
     // Header turns solid after leaving the hero top
     const hdr = document.getElementById('hdr');
     const onScroll = () => hdr.classList.toggle('stuck', window.scrollY > 60);
@@ -415,6 +436,33 @@
 
     // Year
     document.getElementById('yr').textContent = new Date().getFullYear();
+  </script>
+  <script is:inline>
+    document.querySelectorAll('[data-include]').forEach(function (el) {
+      fetch(el.getAttribute('data-include'))
+        .then(function (r) { return r.ok ? r.text() : ''; })
+        .then(function (html) { if (html) el.innerHTML = html; })
+        .catch(function () {});
+    });
+  </script>
+  <script is:inline type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "PodcastEpisode",
+        "@id": "https://priscillazaehringer.com/field-notes/EPISODE_SLUG#episode",
+        "url": "https://priscillazaehringer.com/field-notes/EPISODE_SLUG",
+        "name": "EXAMPLE - episode title",
+        "description": "EXAMPLE - one-sentence summary of the episode.",
+        "datePublished": "2026-08-12",
+        "timeRequired": "PT14M",
+        "partOfSeries": { "@type": "PodcastSeries", "name": "Marketing Field Notes", "url": "https://priscillazaehringer.com/field-notes" },
+        "associatedMedia": { "@type": "AudioObject", "contentUrl": "EXAMPLE_AUDIO_FILE_URL" },
+        "author": { "@type": "Person", "name": "Priscilla Zaehringer", "url": "https://priscillazaehringer.com/about" }
+      }
+    ]
+  }
   </script>
 </body>
 </html>

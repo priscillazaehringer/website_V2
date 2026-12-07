@@ -1,0 +1,11 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+
+export default defineConfig({
+  site: 'https://priscillazaehringer.com',
+  // Keep today's addresses exactly: /support, not /support/ (Vercel cleanUrls serves support.html at /support).
+  trailingSlash: 'never',
+  build: { format: 'file' },
+  // Keep the HTML as written while we verify the move; can be turned on later.
+  compressHTML: false,
+});

@@ -21,7 +21,7 @@
   <link rel="preload" href="/assets/fonts/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/golden-batch.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/tokens.css">
-  <style>
+  <style is:inline>
     /* ================================================================
        The Lead Stream (ads) page. Built on the homepage system.
        ================================================================ */
@@ -1149,7 +1149,7 @@
     </div>
   </aside>
 
-  <script>
+  <script is:inline>
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const els = document.querySelectorAll('.reveal');
     if (reduce) { els.forEach(e => e.classList.add('in')); }
@@ -1310,7 +1310,7 @@
     }
   </script>
 
-  <script type="application/ld+json">
+  <script is:inline type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [

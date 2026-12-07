@@ -16,7 +16,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <style>
+  <style is:inline>
     .page-hero.forest { background: var(--forest); }
     .page-hero.mulberry { background: var(--mulberry); }
     .band-close.mulberry { background: var(--mulberry); }
@@ -199,7 +199,7 @@
     </div>
   </aside>
 
-  <script>
+  <script is:inline>
     // Header turns solid after leaving the hero top
     const hdr = document.getElementById('hdr');
     const onScroll = () => hdr.classList.toggle('stuck', window.scrollY > 60);
