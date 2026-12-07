@@ -89,13 +89,8 @@ body { background: var(--paper); }
 .start { border-top: 0 !important; padding-top: 0 !important; }
 /* support */
 .who-list, .who-list li { border: 0 !important; }
-.who-list li { padding: 8px 0 !important; }
-.areas, .area { border: 0 !important; }
-.area { padding: 0 !important; }
 .stats { border-top: 0 !important; }
 .case { border-top: 0 !important; padding-top: 0 !important; }
-.steps, .steps li { border: 0 !important; }
-.steps li { padding: 0 0 clamp(26px, 3vw, 34px) !important; }
 .kaye .rest { border-top: 0 !important; padding-top: 0 !important; }
 .way-main ul, .way-main li { border: 0 !important; }
 .way-main li { padding: 6px 0 !important; }
