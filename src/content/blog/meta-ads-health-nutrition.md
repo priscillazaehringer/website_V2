@@ -108,6 +108,8 @@ So instead of asking *what does this person have?*, I move the question over a l
 
 That's where *the plate that works on a low appetite* came from. It doesn't diagnose, mention a medication, or even say *you* have a low appetite. If your appetite is normal, you scroll past. If sitting down to eat has gotten complicated, you stop.
 
+<img src="/assets/img/blog/meta-ads-health-nutrition-plate.webp" width="1600" height="900" loading="lazy" alt="A person holding a full plate of salmon, steak, salad, and peppers">
+
 ## Example 2: "Add food, don't take away"
 
 **This hook uses a surprising idea to get attention, with no mention of weight, menopause, or a doctor.** It's connected to a resource for women in midlife thinking about their weight, their metabolism, or what they've been told to do with food.

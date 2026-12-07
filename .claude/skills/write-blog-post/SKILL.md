@@ -78,7 +78,8 @@ This is an original article. From an episode, it's built from what she said, not
 - `category`: one of `BLOG_CATEGORIES` in `src/config.ts` (Meta ads, Funnels & email, Marketing
   strategy, Podcasting). Don't invent new ones; suggest one to Priscilla if nothing fits.
 - **Images in the article:** for longer posts, 1 or 2 photos between sections to break up the text
-  (`![alt text](/assets/img/blog/<slug>-<name>.webp)`, about 1600px wide, compressed). Suggest search
+  (crop to 16:9, 1600x900 `.webp` at `/assets/img/blog/<slug>-<name>.webp`, written as
+  `<img src="..." width="1600" height="900" loading="lazy" alt="...">` so the page doesn't shift while it loads). Suggest search
   phrases if she hasn't sent any.
 - **Placing pieces:** the key takeaways and the episode player go right after the intro automatically.
   Put `::workbook` on its own line to place the podcast workbook callout where it fits (posts that touch
