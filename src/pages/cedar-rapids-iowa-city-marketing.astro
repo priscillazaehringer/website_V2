@@ -46,8 +46,9 @@ const jsonLd = {
     .page-hero.local .wrap { position: relative; z-index: 2; }
     .page-hero.local .hero-copy { max-width: 620px; }
     .hero-art { position: absolute; z-index: 1; right: clamp(24px, 5vw, 110px); bottom: -50px; width: clamp(320px, 36vw, 540px);
-      margin: 0; transform: rotate(8deg); border-radius: 14px; overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,0.35); }
-    .hero-art img { display: block; width: 100%; height: auto; }
+      margin: 0; transform: rotate(8deg); }
+    .hero-art img { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 24px rgba(0,0,0,0.35)); }
+    .hero-art figcaption { margin: 0 0 10px 12%; font-size: 0.8rem; letter-spacing: 0.04em; color: rgba(250,249,246,0.75); }
     @media (max-width: 1100px) { .page-hero.local .hero-copy { max-width: 560px; } .hero-art { width: 350px; right: 28px; bottom: -40px; } }
     @media (max-width: 860px) {
       .page-hero.local { padding-bottom: 300px; }
@@ -65,7 +66,7 @@ const jsonLd = {
   <main id="main" tabindex="-1">
 
   <section class="page-hero forest dk local" id="top" aria-labelledby="hero-h">
-    <figure class="hero-art"><img src="/assets/img/local-see-der-rabbits.webp" width="900" height="680" fetchpriority="high" decoding="async" alt="A hand-drawn See Der Rabbits design: a white rabbit with a red and white ruffled collar on a blue circle of stars"></figure>
+    <figure class="hero-art"><figcaption>Art by Autumn</figcaption><img src="/assets/img/local-see-der-rabbits.webp" width="900" height="690" fetchpriority="high" decoding="async" alt="A hand-drawn See Der Rabbits sticker by Autumn: a white rabbit with a red and white ruffled collar on a blue circle of stars"></figure>
     <div class="wrap"><div class="hero-copy">
       <p class="small">Cedar Rapids &amp; Iowa City, Iowa</p>
       <h1 id="hero-h">A fractional CMO for Corridor service businesses.</h1>
