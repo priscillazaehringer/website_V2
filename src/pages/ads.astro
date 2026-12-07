@@ -1,27 +1,17 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Seo from '../components/Seo.astro';
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#F7CBBB">
-  <meta name="color-scheme" content="light">
-  <!-- noindex while staging. Remove this tag at launch. -->
-  <meta name="robots" content="noindex, nofollow">
-  <title>The Lead Stream · Done-for-you Meta ads · Priscilla Zaehringer</title>
-  <meta name="description" content="The Lead Stream: an 8-week done-for-you Meta ad system for online business owners. I build it, run it, hand it off. $1,297.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="The Lead Stream · Done-for-you Meta ads · Priscilla Zaehringer">
-  <meta property="og:description" content="The Lead Stream: an 8-week done-for-you Meta ad system for online business owners. I build it, run it, hand it off. $1,297.">
-  <meta property="og:url" content="https://priscillazaehringer.com/ads/">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <Seo title="The Lead Stream · Done-for-you Meta ads · Priscilla Zaehringer" description="The Lead Stream: an 8-week done-for-you Meta ad system for online business owners. I build it, run it, hand it off. $1,297." path="/ads" noindex og themeColor="#F7CBBB" />
   <!-- the two fonts every page paints with; preloaded so they are not discovered only after tokens.css parses -->
   <link rel="preload" href="/assets/fonts/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/golden-batch.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/tokens.css">
-  <style>
+  <style is:inline>
     /* ================================================================
        The Lead Stream (ads) page. Built on the homepage system.
        ================================================================ */
@@ -588,43 +578,7 @@
 
   <div id="grain" aria-hidden="true"></div>
 
-  <div class="top-stack" id="hdr-stack">
-    <header class="site-header" id="hdr">
-      <div class="container nav">
-        <a href="/" class="wordmark">Priscilla Zaehringer</a>
-        <nav class="nav-center" aria-label="Main">
-          <div class="nav-item has-sub">
-            <button type="button" class="nav-link" aria-expanded="false" aria-controls="servicesMenu">Services <span class="caret" aria-hidden="true"></span></button>
-            <div class="sub-menu" id="servicesMenu">
-              <a href="/support.html">1:1 marketing support</a>
-              <a href="/podcast.html">Podcast launch</a>
-            </div>
-          </div>
-          <a href="/about.html">About</a>
-          <a href="/field-notes.html">Field notes</a>
-        </nav>
-        <div class="nav-cta">
-          <button type="button" class="nav-pill" data-open-inquiry>Get in touch</button>
-          <button type="button" class="nav-toggle" id="navToggle" aria-controls="mobileMenu" aria-expanded="false" aria-label="Open menu">
-            <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
-          </button>
-        </div>
-      </div>
-    </header>
-      <div class="mobile-menu" id="mobileMenu">
-        <div class="mm-inner">
-          <nav class="mm-nav" aria-label="Mobile">
-            <a class="mm-link" href="/">Home</a>
-            <p class="mm-label">Services</p>
-            <a class="mm-link mm-sub" href="/support.html">1:1 marketing support</a>
-            <a class="mm-link mm-sub" href="/podcast.html">Podcast launch</a>
-            <a class="mm-link" href="/about.html">About</a>
-            <a class="mm-link" href="/field-notes.html">Field notes</a>
-            <button type="button" class="mm-cta" data-open-inquiry>Get in touch</button>
-          </nav>
-        </div>
-      </div>
-  </div>
+  <SiteHeader />
 
   <main id="main" tabindex="-1">
 
@@ -1036,28 +990,7 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="foot-grid">
-        <div class="foot-brand">
-          <a href="/" class="foot-script">Priscilla Zaehringer</a>
-          <p class="foot-bio">I'm a marketing and operations partner from Iowa. I help small business owners figure out
-            what they want to do with their marketing and then actually get it done.</p>
-          <button type="button" class="link foot-talk" data-open-inquiry>Get in touch</button>
-        </div>
-        <nav class="foot-links" aria-label="Footer">
-          <a href="/">Home</a>
-          <a href="/support.html">1:1 marketing support</a>
-          <a href="/podcast.html">Podcast launch</a>
-          <a href="/about.html">About</a>
-          <a href="/field-notes.html">Field notes</a>
-        </nav>
-      </div>
-      <div class="foot-bottom">
-        <span>© <span id="yr"></span> Priscilla Zaehringer · <a href="/privacy.html">Privacy</a></span>
-      </div>
-    </div>
-  </footer>
+  <SiteFooter />
 
   <!-- INQUIRY DRAWER -->
   <div class="drawer-overlay" id="inquiryOverlay"></div>
@@ -1149,7 +1082,7 @@
     </div>
   </aside>
 
-  <script>
+  <script is:inline>
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const els = document.querySelectorAll('.reveal');
     if (reduce) { els.forEach(e => e.classList.add('in')); }
@@ -1310,7 +1243,7 @@
     }
   </script>
 
-  <script type="application/ld+json">
+  <script is:inline type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -1320,7 +1253,7 @@
         "name": "Priscilla Zaehringer",
         "url": "https://priscillazaehringer.com/",
         "jobTitle": "Fractional CMO and Podcast Producer",
-        "description": "Iowa-based marketing partner offering Meta ads management, podcast production, and business operations support for small business owners.",
+        "description": "Marketing partner offering Meta ads management, podcast production, and business operations support for small business owners.",
         "address": { "@type": "PostalAddress", "addressRegion": "IA", "addressCountry": "US" },
         "sameAs": [
           "https://www.instagram.com/cillaz.co/",

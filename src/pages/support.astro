@@ -1,23 +1,18 @@
+---
+import InquiryDrawer from '../components/InquiryDrawer.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteScript from '../components/SiteScript.astro';
+import Seo from '../components/Seo.astro';
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#254B3D">
-  <meta name="color-scheme" content="light">
-  <!-- noindex while staging. Remove this tag at launch. -->
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <title>Fractional CMO &amp; Marketing Support | Priscilla Zaehringer</title>
-  <meta name="description" content="Fractional CMO support for coaches, consultants, and service businesses: marketing strategy plus hands-on funnels, email, ads, launches, and podcasts.">
-  <link rel="canonical" href="https://priscillazaehringer.com/support">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Fractional CMO &amp; Marketing Support | Priscilla Zaehringer">
-  <meta property="og:description" content="Fractional CMO support for coaches, consultants, and service businesses: marketing strategy plus hands-on funnels, email, ads, launches, and podcasts.">
-  <meta property="og:url" content="https://priscillazaehringer.com/support">
+  <Seo title="Fractional CMO & Marketing Support | Priscilla Zaehringer" description="Fractional CMO support for coaches, consultants, and service businesses: marketing strategy plus hands-on funnels, email, ads, launches, and podcasts." path="/support" />
   <link rel="preload" href="/assets/fonts/golden-batch.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/signal.css">
-  <style>
+  <style is:inline>
     /* ================= Marketing support: personal, strategic, asymmetrical ================= */
     .serif-h { font-family: var(--serif); font-weight: 600; letter-spacing: -0.02em; font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144; }
     .eyebrow { margin: 0 0 18px; font: 600 0.8rem/1.3 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--hi, var(--mulberry)); }
@@ -291,53 +286,13 @@
     .stats span { color: var(--mulberry) !important; font-weight: 500; }
     .ways-panel .ways-details dd { color: rgba(250,249,246,0.86); }
   </style>
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/css/chrome.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
 
-  <div class="top-stack" id="hdr-stack">
-    <header class="site-header" id="hdr">
-      <div class="container nav">
-        <a href="/" class="wordmark">Priscilla Zaehringer</a>
-        <nav class="nav-center" aria-label="Main">
-          <div class="nav-item has-sub">
-            <button type="button" class="nav-link" aria-expanded="false" aria-controls="servicesMenu">Services <span class="caret" aria-hidden="true"></span></button>
-            <div class="sub-menu" id="servicesMenu">
-              <a href="/support.html">1:1 marketing support</a>
-              <a href="/podcast.html">Podcast launch</a>
-            </div>
-          </div>
-          <a href="/about.html">About</a>
-          <a href="/field-notes.html">Field notes</a>
-        </nav>
-        <div class="nav-cta">
-          <button type="button" class="nav-pill" data-open-inquiry>Get in touch</button>
-          <button type="button" class="nav-toggle" id="navToggle" aria-controls="mobileMenu" aria-expanded="false" aria-label="Open menu">
-            <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
-          </button>
-        </div>
-      </div>
-    </header>
-      <div class="mobile-menu" id="mobileMenu">
-        <div class="mm-inner">
-          <nav class="mm-nav" aria-label="Mobile">
-            <a class="mm-link" href="/">Home</a>
-            <p class="mm-label">Services</p>
-            <a class="mm-link mm-sub" href="/support.html">1:1 marketing support</a>
-            <a class="mm-link mm-sub" href="/podcast.html">Podcast launch</a>
-            <a class="mm-link" href="/about.html">About</a>
-            <a class="mm-link" href="/field-notes.html">Field notes</a>
-            <button type="button" class="mm-cta" data-open-inquiry>Get in touch</button>
-          </nav>
-        </div>
-      </div>
-  </div>
+  <SiteHeader />
 
   <main id="main" tabindex="-1">
 
@@ -580,232 +535,13 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="foot-grid">
-        <div class="foot-brand">
-          <a href="/" class="foot-script">Priscilla Zaehringer</a>
-          <p class="foot-bio">I'm a marketing and operations partner. I help small business owners figure out
-            what they want to do with their marketing and then actually get it done.</p>
-          <button type="button" class="link foot-talk" data-open-inquiry>Get in touch</button>
-        </div>
-        <nav class="foot-links" aria-label="Footer">
-          <a href="/">Home</a>
-          <a href="/support.html">1:1 marketing support</a>
-          <a href="/podcast.html">Podcast launch</a>
-          <a href="/about.html">About</a>
-          <a href="/field-notes.html">Field notes</a>
-        </nav>
-      </div>
-      <div class="foot-bottom">
-        <span>© <span id="yr"></span> Priscilla Zaehringer · <a href="/privacy.html">Privacy</a></span>
-      </div>
-    </div>
-  </footer>
+  <SiteFooter />
 
   <!-- INQUIRY DRAWER -->
-  <div class="drawer-overlay" id="inquiryOverlay"></div>
-  <aside class="drawer" id="inquiryDrawer" role="dialog" aria-modal="true" aria-labelledby="inquiryTitle" aria-hidden="true" inert>
-    <div class="drawer-inner">
-      <button type="button" class="drawer-close" data-close-inquiry aria-label="Close">&times;</button>
-      <div class="drawer-head">
-        <h2 id="inquiryTitle">Tell me what you're working on.</h2>
-        <p>Pick what you're interested in and share a few details.</p>
-      </div>
-      <form class="inquiry-form" action="https://formspree.io/f/xeebrwbl" method="POST">
-        <input type="hidden" name="_subject" value="New website inquiry">
-        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <InquiryDrawer />
 
-        <fieldset class="field" style="border:0; padding:0; margin:0 0 var(--s-3);">
-          <legend style="display:block; padding:0; font-size:0.92rem; font-weight:600; margin-bottom:8px;">What are you interested in? <span class="req">*</span></legend>
-          <div class="opts">
-            <label class="opt"><input type="radio" name="Interested in" value="1:1 marketing support (ongoing)" required> 1:1 marketing support <span class="hint">(ongoing support)</span></label>
-            <label class="opt"><input type="radio" name="Interested in" value="The Signal - Podcast launch"> The Signal <span class="hint">(podcast launch)</span></label>
-            <label class="opt"><input type="radio" name="Interested in" value="One project"> One project <span class="hint">(a funnel, sales page, email sequence…)</span></label>
-            <label class="opt"><input type="radio" name="Interested in" value="Not sure yet"> Not sure yet, help me figure it out</label>
-          </div>
-        </fieldset>
-
-        <label class="field"><span>What's your name? <span class="req">*</span></span>
-          <input type="text" name="Name" autocomplete="name" required></label>
-
-        <label class="field"><span>What's the best email to reach you? <span class="req">*</span></span>
-          <input type="email" name="Email" autocomplete="email" required></label>
-
-        <label class="field"><span>Your website <span class="hint">(if you have one)</span></span>
-          <input type="url" name="Website" placeholder="https://" autocomplete="url"></label>
-
-        <label class="field"><span>Tell me about your business. <span class="req">*</span></span>
-          <textarea name="About your business" rows="3" required
-            placeholder="What do you do, and who do you help?"></textarea></label>
-
-        <label class="field"><span>What's your niche or industry?</span>
-          <input type="text" name="Niche"></label>
-
-        <label class="field"><span>If you had a magic wand, what's the one thing you'd want to improve, or the outcome you're hoping for? <span class="req">*</span></span>
-          <textarea name="Magic wand outcome" rows="3" required></textarea></label>
-
-        <label class="field"><span>Anything else you'd like me to know? <span class="hint">(optional)</span></span>
-          <textarea name="Anything else" rows="3"></textarea></label>
-
-        <label class="field"><span>How did you hear about me?</span>
-          <select name="How did you hear">
-            <option value="" selected disabled>Choose one</option>
-            <option>Instagram</option>
-            <option>A friend or referral</option>
-            <option>Google search</option>
-            <option>A podcast</option>
-            <option>Newsletter</option>
-            <option>Somewhere else</option>
-          </select></label>
-
-        <div class="form-actions">
-          <button type="submit" class="btn">Send my inquiry</button>
-          <span class="form-note">You'll hear back within two business days.</span>
-        </div>
-        <p class="form-status" role="alert" aria-live="assertive"></p>
-
-        <div class="form-success" role="status" aria-live="polite">
-          <span class="emoji" aria-hidden="true">&#127881;</span>
-          <h3>Got it, thank you!</h3>
-          <p>I'll read this and get back to you within two business days. If it looks like a fit, I'll send over
-            a few times for a call.</p>
-        </div>
-      </form>
-    </div>
-  </aside>
-
-  <script>
-    const hdr = document.getElementById('hdr');
-    const onScroll = () => hdr.classList.toggle('stuck', window.scrollY > 60);
-    onScroll(); addEventListener('scroll', onScroll, { passive: true });
-
-    // Nav dropdowns: click to toggle (hover/focus handled in CSS), Escape + outside-click to close.
-    const subs = document.querySelectorAll('.nav-item.has-sub');
-    subs.forEach(item => {
-      const btn = item.querySelector('.nav-link');
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const open = item.classList.toggle('open');
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-      item.addEventListener('keyup', (e) => {
-        if (e.key === 'Escape') { item.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
-      });
-    });
-    document.addEventListener('click', () => subs.forEach(item => {
-      item.classList.remove('open');
-      item.querySelector('.nav-link').setAttribute('aria-expanded', 'false');
-    }));
-
-    // Mobile menu: hamburger toggles the drop-down panel; Esc / outside click / link tap close it.
-    const navToggle = document.getElementById('navToggle');
-    const mobileMenu = document.getElementById('mobileMenu');
-    if (navToggle && mobileMenu) {
-      const setMenu = (open) => {
-        mobileMenu.classList.toggle('open', open);
-        navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-      };
-      navToggle.addEventListener('click', (e) => {
-        e.stopPropagation();
-        setMenu(!mobileMenu.classList.contains('open'));
-      });
-      mobileMenu.addEventListener('click', (e) => { if (e.target.closest('a, button')) setMenu(false); });
-      document.addEventListener('click', (e) => {
-        if (!mobileMenu.contains(e.target) && !navToggle.contains(e.target)) setMenu(false);
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && mobileMenu.classList.contains('open')) { setMenu(false); navToggle.focus(); }
-      });
-      matchMedia('(min-width: 761px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
-    }
-
-    // Keep --stack-h equal to the real header height so nothing hides underneath it.
-    const stackEl = document.getElementById('hdr-stack');
-    if (stackEl) {
-      const setStackH = () => document.documentElement.style
-        .setProperty('--stack-h', Math.round(stackEl.getBoundingClientRect().height) + 'px');
-      setStackH();
-      addEventListener('resize', setStackH, { passive: true });
-      addEventListener('load', setStackH);
-      if (window.ResizeObserver) new ResizeObserver(setStackH).observe(stackEl);
-    }
-    document.getElementById('yr').textContent = new Date().getFullYear();
-
-    /* Inquiry drawer: open from any [data-open-inquiry], close via overlay / button / Esc */
-    const overlay = document.getElementById('inquiryOverlay');
-    const drawer = document.getElementById('inquiryDrawer');
-    if (overlay && drawer) {
-      let lastFocus = null;
-      const focusables = () => drawer.querySelectorAll('a[href], button:not([disabled]), input, select, textarea');
-      const openDrawer = () => {
-        lastFocus = document.activeElement;
-        overlay.classList.add('open');
-        drawer.classList.add('open');
-        drawer.removeAttribute('inert');
-        drawer.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-        const first = focusables()[0];
-        if (first) setTimeout(() => first.focus(), 60);
-      };
-      const closeDrawer = () => {
-        overlay.classList.remove('open');
-        drawer.classList.remove('open');
-        drawer.setAttribute('inert', '');
-        drawer.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-        if (lastFocus) lastFocus.focus();
-      };
-      document.querySelectorAll('[data-open-inquiry]').forEach(b => b.addEventListener('click', openDrawer));
-      document.querySelectorAll('[data-close-inquiry]').forEach(b => b.addEventListener('click', closeDrawer));
-      overlay.addEventListener('click', closeDrawer);
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
-        if (e.key === 'Tab' && drawer.classList.contains('open')) {
-          const f = Array.from(focusables());
-          if (!f.length) return;
-          const first = f[0], last = f[f.length - 1];
-          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-        }
-      });
-
-      /* Submit to Formspree via fetch; reveal the success panel inside the drawer */
-      const iform = drawer.querySelector('.inquiry-form');
-      const status = iform.querySelector('.form-status');
-      const btn = iform.querySelector('button[type="submit"]');
-      iform.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        status.textContent = '';
-        if (!iform.querySelectorAll('input[name="Biggest goal"]:checked').length) {
-          status.textContent = 'Please choose at least one goal.';
-          const g = iform.querySelector('input[name="Biggest goal"]');
-          if (g) g.focus();
-          return;
-        }
-        btn.disabled = true; btn.textContent = 'Sending…';
-        try {
-          const res = await fetch(iform.action, {
-            method: 'POST', body: new FormData(iform), headers: { 'Accept': 'application/json' }
-          });
-          if (res.ok) {
-            iform.classList.add('sent');
-            drawer.scrollTop = 0;
-          } else {
-            const data = await res.json().catch(() => ({}));
-            status.textContent = (data.errors && data.errors.map(x => x.message).join(', '))
-              || 'Something went wrong. Please try again, or email priscilla@priscillazaehringer.com.';
-            btn.disabled = false; btn.textContent = 'Send my inquiry';
-          }
-        } catch (err) {
-          status.textContent = 'Something went wrong. Please check your connection and try again.';
-          btn.disabled = false; btn.textContent = 'Send my inquiry';
-        }
-      });
-    }
-  </script>
-<script>
+  <SiteScript />
+<script is:inline>
     // Background video: pause/play control (WCAG 2.2.2) and respect reduced motion.
     document.querySelectorAll('.has-video').forEach(sec => {
       const v = sec.querySelector('.bg-video'), b = sec.querySelector('.video-toggle');
@@ -819,7 +555,7 @@
       b.addEventListener('click', () => { if (v.paused) { v.play(); set(false); } else { v.pause(); set(true); } });
     });
   </script>
-  <script type="application/ld+json">
+  <script is:inline type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Service",
@@ -835,7 +571,7 @@
   "url": "https://priscillazaehringer.com/support"
 }
   </script>
-  <script type="application/ld+json">
+  <script is:inline type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -891,7 +627,7 @@
   ]
 }
   </script>
-  <script>
+  <script is:inline>
     // Respect reduced motion: show the still frame instead of playing the desk video.
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.photo-band video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
     else document.querySelectorAll('.photo-band video').forEach(v => {

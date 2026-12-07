@@ -1,0 +1,139 @@
+---
+// Header, menus, inquiry drawer and footer year. Works with any inquiry form on the page:
+// mark a checkbox group with data-pick-one="message" to require one box.
+---
+<script is:inline>
+    // Header turns solid after leaving the hero top
+    const hdr = document.getElementById('hdr');
+    const onScroll = () => hdr.classList.toggle('stuck', window.scrollY > 60);
+    onScroll(); addEventListener('scroll', onScroll, { passive: true });
+
+    // Nav dropdowns: click to toggle (hover/focus handled in CSS), Escape + outside-click to close.
+    const subs = document.querySelectorAll('.nav-item.has-sub');
+    subs.forEach(item => {
+      const btn = item.querySelector('.nav-link');
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = item.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      item.addEventListener('keyup', (e) => {
+        if (e.key === 'Escape') { item.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+      });
+    });
+    document.addEventListener('click', () => subs.forEach(item => {
+      item.classList.remove('open');
+      item.querySelector('.nav-link').setAttribute('aria-expanded', 'false');
+    }));
+
+    // Mobile menu: hamburger toggles the drop-down panel; Esc / outside click / link tap close it.
+    const navToggle = document.getElementById('navToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (navToggle && mobileMenu) {
+      const setMenu = (open) => {
+        mobileMenu.classList.toggle('open', open);
+        navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      };
+      navToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setMenu(!mobileMenu.classList.contains('open'));
+      });
+      mobileMenu.addEventListener('click', (e) => { if (e.target.closest('a, button')) setMenu(false); });
+      document.addEventListener('click', (e) => {
+        if (!mobileMenu.contains(e.target) && !navToggle.contains(e.target)) setMenu(false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mobileMenu.classList.contains('open')) { setMenu(false); navToggle.focus(); }
+      });
+      matchMedia('(min-width: 761px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+    }
+
+    // Keep --stack-h equal to the real header height so nothing hides underneath it.
+    const stackEl = document.getElementById('hdr-stack');
+    if (stackEl) {
+      const setStackH = () => document.documentElement.style
+        .setProperty('--stack-h', Math.round(stackEl.getBoundingClientRect().height) + 'px');
+      setStackH();
+      addEventListener('resize', setStackH, { passive: true });
+      addEventListener('load', setStackH);
+      if (window.ResizeObserver) new ResizeObserver(setStackH).observe(stackEl);
+    }
+
+    // Inquiry drawer: open from any [data-open-inquiry], close via overlay / button / Esc
+    const overlay = document.getElementById('inquiryOverlay');
+    const drawer = document.getElementById('inquiryDrawer');
+    if (overlay && drawer) {
+      let lastFocus = null;
+      const focusables = () => drawer.querySelectorAll('a[href], button:not([disabled]), input, select, textarea');
+      const openDrawer = (e) => {
+        if (e && e.cancelable) e.preventDefault();
+        lastFocus = document.activeElement;
+        overlay.classList.add('open');
+        drawer.classList.add('open');
+        drawer.removeAttribute('inert');
+        drawer.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        const first = focusables()[0];
+        if (first) setTimeout(() => first.focus(), 60);
+      };
+      const closeDrawer = () => {
+        overlay.classList.remove('open');
+        drawer.classList.remove('open');
+        drawer.setAttribute('inert', '');
+        drawer.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastFocus) lastFocus.focus();
+      };
+      document.querySelectorAll('[data-open-inquiry]').forEach(b => b.addEventListener('click', openDrawer));
+      document.querySelectorAll('[data-close-inquiry]').forEach(b => b.addEventListener('click', closeDrawer));
+      overlay.addEventListener('click', closeDrawer);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
+        if (e.key === 'Tab' && drawer.classList.contains('open')) {
+          const f = Array.from(focusables());
+          if (!f.length) return;
+          const first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      });
+
+      // Submit to Formspree via fetch; reveal the success panel inside the drawer
+      const iform = drawer.querySelector('.inquiry-form');
+      const status = iform.querySelector('.form-status');
+      const btn = iform.querySelector('button[type="submit"]');
+      iform.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        status.textContent = '';
+        // A checkbox group marked data-pick-one needs at least one box ticked.
+        const pick = iform.querySelector('input[data-pick-one]');
+        if (pick && !iform.querySelector('input[name="' + pick.name + '"]:checked')) {
+          status.textContent = pick.dataset.pickOne;
+          pick.focus();
+          return;
+        }
+        btn.disabled = true; btn.textContent = 'Sending…';
+        try {
+          const res = await fetch(iform.action, {
+            method: 'POST', body: new FormData(iform), headers: { 'Accept': 'application/json' }
+          });
+          if (res.ok) {
+            iform.classList.add('sent');
+            drawer.scrollTop = 0;
+          } else {
+            const data = await res.json().catch(() => ({}));
+            status.textContent = (data.errors && data.errors.map(x => x.message).join(', '))
+              || 'Something went wrong. Please try again, or email priscilla@priscillazaehringer.com.';
+            btn.disabled = false; btn.textContent = 'Send my inquiry';
+          }
+        } catch (err) {
+          status.textContent = 'Something went wrong. Please check your connection and try again.';
+          btn.disabled = false; btn.textContent = 'Send my inquiry';
+        }
+      });
+    }
+
+    // Year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  </script>

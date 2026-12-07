@@ -1,0 +1,74 @@
+---
+import InquiryDrawer from '../components/InquiryDrawer.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteScript from '../components/SiteScript.astro';
+import Seo from '../components/Seo.astro';
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <Seo title="Page not found · Priscilla Zaehringer" description="This page could not be found." noindex />
+  <link rel="preload" href="/assets/fonts/golden-batch.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/signal.css">
+  <style is:inline>
+    .page-hero.forest { background: var(--forest); }
+    .page-hero.mulberry { background: var(--mulberry); }
+    .band-close.mulberry { background: var(--mulberry); }
+    .band-close.forest { background: var(--forest); }
+  </style>
+  <link rel="stylesheet" href="/assets/css/chrome.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+
+  <SiteHeader />
+
+  <main id="main" tabindex="-1">
+
+
+  <section class="page-hero forest dk" id="top" aria-labelledby="hero-h">
+    <div class="wrap">
+      <p class="small">404</p>
+      <h1 id="hero-h">This one's on me.</h1>
+      <p class="lede">Somewhere between you clicking and this page loading, something went missing. Probably a link I broke and
+        forgot to fix.</p>
+    </div>
+  </section>
+
+  <section class="sec bg-paper" aria-labelledby="links-h">
+    <div class="wrap split">
+      <h2 id="links-h">Here's everything that does exist.</h2>
+      <ul class="rows">
+        <li><a class="row-link" href="/"><h3>Home</h3><p>The short version of what I do and who it's for.</p></a></li>
+        <li><a class="row-link" href="/support.html"><h3>1:1 marketing support</h3><p>Ongoing help with your marketing, or one project to start.</p></a></li>
+        <li><a class="row-link" href="/podcast.html"><h3>Podcast launch</h3><p>The Signal: your podcast planned, branded, set up, and published.</p></a></li>
+        <li><a class="row-link" href="/about.html"><h3>About</h3><p>Who I am and how I work.</p></a></li>
+        <li><a class="row-link" href="/field-notes.html"><h3>Marketing Field Notes</h3><p>My podcast, launching in 2027.</p></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band-close mulberry" aria-labelledby="close-h">
+    <div class="wrap">
+      <div class="close-plain">
+        <h2 id="close-h">Still can't find it?</h2>
+        <p>Email me what you were looking for and I'll find it for you.</p>
+        <a class="btn btn-paper" href="mailto:priscilla@priscillazaehringer.com">Email me</a>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <SiteFooter />
+
+  <!-- INQUIRY DRAWER -->
+  <InquiryDrawer />
+
+  <SiteScript />
+</body>
+</html>

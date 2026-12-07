@@ -1,21 +1,48 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
   "headers": [
     {
       "source": "/assets/fonts/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     },
     {
       "source": "/downloads/(.*)",
       "headers": [
-        { "key": "Content-Disposition", "value": "attachment; filename=\"start-a-podcast-workbook.pdf\"" },
-        { "key": "Cache-Control", "value": "private, max-age=0, must-revalidate" },
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"start-a-podcast-workbook.pdf\""
+        },
+        {
+          "key": "Cache-Control",
+          "value": "private, max-age=0, must-revalidate"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/episodes",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/field-notes/episode-template",
+      "destination": "/blog",
+      "permanent": true
     }
   ]
 }

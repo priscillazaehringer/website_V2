@@ -1,0 +1,97 @@
+---
+import InquiryDrawer from '../components/InquiryDrawer.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteScript from '../components/SiteScript.astro';
+import Seo from '../components/Seo.astro';
+import { getCollection } from 'astro:content';
+import { FIELD_NOTES_LAUNCHED } from '../config';
+
+// Newest first. Drafts are left out.
+const notes = (await getCollection('fieldNotes', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const nice = (x: Date) => x.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <Seo title="Blog · Marketing Field Notes · Priscilla Zaehringer" description="Articles from Marketing Field Notes, the podcast by Priscilla Zaehringer, on what's actually happening in marketing. The show launches in 2027." path="/blog" noindex={!FIELD_NOTES_LAUNCHED} />
+  <link rel="preload" href="/assets/fonts/golden-batch.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/signal.css">
+  <style is:inline>
+    .page-hero.forest { background: var(--forest); }
+    .page-hero.mulberry { background: var(--mulberry); }
+    .band-close.mulberry { background: var(--mulberry); }
+    .band-close.forest { background: var(--forest); }
+  </style>
+  <link rel="stylesheet" href="/assets/css/chrome.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+
+  <SiteHeader />
+
+  <main id="main" tabindex="-1">
+
+
+  <section class="page-hero forest dk" id="top" aria-labelledby="hero-h">
+    <div class="wrap">
+      <p class="small">Marketing Field Notes</p>
+      <h1 id="hero-h">Blog</h1>
+      <p class="lede">Articles from each episode of Marketing Field Notes. The show launches in 2027.</p>
+    </div>
+  </section>
+
+  {notes.length > 0 ? (
+  <section class="sec bg-paper" aria-labelledby="all-h">
+    <div class="wrap split">
+      <h2 id="all-h">All posts</h2>
+      <ul class="rows">
+        {notes.map((n) => (
+          <li><a class="row-link" href={'/blog/' + n.id}>
+            <h3>{n.data.title}</h3>
+            <p><time datetime={n.data.date.toISOString().slice(0, 10)}>{nice(n.data.date)}</time> &middot; {n.data.description}</p>
+          </a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  ) : (
+  <section class="sec bg-paper" aria-labelledby="until-h">
+    <div class="wrap split">
+      <h2 id="until-h">Until then</h2>
+      <ul class="rows">
+        <li><a class="row-link" href="/field-notes.html"><h3>What the show is about</h3><p>Short episodes on what's working in marketing right now.</p></a></li>
+        <li><a class="row-link" href="/podcast.html"><h3>Want to launch your own podcast?</h3><p>See what's included in The Signal.</p></a></li>
+        <li><a class="row-link" href="/support.html"><h3>Need help with your marketing now?</h3><p>See how 1:1 marketing support works.</p></a></li>
+      </ul>
+    </div>
+  </section>
+  )}
+
+  <section class="band-close mulberry" aria-labelledby="close-h">
+    <div class="wrap">
+      <div class="close-plain">
+        <h2 id="close-h">Be there for episode one.</h2>
+        <p>Leave your email and I'll send one note when the first episode is live.</p>
+        <form class="notify" id="notify-shownotes" action="https://app.kit.com/forms/9800626/subscriptions" method="post" target="_blank">
+          <input type="email" name="email_address" placeholder="Your email" required aria-label="Email address">
+          <button type="submit" class="btn btn-paper">Get notified</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <SiteFooter />
+
+  <!-- INQUIRY DRAWER -->
+  <InquiryDrawer />
+
+  <SiteScript />
+</body>
+</html>
