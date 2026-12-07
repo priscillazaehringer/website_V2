@@ -9,7 +9,7 @@ export const FIELD_NOTES_LAUNCHED = false;
  * The blog switch, separate from the podcast. While false, the blog and its posts stay hidden
  * from Google, out of the sitemap and out of the menu. Set to true to make the blog public.
  */
-export const BLOG_LAUNCHED = false;
+export const BLOG_LAUNCHED = true;
 
 /**
  * Where to listen. Fill these in at launch: the Field Notes page then shows platform buttons

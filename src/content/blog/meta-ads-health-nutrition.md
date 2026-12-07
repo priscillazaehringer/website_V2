@@ -140,6 +140,12 @@ Most of the time, it taught something useful and then just ended. Someone downlo
 
 Behind the form, we connect it to the client's email platform, check that the right sequence fires, and test that every lead lands where it should. Being careful in this space isn't only about the headline. It's the audience, the creative, the form, the funnel, and the automation behind it.
 
+<aside class="note-callout">
+<h2>Are you a health or wellness practitioner?</h2>
+<p>If you'd like a funnel like this built for you, with the lead magnet, the emails, and the Meta ads, Whitney Bateson and I build them together for nutrition, health, and wellness practitioners.</p>
+<p><a class="btn" href="https://whitneybateson.com">See how it works at whitneybateson.com</a></p>
+</aside>
+
 ## Better ads, not workarounds
 
 **The goal isn't to trick Meta, and it isn't to write copy so safe that nobody cares.** Plenty of people get nervous and go vague. You just need to understand the rules well enough to work inside them.

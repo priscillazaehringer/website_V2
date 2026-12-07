@@ -56,6 +56,9 @@ This is an original article. From an episode, it's built from what she said, not
   policy, tool, and the host of a guest show. External links open in a new tab automatically.
 - **Linking back:** when a new post relates to existing ones, add a link to the new post from the
   most relevant older post too.
+- **Partner callout:** for posts aimed at health, nutrition, or wellness practitioners, add a short
+  `<aside class="note-callout">` before the closing section pointing to the done-for-you funnels
+  she builds with Whitney Bateson (link `https://whitneybateson.com`).
 - **Ending:** the main takeaway in a line or two, then one sentence linking to the matching service.
 
 ## 4. Frontmatter
