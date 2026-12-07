@@ -1,15 +1,18 @@
 /**
- * Field Notes blog: one Markdown file per post in src/content/field-notes/. Posts are SEO articles
- * written from podcast episodes; the episode player, timestamps and transcript are optional extras.
+ * Blog: one Markdown file per post in src/content/blog/. Some posts are written from podcast
+ * episodes (Field Notes or shows Priscilla was on); the episode extras are optional.
  * The file name is the web address: how-to-know-when-to-kill-an-ad.md -> /blog/how-to-know-when-to-kill-an-ad
  * Files starting with _ (like _example.md) are references and never published.
  */
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { BLOG_CATEGORIES } from './config';
 
-const fieldNotes = defineCollection({
-  loader: glob({ base: './src/content/field-notes', pattern: '**/[^_]*.md' }),
+const categoryNames = BLOG_CATEGORIES.map((c) => c.name) as unknown as [string, ...string[]];
+
+const blog = defineCollection({
+  loader: glob({ base: './src/content/blog', pattern: '**/[^_]*.md' }),
   schema: z.object({
     /** Headline on the page. */
     title: z.string(),
@@ -22,11 +25,24 @@ const fieldNotes = defineCollection({
     updated: z.coerce.date().optional(),
     /** Kept out of the build entirely until set to false. */
     draft: z.boolean().default(false),
-    /** The episode this post comes from. */
+    /** If the post comes from a Marketing Field Notes episode: its number. */
     number: z.number().int().optional(),
-    image: z.string().optional(),
-    imageAlt: z.string().default(''),
-    /** Player iframe address (Spotify, Apple or YouTube embed URL) and its height. */
+    /** If the post comes from another show Priscilla was on (guest spot, takeover). */
+    source: z.object({ show: z.string(), url: z.string().url().optional() }).optional(),
+    /** One of BLOG_CATEGORIES in src/config.ts. */
+    category: z.enum(categoryNames),
+    /** Cover image, 1600x900 (16:9) .webp in /assets/img/blog/. Required: shown on the post, the
+     *  blog page and link previews. No custom cover? Run: node scripts/make-cover.mjs <slug> */
+    image: z.string(),
+    imageAlt: z.string().min(1),
+    /** Shorter title for the generated cover, if the headline is long. */
+    coverTitle: z.string().optional(),
+    /** Photo for the generated cover's right side, and its focus point (e.g. "50% 20%"). */
+    coverPhoto: z.string().optional(),
+    coverPhotoPosition: z.string().optional(),
+    /** The podcast workbook callout: shown on Podcasting posts automatically; 'show' or 'hide' to override. */
+    workbook: z.enum(['show', 'hide']).optional(),
+    /** Player iframe address (Spotify, Apple, YouTube or Acast embed URL) and its height. */
     embed: z.string().url().optional(),
     embedHeight: z.number().int().default(152),
     listen: z.object({ apple: z.string().url().optional(), spotify: z.string().url().optional(), youtube: z.string().url().optional() }).default({}),
@@ -41,4 +57,4 @@ const fieldNotes = defineCollection({
   }),
 });
 
-export const collections = { fieldNotes };
+export const collections = { blog };

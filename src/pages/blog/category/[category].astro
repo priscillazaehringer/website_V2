@@ -1,0 +1,18 @@
+---
+/** One page per blog category, at /blog/category/<slug>. Hidden from Google until it has CATEGORY_MIN_POSTS posts. */
+import BlogListPage from '../../../components/BlogListPage.astro';
+import { BLOG_CATEGORIES, BLOG_LAUNCHED, CATEGORY_MIN_POSTS } from '../../../config';
+import { getPosts } from '../../../lib/blog';
+
+export function getStaticPaths() {
+  return BLOG_CATEGORIES.map((c) => ({ params: { category: c.slug }, props: { cat: c } }));
+}
+const { cat } = Astro.props;
+const posts = (await getPosts()).filter((p) => p.data.category === cat.name);
+---
+<BlogListPage
+  title={`${cat.name} | Marketing Blog | Priscilla Zaehringer`}
+  description={cat.description}
+  path={'/blog/category/' + cat.slug} noindex={!BLOG_LAUNCHED || posts.length < CATEGORY_MIN_POSTS}
+  kicker="Blog" h1={cat.name} lede={cat.description}
+  posts={posts} current={cat.name} crumbs />

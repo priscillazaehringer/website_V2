@@ -1,4 +1,5 @@
 ---
+import { BLOG_LAUNCHED } from '../config';
 // Top bar and mobile menu, the same on every main page.
 ---
 <div class="top-stack" id="hdr-stack">
@@ -9,12 +10,13 @@
           <div class="nav-item has-sub">
             <button type="button" class="nav-link" aria-expanded="false" aria-controls="servicesMenu">Services <span class="caret" aria-hidden="true"></span></button>
             <div class="sub-menu" id="servicesMenu">
-              <a href="/support.html">1:1 marketing support</a>
-              <a href="/podcast.html">Podcast launch</a>
+              <a href="/support">1:1 marketing support</a>
+              <a href="/podcast">Podcast launch</a>
             </div>
           </div>
-          <a href="/about.html">About</a>
-          <a href="/field-notes.html">Field notes</a>
+          <a href="/about">About</a>
+          {BLOG_LAUNCHED && <a href="/blog">Blog</a>}
+          <a href="/field-notes">Field notes</a>
         </nav>
         <div class="nav-cta">
           <button type="button" class="nav-pill" data-open-inquiry>Get in touch</button>
@@ -29,10 +31,11 @@
           <nav class="mm-nav" aria-label="Mobile">
             <a class="mm-link" href="/">Home</a>
             <p class="mm-label">Services</p>
-            <a class="mm-link mm-sub" href="/support.html">1:1 marketing support</a>
-            <a class="mm-link mm-sub" href="/podcast.html">Podcast launch</a>
-            <a class="mm-link" href="/about.html">About</a>
-            <a class="mm-link" href="/field-notes.html">Field notes</a>
+            <a class="mm-link mm-sub" href="/support">1:1 marketing support</a>
+            <a class="mm-link mm-sub" href="/podcast">Podcast launch</a>
+            <a class="mm-link" href="/about">About</a>
+            {BLOG_LAUNCHED && <a class="mm-link" href="/blog">Blog</a>}
+            <a class="mm-link" href="/field-notes">Field notes</a>
             <button type="button" class="mm-cta" data-open-inquiry>Get in touch</button>
           </nav>
         </div>
