@@ -8,7 +8,8 @@
  *
  * Canonical and Open Graph tags are written only for pages Google may index,
  * unless `og` is passed to force them (e.g. a hidden page that still gets shared).
- * Also loads Vercel Web Analytics (cookie-free visit counts) on every page.
+ * Also loads Vercel Web Analytics (cookie-free visit counts) and the
+ * Google Analytics 4 tag (G-KZXEKSC1BF) on every page.
  */
 import Analytics from '@vercel/analytics/astro';
 interface Props {
@@ -51,6 +52,14 @@ const robots = noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview
 const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 <meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-KZXEKSC1BF"></script>
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KZXEKSC1BF');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content={themeColor}>
 <meta name="color-scheme" content="light">
