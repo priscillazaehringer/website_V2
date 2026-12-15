@@ -5,7 +5,7 @@ description: "How to switch email marketing platforms without starting over, fro
 date: 2026-12-14
 category: "Funnels & email"
 image: /assets/img/blog/switch-email-marketing-platforms.webp
-imageAlt: "Plain dark green background"   # placeholder cover until the featured photo is added
+imageAlt: "A woman in a white shirt working on a laptop at a window counter with a cup of coffee"
 embed: "https://embed.acast.com/65d4445a7e29af00164868b8/6b1d8bf06e3c4d5ef987a080?episode-order=desc"
 embedHeight: 190
 source:
@@ -93,9 +93,7 @@ When I went through everything, only 15 of those workflows were published. And w
 
 That's a very different project from what it looked like when I first logged in, and it's pretty common. Over the years we create things for launches, we test different freebies, we change our offers, and sometimes we start building something and never finish it. All of those things accumulate inside our accounts. Unless you've gone through and cleaned up your email marketing platform on purpose, there's probably stuff sitting in there that you haven't looked at in years.
 
-<!-- IMAGE 2 of 9. When the photo is in, replace this comment with:
-<img src="/assets/img/blog/switch-email-marketing-platforms-account.webp" width="1600" height="900" loading="lazy" alt="Business owner reviewing the workflows in an email marketing account on a laptop">
--->
+<img src="/assets/img/blog/switch-email-marketing-platforms-account.webp" width="1600" height="900" loading="lazy" alt="A woman in a green shirt resting her head on her hand while looking at a laptop on a couch">
 
 ## The list that was mostly already moved
 
@@ -121,9 +119,7 @@ That's probably going to be a fairly manageable project. It might be something y
 
 Now there are a lot more things that have to work together. A migration like that could take several weeks, especially once you factor in rebuilding everything, testing it, and getting feedback.
 
-<!-- IMAGE 3 of 9. When the photo is in, replace this comment with:
-<img src="/assets/img/blog/switch-email-marketing-platforms-planning.webp" width="1600" height="900" loading="lazy" alt="Business owner planning an email marketing migration in a notebook beside an open laptop">
--->
+<img src="/assets/img/blog/switch-email-marketing-platforms-planning.webp" width="1600" height="900" loading="lazy" alt="An open laptop beside a spiral notebook with pencil sketches of a page layout">
 
 ## Your availability is part of the timeline
 
@@ -147,9 +143,7 @@ Behind the scenes, we're building your marketing in the new platform while your 
 
 We also get your [sending domain set up correctly](https://www.cloudflare.com/learning/email-security/dmarc-dkim-spf/), so you can send from the new platform using your business email address. This part is easy to skip and it matters. Gmail's sender guidelines tell every sender to [set up SPF or DKIM authentication for their sending domain](https://support.google.com/mail/answer/81126), and mail that isn't authenticated can be marked as spam or rejected.
 
-<!-- IMAGE 4 of 9. When the photo is in, replace this comment with:
-<img src="/assets/img/blog/switch-email-marketing-platforms-calendar.webp" width="1600" height="900" loading="lazy" alt="Business owner working on a laptop at a desk with a calendar nearby while planning an email platform switch">
--->
+<img src="/assets/img/blog/switch-email-marketing-platforms-calendar.webp" width="1600" height="900" loading="lazy" alt="A monthly desk calendar with handwritten notes on a white desk by a window">
 
 ## How to test a new email platform before you switch
 
@@ -161,9 +155,7 @@ We also get your [sending domain set up correctly](https://www.cloudflare.com/le
 4. I click the links in the emails.
 5. I make sure I'm getting the emails I'm supposed to get, and that I'm not getting emails I shouldn't be receiving.
 
-<!-- IMAGE 5 of 9. When the photo is in, replace this comment with:
-<img src="/assets/img/blog/switch-email-marketing-platforms-testing.webp" width="1600" height="900" loading="lazy" alt="Person filling out a sign-up form on a phone with an email inbox open on a laptop to test a new email platform">
--->
+<img src="/assets/img/blog/switch-email-marketing-platforms-testing.webp" width="1600" height="900" loading="lazy" alt="Hands holding a phone and tapping the screen">
 
 Once everything has been tested and we're comfortable with how it's working, we start switching things over. That might mean replacing the sign-up form on your website, updating where your Facebook leads are sent, or reconnecting your checkout platform. We might do everything on the same day, or we might switch things over in stages. It depends on how your marketing is set up.
 
@@ -213,10 +205,6 @@ So when you move your list, think about more than names and email addresses. You
 - Who has purchased something
 - Who has already gone through a particular funnel
 
-<!-- IMAGE 6 of 9. When the photo is in, replace this comment with:
-<img src="/assets/img/blog/switch-email-marketing-platforms-contacts.webp" width="1600" height="900" loading="lazy" alt="Subscriber information that needs to move to a new email platform">
--->
-
 You also need to account for anyone who unsubscribes while you're still using both platforms.
 
 ## Sign-up forms that stop working
@@ -227,9 +215,7 @@ Someone types in her name and email address, clicks submit, and thinks she signe
 
 The frustrating part is that you might not know it's happening. If it's a freebie that doesn't get a lot of traffic, how long would it take you to notice? A week? A month? Three months?
 
-<!-- IMAGE 7 of 9. When the photo is in, replace this comment with:
-<img src="/assets/img/blog/switch-email-marketing-platforms-signup-form.webp" width="1600" height="900" loading="lazy" alt="Person typing an email address into a sign-up form on a website">
--->
+<img src="/assets/img/blog/switch-email-marketing-platforms-signup-form.webp" width="1600" height="900" loading="lazy" alt="Hands typing on a laptop on a wooden desk">
 
 ## Old links you forgot about
 
@@ -271,9 +257,7 @@ I've had clients go through this, and I've gone through it myself. One client wa
 
 If we find broken links, outdated information, or an automation that didn't work correctly, of course we address those things. I'm not suggesting you knowingly bring broken marketing into a new platform. But there's a difference between fixing something that's broken and redesigning something that already works. When you separate the move from the improvements, both become a lot more manageable.
 
-<!-- IMAGE 8 of 9. When the photo is in, replace this comment with:
-<img src="/assets/img/blog/switch-email-marketing-platforms-two-lists.webp" width="1600" height="900" loading="lazy" alt="Business owner sorting tasks into two separate lists in a notebook beside a laptop">
--->
+<img src="/assets/img/blog/switch-email-marketing-platforms-two-lists.webp" width="1600" height="900" loading="lazy" alt="A woman in glasses arranging colored sticky notes on a glass wall">
 
 ## How do you choose a new email marketing platform?
 
@@ -314,9 +298,7 @@ And if you've been putting the decision off, that's normal too. Researchers call
 4. **What's connected to your email marketing platform.** Your website, your scheduling tool, your course platform, your checkout, and maybe an automation tool like [Zapier](https://zapier.com). While you're doing this, note whether you own those accounts and have access to them. If you're not sure, that's something to look into later.
 5. **What you're paying.** How much does your email marketing platform cost each month? Are you paying for additional tools to make everything work together? Then write down which features you're using. Are you paying for something because your business needs it, or because it came with a platform you signed up for three years ago?
 
-<!-- IMAGE 9 of 9. When the photo is in, replace this comment with:
-<img src="/assets/img/blog/switch-email-marketing-platforms-inventory.webp" width="1600" height="900" loading="lazy" alt="Business owner writing an email marketing inventory list in a notebook beside an open laptop">
--->
+<img src="/assets/img/blog/switch-email-marketing-platforms-inventory.webp" width="1600" height="900" loading="lazy" alt="A woman writing a list in a spiral notebook with a blue pen">
 
 **Once you've started the inventory, come back to it when you have more time and test what you found.** Start with your most popular freebie. Go to your website and sign up with an email address that isn't already on your list, then see what happens. Does the freebie arrive? Are the links working? Do the follow-up emails come through when they're supposed to?
 
