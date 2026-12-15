@@ -12,6 +12,7 @@ about.html                         About page (noindex while staging)
 ads.html                           The Lead Stream / Meta ads sales page (noindex while staging)
 podcast.html                       The Signal / podcast launch sales page (noindex while staging)
 brand.html                         Brand guidelines / reference page (noindex)
+blog/<slug>.html                   Blog articles, built on the Field Notes episode template (noindex while staging)
 sections.html                      Section treatments demo (noindex)
 assets/
   css/tokens.css                   Design tokens · the single source of truth
