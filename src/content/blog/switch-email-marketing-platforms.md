@@ -247,6 +247,8 @@ There are three situations where I'd be more inclined to bring someone in.
 
 **Somebody else originally set up your marketing, and you don't know how everything works.** You might not even know which accounts you own. I've come across forms, integrations, and other marketing tools that were created inside someone else's account, and the business owner had no idea because everything had been working fine. If that's you, it helps to have somebody go through everything with you before you start disconnecting things.
 
+If you're not sure what kind of help to look for, I've written about [what a marketing consultant does, and when you need more than a plan](/blog/what-does-a-marketing-consultant-do).
+
 ## Moving your marketing and improving your marketing are two different projects
 
 **Try not to turn your email marketing migration into a complete marketing overhaul.** This is the one piece of advice I'd give you whether you do the move yourself or hire somebody.

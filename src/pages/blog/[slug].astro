@@ -77,6 +77,15 @@ const pinHref = d.pin && `https://www.pinterest.com/pin/create/button/?url=${enc
     .post-hero h1 { color: #FAF9F6; }
     .post-hero .small { color: #EEEBE6; }
     .post-body img { max-width: 100%; height: auto; border-radius: 14px; }
+    /* tables scroll sideways on narrow screens instead of widening the page */
+    .post-main { min-width: 0; }
+    .post-body table { display: block; overflow-x: auto; max-width: 100%; margin: 1.4em 0; border-collapse: collapse;
+      border: 1px solid rgba(29,30,38,0.12); border-radius: 14px; background: #fff; font-size: 0.95rem; line-height: 1.45; }
+    .post-body th { min-width: 120px; } .post-body td { min-width: 130px; }
+    .post-body th, .post-body td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid rgba(29,30,38,0.1); }
+    .post-body thead th { background: #1D1E26; color: #F7EEE7; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .post-body tbody td:first-child { font-weight: 600; }
+    .post-body tbody tr:last-child td { border-bottom: 0; }
     .post-body p > img:only-child { display: block; margin: 8px 0; }
     .player-embed { margin: 0 0 36px; }
     .player-embed figcaption { font-family: var(--serif); font-size: 1.2rem; color: var(--ink); margin: 0 0 12px; }
