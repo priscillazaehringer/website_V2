@@ -5,8 +5,7 @@ description: "What does a marketing consultant do? Learn how consultants, agenci
 date: 2026-12-20
 category: "Marketing strategy"
 image: /assets/img/blog/what-does-a-marketing-consultant-do.webp
-imageAlt: "Branded cover reading What Does a Marketing Consultant Do? And Do You Need More?"
-coverTitle: "What Does a Marketing Consultant Do?"
+imageAlt: "A woman in glasses leaning over a desk to go through something on a laptop with a seated colleague in a bright office"
 takeaways:
   - "**Marketing consultant:** an outside expert who reviews your marketing and recommends what to change. The plan is the main deliverable, and you or your team usually carry it out."
   - "**Marketing agency:** a team that runs specific channels for you, such as ads, social media or a website, based on a scope you agree on."
@@ -49,9 +48,7 @@ From there, the consultant gives you recommendations, which usually include some
 
 That's valuable when you have the time and people to act on it. Some consultants stay involved while you put the plan in place. Many hand it over and step back, because carrying it out was never part of the agreement.
 
-<!-- IMAGE 1 (pick one): a business owner and a consultant reviewing a marketing plan at a table.
-<img src="/assets/img/blog/what-does-a-marketing-consultant-do-planning.webp" width="1600" height="900" loading="lazy" alt="A small business owner and a marketing consultant reviewing a marketing plan together">
--->
+<img src="/assets/img/blog/what-does-a-marketing-consultant-do-planning.webp" width="1600" height="900" loading="lazy" alt="Two people talking in front of a wall of colorful sticky notes in an office">
 
 ## Why most marketing plans stall after the handoff
 
@@ -101,15 +98,14 @@ A full-time hire starts to make sense when marketing is a daily job across sever
 
 If you have the team and mostly need direction, a marketing consultant is a good fit. If the plan is clear and one channel needs expert hands, an agency or specialist makes sense. If you need both the direction and the doing, look for someone who offers [outsourced marketing support](/support) with hands-on implementation built in.
 
-<!-- IMAGE 2 (pick one): a laptop and notebook mid-build, or the "implementation gap" idea (plan on one side, pages, emails and ads on the other).
-<img src="/assets/img/blog/what-does-a-marketing-consultant-do-building.webp" width="1600" height="900" loading="lazy" alt="Describe the photo">
--->
 
 ## What your marketing plan should cover
 
 **Whoever you hire, the plan should answer the same basic questions.** The U.S. Small Business Administration's [guide to marketing and sales](https://www.sba.gov/business-guide/manage-your-business/marketing-sales) lists your target market, competitive advantage, sales plan, goals, action plan and budget. It also recommends comparing what you spend on marketing with the revenue it brings in, and updating the plan at least once a year.
 
 What most small business plans leave out is the system that brings in new people between referrals. For my clients that's usually a free resource, an opt-in page or Meta lead form, a welcome email sequence in a platform like [Kit](https://kit.com), and ads that keep the resource in front of new people. If your email platform is part of the problem, I've written about [switching email platforms without losing what works](/blog/switch-email-marketing-platforms).
+
+<img src="/assets/img/blog/what-does-a-marketing-consultant-do-phone.webp" width="1600" height="900" loading="lazy" alt="A woman smiling at her phone at a cafe table with a cup of coffee">
 
 ## Working with a marketer close to home
 
