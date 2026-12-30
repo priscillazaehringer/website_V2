@@ -1,12 +1,5 @@
 /**
- * The Field Notes launch switch. While false, the Field Notes home, the archive and
- * the Field Notes pages stay hidden from Google and out of the sitemap.
- * Set to true on launch day and every Field Notes page opens up at once.
- */
-export const FIELD_NOTES_LAUNCHED = false;
-
-/**
- * The blog switch, separate from the podcast. While false, the blog and its posts stay hidden
+ * The blog switch. While false, the blog and its posts stay hidden
  * from Google, out of the sitemap and out of the menu. Set to true to make the blog public.
  */
 export const BLOG_LAUNCHED = true;

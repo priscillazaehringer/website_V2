@@ -1,7 +1,7 @@
 /**
  * Writes dist/sitemap.xml after every build from the finished pages: a page is listed
  * when it is open to Google (no "noindex") and names its official address (canonical).
- * So hiding a page, or the Field Notes launch switch, updates the sitemap by itself.
+ * So hiding or opening a page updates the sitemap by itself.
  */
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
